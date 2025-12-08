@@ -1,0 +1,30 @@
+ProductSubcategoryID,ProductCategoryID,Name
+1,1,Mountain Bikes
+2,1,Road Bikes
+3,1,Touring Bikes
+4,2,Handlebars
+5,2,Bottom Brackets
+6,2,Brakes
+7,2,Chains
+8,2,Cranksets
+9,2,Derailleurs
+10,2,Forks
+11,2,Headsets
+12,2,Pedals
+13,2,Saddles
+14,2,Wheels
+15,3,Bib-Shorts
+16,3,Caps
+17,3,Gloves
+18,3,Jerseys
+19,3,Shorts
+20,3,Socks
+21,4,Bike Racks
+22,4,Bike Stands
+23,4,Bottles and Cages
+24,4,Cleaners
+25,4,Fenders
+26,4,Helmets
+27,4,Lights
+28,4,Locks
+29,4,Pumps

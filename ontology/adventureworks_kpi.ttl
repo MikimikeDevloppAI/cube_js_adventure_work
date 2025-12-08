@@ -1,0 +1,974 @@
+@prefix aw: <http://adventureworks.com/ontology#> .
+@prefix kpi: <http://adventureworks.com/ontology/kpi#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+
+# =============================================================================
+# ADVENTUREWORKS KPI ONTOLOGY EXTENSION
+# =============================================================================
+# Version: 1.0
+# Description: Extension de l'ontologie AdventureWorks pour les KPIs et métriques
+# Compatible avec W3C Data Cube Vocabulary pour analytics
+# =============================================================================
+
+<http://adventureworks.com/ontology/kpi> a owl:Ontology ;
+    rdfs:label "AdventureWorks KPI Ontology"@en ;
+    rdfs:label "Ontologie KPI AdventureWorks"@fr ;
+    owl:imports <http://adventureworks.com/ontology> ;
+    owl:versionInfo "1.0" .
+
+# =============================================================================
+# CLASSES KPI DE BASE
+# =============================================================================
+
+kpi:KeyPerformanceIndicator a owl:Class ;
+    rdfs:label "Key Performance Indicator"@en ;
+    rdfs:label "Indicateur Clé de Performance"@fr ;
+    rdfs:comment "Métrique mesurable utilisée pour évaluer la performance de l'entreprise."@fr .
+
+kpi:Measure a owl:Class ;
+    rdfs:label "Measure"@en ;
+    rdfs:label "Mesure"@fr ;
+    rdfs:comment "Valeur numérique calculée à partir des données transactionnelles."@fr ;
+    rdfs:subClassOf qb:MeasureProperty .
+
+kpi:Dimension a owl:Class ;
+    rdfs:label "Dimension"@en ;
+    rdfs:label "Dimension"@fr ;
+    rdfs:comment "Axe d'analyse pour segmenter les mesures (temps, géographie, produit, etc.)."@fr ;
+    rdfs:subClassOf qb:DimensionProperty .
+
+kpi:Target a owl:Class ;
+    rdfs:label "Target"@en ;
+    rdfs:label "Objectif"@fr ;
+    rdfs:comment "Valeur cible à atteindre pour un KPI."@fr .
+
+kpi:Threshold a owl:Class ;
+    rdfs:label "Threshold"@en ;
+    rdfs:label "Seuil"@fr ;
+    rdfs:comment "Seuil d'alerte ou de performance pour un KPI."@fr .
+
+# =============================================================================
+# CATÉGORIES DE KPI
+# =============================================================================
+
+kpi:KPICategory a owl:Class ;
+    rdfs:label "KPI Category"@en ;
+    rdfs:label "Catégorie de KPI"@fr ;
+    rdfs:subClassOf skos:Concept .
+
+# Instances des catégories
+kpi:SalesKPI a kpi:KPICategory ;
+    rdfs:label "Sales KPI"@en ;
+    rdfs:label "KPI Ventes"@fr .
+
+kpi:ProductionKPI a kpi:KPICategory ;
+    rdfs:label "Production KPI"@en ;
+    rdfs:label "KPI Production"@fr .
+
+kpi:PurchasingKPI a kpi:KPICategory ;
+    rdfs:label "Purchasing KPI"@en ;
+    rdfs:label "KPI Achats"@fr .
+
+kpi:HumanResourcesKPI a kpi:KPICategory ;
+    rdfs:label "Human Resources KPI"@en ;
+    rdfs:label "KPI Ressources Humaines"@fr .
+
+kpi:FinancialKPI a kpi:KPICategory ;
+    rdfs:label "Financial KPI"@en ;
+    rdfs:label "KPI Financiers"@fr .
+
+kpi:CustomerKPI a kpi:KPICategory ;
+    rdfs:label "Customer KPI"@en ;
+    rdfs:label "KPI Clients"@fr .
+
+kpi:InventoryKPI a kpi:KPICategory ;
+    rdfs:label "Inventory KPI"@en ;
+    rdfs:label "KPI Inventaire"@fr .
+
+# =============================================================================
+# PRIORITÉS DE KPI
+# =============================================================================
+
+kpi:Priority a owl:Class ;
+    rdfs:label "Priority"@en ;
+    rdfs:label "Priorité"@fr .
+
+kpi:Critical a kpi:Priority ;
+    rdfs:label "Critical"@en ;
+    rdfs:label "Critique"@fr ;
+    rdfs:comment "KPI stratégique pour tableau de bord exécutif."@fr .
+
+kpi:Important a kpi:Priority ;
+    rdfs:label "Important"@en ;
+    rdfs:label "Important"@fr ;
+    rdfs:comment "KPI opérationnel avec suivi régulier."@fr .
+
+kpi:Standard a kpi:Priority ;
+    rdfs:label "Standard"@en ;
+    rdfs:label "Standard"@fr ;
+    rdfs:comment "KPI de détail pour analyse approfondie."@fr .
+
+# =============================================================================
+# DIMENSIONS D'ANALYSE
+# =============================================================================
+
+# --- Dimension Temps ---
+
+kpi:TimeDimension a owl:Class ;
+    rdfs:label "Time Dimension"@en ;
+    rdfs:label "Dimension Temps"@fr ;
+    rdfs:subClassOf kpi:Dimension .
+
+kpi:Year a owl:Class ;
+    rdfs:label "Year"@en ;
+    rdfs:label "Année"@fr ;
+    rdfs:subClassOf kpi:TimeDimension .
+
+kpi:Quarter a owl:Class ;
+    rdfs:label "Quarter"@en ;
+    rdfs:label "Trimestre"@fr ;
+    rdfs:subClassOf kpi:TimeDimension .
+
+kpi:Month a owl:Class ;
+    rdfs:label "Month"@en ;
+    rdfs:label "Mois"@fr ;
+    rdfs:subClassOf kpi:TimeDimension .
+
+kpi:Week a owl:Class ;
+    rdfs:label "Week"@en ;
+    rdfs:label "Semaine"@fr ;
+    rdfs:subClassOf kpi:TimeDimension .
+
+kpi:Day a owl:Class ;
+    rdfs:label "Day"@en ;
+    rdfs:label "Jour"@fr ;
+    rdfs:subClassOf kpi:TimeDimension .
+
+# --- Dimension Géographie ---
+
+kpi:GeographyDimension a owl:Class ;
+    rdfs:label "Geography Dimension"@en ;
+    rdfs:label "Dimension Géographie"@fr ;
+    rdfs:subClassOf kpi:Dimension .
+
+kpi:Region a owl:Class ;
+    rdfs:label "Region"@en ;
+    rdfs:label "Région"@fr ;
+    rdfs:subClassOf kpi:GeographyDimension .
+
+# --- Dimension Produit ---
+
+kpi:ProductDimension a owl:Class ;
+    rdfs:label "Product Dimension"@en ;
+    rdfs:label "Dimension Produit"@fr ;
+    rdfs:subClassOf kpi:Dimension .
+
+# --- Dimension Client ---
+
+kpi:CustomerDimension a owl:Class ;
+    rdfs:label "Customer Dimension"@en ;
+    rdfs:label "Dimension Client"@fr ;
+    rdfs:subClassOf kpi:Dimension .
+
+# --- Dimension Organisation ---
+
+kpi:OrganizationDimension a owl:Class ;
+    rdfs:label "Organization Dimension"@en ;
+    rdfs:label "Dimension Organisation"@fr ;
+    rdfs:subClassOf kpi:Dimension .
+
+# --- Dimension Canal ---
+
+kpi:ChannelDimension a owl:Class ;
+    rdfs:label "Channel Dimension"@en ;
+    rdfs:label "Dimension Canal"@fr ;
+    rdfs:subClassOf kpi:Dimension .
+
+# =============================================================================
+# KPIs SALES (Ventes)
+# =============================================================================
+
+# --- Revenue KPIs ---
+
+kpi:TotalRevenue a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Total Revenue"@en ;
+    rdfs:label "Chiffre d'Affaires Total"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Sales.SalesOrderHeader.TotalDue)" ;
+    kpi:sqlQuery "SELECT SUM(TotalDue) FROM Sales.SalesOrderHeader" ;
+    kpi:sourceTable "Sales.SalesOrderHeader" ;
+    kpi:sourceColumn "TotalDue" ;
+    kpi:sourceClass aw:SalesOrder ;
+    kpi:sourceProperty aw:totalDue ;
+    kpi:unit "currency" .
+
+kpi:RevenueYTD a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Revenue YTD"@en ;
+    rdfs:label "CA Année en Cours"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Sales.SalesOrderHeader.TotalDue) WHERE YEAR(OrderDate) = YEAR(GETDATE())" ;
+    kpi:sqlQuery "SELECT SUM(TotalDue) FROM Sales.SalesOrderHeader WHERE YEAR(OrderDate) = YEAR(GETDATE())" ;
+    kpi:sourceTable "Sales.SalesOrderHeader" ;
+    kpi:sourceColumn "TotalDue, OrderDate" ;
+    kpi:sourceClass aw:SalesOrder ;
+    kpi:unit "currency" .
+
+kpi:RevenueMTD a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Revenue MTD"@en ;
+    rdfs:label "CA Mois en Cours"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Sales.SalesOrderHeader.TotalDue) WHERE MONTH(OrderDate) = MONTH(GETDATE()) AND YEAR(OrderDate) = YEAR(GETDATE())" ;
+    kpi:sqlQuery "SELECT SUM(TotalDue) FROM Sales.SalesOrderHeader WHERE MONTH(OrderDate) = MONTH(GETDATE()) AND YEAR(OrderDate) = YEAR(GETDATE())" ;
+    kpi:sourceTable "Sales.SalesOrderHeader" ;
+    kpi:sourceColumn "TotalDue, OrderDate" ;
+    kpi:sourceClass aw:SalesOrder ;
+    kpi:unit "currency" .
+
+kpi:RevenueGrowthRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Revenue Growth Rate"@en ;
+    rdfs:label "Taux de Croissance du CA"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "(Revenue_Current - Revenue_Previous) / Revenue_Previous * 100" ;
+    kpi:unit "percentage" .
+
+kpi:AverageOrderValue a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Average Order Value"@en ;
+    rdfs:label "Valeur Moyenne des Commandes"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Important ;
+    kpi:formula "SUM(Sales.SalesOrderHeader.TotalDue) / COUNT(DISTINCT Sales.SalesOrderHeader.SalesOrderID)" ;
+    kpi:sqlQuery "SELECT SUM(TotalDue) / COUNT(DISTINCT SalesOrderID) FROM Sales.SalesOrderHeader" ;
+    kpi:sourceTable "Sales.SalesOrderHeader" ;
+    kpi:sourceColumn "TotalDue, SalesOrderID" ;
+    kpi:sourceClass aw:SalesOrder ;
+    kpi:unit "currency" .
+
+kpi:RevenuePerTerritory a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Revenue per Territory"@en ;
+    rdfs:label "CA par Territoire"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Sales.SalesOrderHeader.TotalDue) GROUP BY Sales.SalesOrderHeader.TerritoryID" ;
+    kpi:sqlQuery "SELECT TerritoryID, SUM(TotalDue) FROM Sales.SalesOrderHeader GROUP BY TerritoryID" ;
+    kpi:sourceTable "Sales.SalesOrderHeader" ;
+    kpi:sourceColumn "TotalDue, TerritoryID" ;
+    kpi:sourceClass aw:SalesTerritory ;
+    kpi:analyzedBy kpi:GeographyDimension ;
+    kpi:unit "currency" .
+
+kpi:RevenuePerCategory a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Revenue per Category"@en ;
+    rdfs:label "CA par Catégorie"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Important ;
+    kpi:formula "SUM(LineTotal) GROUP BY ProductCategoryID" ;
+    kpi:sourceClass aw:ProductCategory ;
+    kpi:analyzedBy kpi:ProductDimension ;
+    kpi:unit "currency" .
+
+# --- Volume KPIs ---
+
+kpi:TotalOrders a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Total Orders"@en ;
+    rdfs:label "Nombre Total de Commandes"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "COUNT(DISTINCT Sales.SalesOrderHeader.SalesOrderID)" ;
+    kpi:sqlQuery "SELECT COUNT(DISTINCT SalesOrderID) FROM Sales.SalesOrderHeader" ;
+    kpi:sourceTable "Sales.SalesOrderHeader" ;
+    kpi:sourceColumn "SalesOrderID" ;
+    kpi:sourceClass aw:SalesOrder ;
+    kpi:unit "count" .
+
+kpi:TotalUnitsSold a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Total Units Sold"@en ;
+    rdfs:label "Unités Vendues"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Sales.SalesOrderDetail.OrderQty)" ;
+    kpi:sqlQuery "SELECT SUM(OrderQty) FROM Sales.SalesOrderDetail" ;
+    kpi:sourceTable "Sales.SalesOrderDetail" ;
+    kpi:sourceColumn "OrderQty" ;
+    kpi:sourceClass aw:SalesOrderLine ;
+    kpi:sourceProperty aw:orderQty ;
+    kpi:unit "count" .
+
+# --- Salesperson Performance ---
+
+kpi:SalesPerSalesperson a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Sales per Salesperson"@en ;
+    rdfs:label "Ventes par Commercial"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(TotalDue) GROUP BY SalesPersonID" ;
+    kpi:sourceClass aw:SalesPerson ;
+    kpi:unit "currency" .
+
+kpi:QuotaAttainment a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Quota Attainment"@en ;
+    rdfs:label "Atteinte des Quotas"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "ActualSales / SalesQuota * 100" ;
+    kpi:sourceClass aw:SalesPerson ;
+    kpi:sourceProperty aw:salesQuota ;
+    kpi:unit "percentage" .
+
+# --- Profitability ---
+
+kpi:GrossProfit a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Gross Profit"@en ;
+    rdfs:label "Marge Brute"@fr ;
+    kpi:hasCategory kpi:SalesKPI, kpi:FinancialKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Sales.SalesOrderDetail.LineTotal) - SUM(Sales.SalesOrderDetail.OrderQty * Production.Product.StandardCost)" ;
+    kpi:sqlQuery "SELECT SUM(sod.LineTotal) - SUM(sod.OrderQty * p.StandardCost) FROM Sales.SalesOrderDetail sod JOIN Production.Product p ON sod.ProductID = p.ProductID" ;
+    kpi:sourceTable "Sales.SalesOrderDetail, Production.Product" ;
+    kpi:sourceColumn "LineTotal, OrderQty, StandardCost, ProductID" ;
+    kpi:unit "currency" .
+
+kpi:GrossMarginPercent a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Gross Margin %"@en ;
+    rdfs:label "Taux de Marge Brute"@fr ;
+    kpi:hasCategory kpi:SalesKPI, kpi:FinancialKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "(SUM(LineTotal) - SUM(OrderQty * StandardCost)) / SUM(LineTotal) * 100" ;
+    kpi:sqlQuery "SELECT (SUM(sod.LineTotal) - SUM(sod.OrderQty * p.StandardCost)) / SUM(sod.LineTotal) * 100 FROM Sales.SalesOrderDetail sod JOIN Production.Product p ON sod.ProductID = p.ProductID" ;
+    kpi:sourceTable "Sales.SalesOrderDetail, Production.Product" ;
+    kpi:sourceColumn "LineTotal, OrderQty, StandardCost" ;
+    kpi:unit "percentage" .
+
+# --- Delivery ---
+
+kpi:OnTimeDeliveryRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "On-Time Delivery Rate"@en ;
+    rdfs:label "Taux de Livraison à Temps"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "COUNT(CASE WHEN ShipDate <= DueDate THEN 1 END) / COUNT(*) * 100" ;
+    kpi:sqlQuery "SELECT CAST(SUM(CASE WHEN ShipDate <= DueDate THEN 1 ELSE 0 END) AS FLOAT) / COUNT(*) * 100 FROM Sales.SalesOrderHeader WHERE ShipDate IS NOT NULL" ;
+    kpi:sourceTable "Sales.SalesOrderHeader" ;
+    kpi:sourceColumn "ShipDate, DueDate" ;
+    kpi:sourceClass aw:SalesOrder ;
+    kpi:unit "percentage" .
+
+kpi:AverageShippingTime a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Average Shipping Time"@en ;
+    rdfs:label "Délai Moyen de Livraison"@fr ;
+    kpi:hasCategory kpi:SalesKPI ;
+    kpi:hasPriority kpi:Important ;
+    kpi:formula "AVG(DATEDIFF(DAY, OrderDate, ShipDate))" ;
+    kpi:sqlQuery "SELECT AVG(DATEDIFF(DAY, OrderDate, ShipDate)) FROM Sales.SalesOrderHeader WHERE ShipDate IS NOT NULL" ;
+    kpi:sourceTable "Sales.SalesOrderHeader" ;
+    kpi:sourceColumn "OrderDate, ShipDate" ;
+    kpi:sourceClass aw:SalesOrder ;
+    kpi:unit "days" .
+
+# =============================================================================
+# KPIs PRODUCTION
+# =============================================================================
+
+kpi:ProductionVolume a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Production Volume"@en ;
+    rdfs:label "Volume de Production"@fr ;
+    kpi:hasCategory kpi:ProductionKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Production.WorkOrder.OrderQty)" ;
+    kpi:sqlQuery "SELECT SUM(OrderQty) FROM Production.WorkOrder" ;
+    kpi:sourceTable "Production.WorkOrder" ;
+    kpi:sourceColumn "OrderQty" ;
+    kpi:sourceClass aw:WorkOrder ;
+    kpi:unit "count" .
+
+kpi:OEE a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Overall Equipment Effectiveness"@en ;
+    rdfs:label "Efficacité Globale des Équipements"@fr ;
+    kpi:hasCategory kpi:ProductionKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "Availability × Performance × Quality" ;
+    kpi:unit "percentage" .
+
+kpi:ScrapRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Scrap Rate"@en ;
+    rdfs:label "Taux de Rebut"@fr ;
+    kpi:hasCategory kpi:ProductionKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Production.WorkOrder.ScrappedQty) / SUM(Production.WorkOrder.OrderQty) * 100" ;
+    kpi:sqlQuery "SELECT SUM(ScrappedQty) * 100.0 / SUM(OrderQty) FROM Production.WorkOrder" ;
+    kpi:sourceTable "Production.WorkOrder" ;
+    kpi:sourceColumn "ScrappedQty, OrderQty" ;
+    kpi:sourceClass aw:WorkOrder ;
+    kpi:unit "percentage" .
+
+kpi:YieldRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Yield Rate"@en ;
+    rdfs:label "Taux de Rendement"@fr ;
+    kpi:hasCategory kpi:ProductionKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "(SUM(Production.WorkOrder.OrderQty) - SUM(Production.WorkOrder.ScrappedQty)) / SUM(Production.WorkOrder.OrderQty) * 100" ;
+    kpi:sqlQuery "SELECT (SUM(OrderQty) - SUM(ScrappedQty)) * 100.0 / SUM(OrderQty) FROM Production.WorkOrder" ;
+    kpi:sourceTable "Production.WorkOrder" ;
+    kpi:sourceColumn "OrderQty, ScrappedQty" ;
+    kpi:sourceClass aw:WorkOrder ;
+    kpi:unit "percentage" .
+
+kpi:WorkOrdersOnTime a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Work Orders On Time"@en ;
+    rdfs:label "Ordres de Fabrication à Temps"@fr ;
+    kpi:hasCategory kpi:ProductionKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "COUNT(CASE WHEN EndDate <= DueDate THEN 1 END) / COUNT(*) * 100" ;
+    kpi:sqlQuery "SELECT CAST(SUM(CASE WHEN EndDate <= DueDate THEN 1 ELSE 0 END) AS FLOAT) / COUNT(*) * 100 FROM Production.WorkOrder WHERE EndDate IS NOT NULL" ;
+    kpi:sourceTable "Production.WorkOrder" ;
+    kpi:sourceColumn "EndDate, DueDate" ;
+    kpi:sourceClass aw:WorkOrder ;
+    kpi:unit "percentage" .
+
+kpi:CycleTime a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Cycle Time"@en ;
+    rdfs:label "Temps de Cycle"@fr ;
+    kpi:hasCategory kpi:ProductionKPI ;
+    kpi:hasPriority kpi:Important ;
+    kpi:formula "AVG(DATEDIFF(DAY, StartDate, EndDate))" ;
+    kpi:sqlQuery "SELECT AVG(DATEDIFF(DAY, StartDate, EndDate)) FROM Production.WorkOrder WHERE EndDate IS NOT NULL" ;
+    kpi:sourceTable "Production.WorkOrder" ;
+    kpi:sourceColumn "StartDate, EndDate, StockedQty" ;
+    kpi:sourceClass aw:WorkOrder ;
+    kpi:unit "days" .
+
+kpi:CapacityUtilization a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Capacity Utilization"@en ;
+    rdfs:label "Utilisation de Capacité"@fr ;
+    kpi:hasCategory kpi:ProductionKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "ActualOutput / MaxCapacity * 100" ;
+    kpi:sourceClass aw:Location ;
+    kpi:unit "percentage" .
+
+kpi:ScrapCost a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Scrap Cost"@en ;
+    rdfs:label "Coût des Rebuts"@fr ;
+    kpi:hasCategory kpi:ProductionKPI ;
+    kpi:hasPriority kpi:Important ;
+    kpi:formula "SUM(Production.WorkOrder.ScrappedQty * Production.Product.StandardCost)" ;
+    kpi:sqlQuery "SELECT SUM(wo.ScrappedQty * p.StandardCost) FROM Production.WorkOrder wo JOIN Production.Product p ON wo.ProductID = p.ProductID" ;
+    kpi:sourceTable "Production.WorkOrder, Production.Product" ;
+    kpi:sourceColumn "ScrappedQty, ProductID, StandardCost" ;
+    kpi:sourceClass aw:WorkOrder, aw:Product ;
+    kpi:unit "currency" .
+
+# =============================================================================
+# KPIs PURCHASING
+# =============================================================================
+
+kpi:TotalPurchaseSpend a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Total Purchase Spend"@en ;
+    rdfs:label "Dépenses d'Achat Totales"@fr ;
+    kpi:hasCategory kpi:PurchasingKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Purchasing.PurchaseOrderHeader.TotalDue)" ;
+    kpi:sqlQuery "SELECT SUM(TotalDue) FROM Purchasing.PurchaseOrderHeader" ;
+    kpi:sourceTable "Purchasing.PurchaseOrderHeader" ;
+    kpi:sourceColumn "TotalDue" ;
+    kpi:sourceClass aw:PurchaseOrder ;
+    kpi:sourceProperty aw:totalDue ;
+    kpi:unit "currency" .
+
+kpi:VendorOnTimeDelivery a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Vendor On-Time Delivery"@en ;
+    rdfs:label "Livraison Fournisseur à Temps"@fr ;
+    kpi:hasCategory kpi:PurchasingKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "OnTimePOs / TotalPOs * 100" ;
+    kpi:sourceClass aw:Vendor, aw:PurchaseOrder ;
+    kpi:unit "percentage" .
+
+kpi:VendorQualityRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Vendor Quality Rate"@en ;
+    rdfs:label "Taux de Qualité Fournisseur"@fr ;
+    kpi:hasCategory kpi:PurchasingKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "(SUM(ReceivedQty) - SUM(RejectedQty)) / SUM(ReceivedQty) * 100" ;
+    kpi:sqlQuery "SELECT (SUM(ReceivedQty) - SUM(RejectedQty)) * 100.0 / SUM(ReceivedQty) FROM Purchasing.PurchaseOrderDetail" ;
+    kpi:sourceTable "Purchasing.PurchaseOrderDetail" ;
+    kpi:sourceColumn "ReceivedQty, RejectedQty" ;
+    kpi:sourceClass aw:PurchaseOrderLine ;
+    kpi:unit "percentage" .
+
+kpi:PurchaseOrderCount a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Purchase Order Count"@en ;
+    rdfs:label "Nombre de Commandes d'Achat"@fr ;
+    kpi:hasCategory kpi:PurchasingKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "COUNT(DISTINCT Purchasing.PurchaseOrderHeader.PurchaseOrderID)" ;
+    kpi:sqlQuery "SELECT COUNT(DISTINCT PurchaseOrderID) FROM Purchasing.PurchaseOrderHeader" ;
+    kpi:sourceTable "Purchasing.PurchaseOrderHeader" ;
+    kpi:sourceColumn "PurchaseOrderID" ;
+    kpi:sourceClass aw:PurchaseOrder ;
+    kpi:unit "count" .
+
+kpi:RejectionRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Rejection Rate"@en ;
+    rdfs:label "Taux de Rejet"@fr ;
+    kpi:hasCategory kpi:PurchasingKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Purchasing.PurchaseOrderDetail.RejectedQty) / SUM(Purchasing.PurchaseOrderDetail.ReceivedQty) * 100" ;
+    kpi:sqlQuery "SELECT SUM(RejectedQty) * 100.0 / SUM(ReceivedQty) FROM Purchasing.PurchaseOrderDetail" ;
+    kpi:sourceTable "Purchasing.PurchaseOrderDetail" ;
+    kpi:sourceColumn "RejectedQty, ReceivedQty" ;
+    kpi:sourceClass aw:PurchaseOrderLine ;
+    kpi:unit "percentage" .
+
+kpi:SpendByVendor a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Spend by Vendor"@en ;
+    rdfs:label "Dépenses par Fournisseur"@fr ;
+    kpi:hasCategory kpi:PurchasingKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Purchasing.PurchaseOrderHeader.TotalDue) GROUP BY VendorID" ;
+    kpi:sqlQuery "SELECT VendorID, SUM(TotalDue) FROM Purchasing.PurchaseOrderHeader GROUP BY VendorID" ;
+    kpi:sourceTable "Purchasing.PurchaseOrderHeader" ;
+    kpi:sourceColumn "TotalDue, VendorID" ;
+    kpi:sourceClass aw:Vendor ;
+    kpi:unit "currency" .
+
+# =============================================================================
+# KPIs HUMAN RESOURCES
+# =============================================================================
+
+kpi:TotalHeadcount a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Total Headcount"@en ;
+    rdfs:label "Effectif Total"@fr ;
+    kpi:hasCategory kpi:HumanResourcesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "COUNT(DISTINCT HumanResources.Employee.BusinessEntityID)" ;
+    kpi:sqlQuery "SELECT COUNT(DISTINCT BusinessEntityID) FROM HumanResources.Employee" ;
+    kpi:sourceTable "HumanResources.Employee" ;
+    kpi:sourceColumn "BusinessEntityID" ;
+    kpi:sourceClass aw:Employee ;
+    kpi:unit "count" .
+
+kpi:HeadcountByDepartment a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Headcount by Department"@en ;
+    rdfs:label "Effectif par Département"@fr ;
+    kpi:hasCategory kpi:HumanResourcesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "COUNT(HumanResources.Employee.BusinessEntityID) GROUP BY DepartmentID" ;
+    kpi:sqlQuery "SELECT edh.DepartmentID, d.Name, COUNT(*) FROM HumanResources.EmployeeDepartmentHistory edh JOIN HumanResources.Department d ON edh.DepartmentID = d.DepartmentID WHERE edh.EndDate IS NULL GROUP BY edh.DepartmentID, d.Name" ;
+    kpi:sourceTable "HumanResources.Employee, HumanResources.EmployeeDepartmentHistory, HumanResources.Department" ;
+    kpi:sourceColumn "BusinessEntityID, DepartmentID" ;
+    kpi:sourceClass aw:Employee, aw:Department ;
+    kpi:analyzedBy kpi:OrganizationDimension ;
+    kpi:unit "count" .
+
+kpi:EmployeeTurnoverRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Employee Turnover Rate"@en ;
+    rdfs:label "Taux de Rotation du Personnel"@fr ;
+    kpi:hasCategory kpi:HumanResourcesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "Departures / AvgHeadcount * 100" ;
+    kpi:sourceClass aw:Employee ;
+    kpi:unit "percentage" .
+
+kpi:RetentionRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Retention Rate"@en ;
+    rdfs:label "Taux de Rétention"@fr ;
+    kpi:hasCategory kpi:HumanResourcesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "(StartCount - Departures) / StartCount * 100" ;
+    kpi:sourceClass aw:Employee ;
+    kpi:unit "percentage" .
+
+kpi:AverageTenure a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Average Tenure"@en ;
+    rdfs:label "Ancienneté Moyenne"@fr ;
+    kpi:hasCategory kpi:HumanResourcesKPI ;
+    kpi:hasPriority kpi:Important ;
+    kpi:formula "AVG(DATEDIFF(YEAR, HumanResources.Employee.HireDate, GETDATE()))" ;
+    kpi:sqlQuery "SELECT AVG(DATEDIFF(YEAR, HireDate, GETDATE())) FROM HumanResources.Employee" ;
+    kpi:sourceTable "HumanResources.Employee" ;
+    kpi:sourceColumn "HireDate" ;
+    kpi:sourceClass aw:Employee ;
+    kpi:sourceProperty aw:hireDate ;
+    kpi:unit "years" .
+
+kpi:AverageSalary a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Average Salary"@en ;
+    rdfs:label "Salaire Moyen"@fr ;
+    kpi:hasCategory kpi:HumanResourcesKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "AVG(Rate)" ;
+    kpi:sourceClass aw:Employee ;
+    kpi:sourceProperty aw:salary ;
+    kpi:unit "currency" .
+
+kpi:RevenuePerEmployee a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Revenue per Employee"@en ;
+    rdfs:label "CA par Employé"@fr ;
+    kpi:hasCategory kpi:HumanResourcesKPI, kpi:FinancialKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "TotalRevenue / Headcount" ;
+    kpi:sourceClass aw:Employee, aw:SalesOrder ;
+    kpi:unit "currency" .
+
+kpi:SickLeaveUsage a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Sick Leave Usage"@en ;
+    rdfs:label "Utilisation Congés Maladie"@fr ;
+    kpi:hasCategory kpi:HumanResourcesKPI ;
+    kpi:hasPriority kpi:Important ;
+    kpi:formula "AVG(HumanResources.Employee.SickLeaveHours)" ;
+    kpi:sqlQuery "SELECT AVG(SickLeaveHours) FROM HumanResources.Employee" ;
+    kpi:sourceTable "HumanResources.Employee" ;
+    kpi:sourceColumn "SickLeaveHours" ;
+    kpi:sourceClass aw:Employee ;
+    kpi:sourceProperty aw:sickLeaveHours ;
+    kpi:unit "hours" .
+
+kpi:VacationUsage a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Vacation Usage"@en ;
+    rdfs:label "Utilisation Congés"@fr ;
+    kpi:hasCategory kpi:HumanResourcesKPI ;
+    kpi:hasPriority kpi:Important ;
+    kpi:formula "AVG(HumanResources.Employee.VacationHours)" ;
+    kpi:sqlQuery "SELECT AVG(VacationHours) FROM HumanResources.Employee" ;
+    kpi:sourceTable "HumanResources.Employee" ;
+    kpi:sourceColumn "VacationHours" ;
+    kpi:sourceClass aw:Employee ;
+    kpi:sourceProperty aw:vacationHours ;
+    kpi:unit "hours" .
+
+# =============================================================================
+# KPIs CUSTOMER
+# =============================================================================
+
+kpi:TotalCustomers a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Total Customers"@en ;
+    rdfs:label "Nombre Total de Clients"@fr ;
+    kpi:hasCategory kpi:CustomerKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "COUNT(DISTINCT Sales.Customer.CustomerID)" ;
+    kpi:sqlQuery "SELECT COUNT(DISTINCT CustomerID) FROM Sales.Customer" ;
+    kpi:sourceTable "Sales.Customer" ;
+    kpi:sourceColumn "CustomerID" ;
+    kpi:sourceClass aw:Customer ;
+    kpi:unit "count" .
+
+kpi:NewCustomers a kpi:KeyPerformanceIndicator ;
+    rdfs:label "New Customers"@en ;
+    rdfs:label "Nouveaux Clients"@fr ;
+    kpi:hasCategory kpi:CustomerKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "COUNT(Customers WHERE FirstOrder in Period)" ;
+    kpi:sourceClass aw:Customer ;
+    kpi:unit "count" .
+
+kpi:CustomerRetentionRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Customer Retention Rate"@en ;
+    rdfs:label "Taux de Rétention Client"@fr ;
+    kpi:hasCategory kpi:CustomerKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "(EndCustomers - New) / StartCustomers * 100" ;
+    kpi:sourceClass aw:Customer ;
+    kpi:unit "percentage" .
+
+kpi:CustomerChurnRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Customer Churn Rate"@en ;
+    rdfs:label "Taux d'Attrition Client"@fr ;
+    kpi:hasCategory kpi:CustomerKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "LostCustomers / StartCustomers * 100" ;
+    kpi:sourceClass aw:Customer ;
+    kpi:unit "percentage" .
+
+kpi:CustomerLifetimeValue a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Customer Lifetime Value"@en ;
+    rdfs:label "Valeur Vie Client"@fr ;
+    kpi:hasCategory kpi:CustomerKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "AvgPurchaseValue × PurchaseFrequency × CustomerLifespan" ;
+    kpi:sourceClass aw:Customer, aw:SalesOrder ;
+    kpi:unit "currency" .
+
+kpi:AverageRevenuePerCustomer a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Average Revenue per Customer"@en ;
+    rdfs:label "CA Moyen par Client"@fr ;
+    kpi:hasCategory kpi:CustomerKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Sales.SalesOrderHeader.TotalDue) / COUNT(DISTINCT Sales.SalesOrderHeader.CustomerID)" ;
+    kpi:sqlQuery "SELECT SUM(TotalDue) / COUNT(DISTINCT CustomerID) FROM Sales.SalesOrderHeader" ;
+    kpi:sourceTable "Sales.SalesOrderHeader" ;
+    kpi:sourceColumn "TotalDue, CustomerID" ;
+    kpi:sourceClass aw:Customer ;
+    kpi:unit "currency" .
+
+kpi:RepeatPurchaseRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Repeat Purchase Rate"@en ;
+    rdfs:label "Taux de Réachat"@fr ;
+    kpi:hasCategory kpi:CustomerKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "COUNT(Customers with 2+ orders) / COUNT(DISTINCT CustomerID) * 100" ;
+    kpi:sqlQuery "SELECT COUNT(*) * 100.0 / (SELECT COUNT(DISTINCT CustomerID) FROM Sales.SalesOrderHeader) FROM (SELECT CustomerID, COUNT(*) as OrderCount FROM Sales.SalesOrderHeader GROUP BY CustomerID HAVING COUNT(*) >= 2) repeats" ;
+    kpi:sourceTable "Sales.SalesOrderHeader" ;
+    kpi:sourceColumn "CustomerID" ;
+    kpi:sourceClass aw:Customer, aw:SalesOrder ;
+    kpi:unit "percentage" .
+
+kpi:ReturnRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Return Rate"@en ;
+    rdfs:label "Taux de Retour"@fr ;
+    kpi:hasCategory kpi:CustomerKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "ReturnedOrders / TotalOrders * 100" ;
+    kpi:sourceClass aw:SalesOrder ;
+    kpi:unit "percentage" .
+
+# =============================================================================
+# KPIs INVENTORY
+# =============================================================================
+
+kpi:TotalInventoryValue a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Total Inventory Value"@en ;
+    rdfs:label "Valeur Totale du Stock"@fr ;
+    kpi:hasCategory kpi:InventoryKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Production.ProductInventory.Quantity * Production.Product.StandardCost)" ;
+    kpi:sqlQuery "SELECT SUM(inv.Quantity * p.StandardCost) FROM Production.ProductInventory inv JOIN Production.Product p ON inv.ProductID = p.ProductID" ;
+    kpi:sourceTable "Production.ProductInventory, Production.Product" ;
+    kpi:sourceColumn "Quantity, ProductID, StandardCost" ;
+    kpi:sourceClass aw:ProductInventory, aw:Product ;
+    kpi:unit "currency" .
+
+kpi:InventoryTurnover a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Inventory Turnover"@en ;
+    rdfs:label "Rotation des Stocks"@fr ;
+    kpi:hasCategory kpi:InventoryKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(Sales.SalesOrderDetail.OrderQty * Production.Product.StandardCost) / AVG(InventoryValue)" ;
+    kpi:sqlQuery "SELECT SUM(sod.OrderQty * p.StandardCost) / (SELECT SUM(inv.Quantity * p2.StandardCost) FROM Production.ProductInventory inv JOIN Production.Product p2 ON inv.ProductID = p2.ProductID) FROM Sales.SalesOrderDetail sod JOIN Production.Product p ON sod.ProductID = p.ProductID" ;
+    kpi:sourceTable "Sales.SalesOrderDetail, Production.Product, Production.ProductInventory" ;
+    kpi:sourceColumn "OrderQty, StandardCost, Quantity" ;
+    kpi:sourceClass aw:ProductInventory ;
+    kpi:unit "ratio" .
+
+kpi:DaysInventoryOutstanding a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Days Inventory Outstanding"@en ;
+    rdfs:label "Jours de Stock"@fr ;
+    kpi:hasCategory kpi:InventoryKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "365 / InventoryTurnover" ;
+    kpi:sourceClass aw:ProductInventory ;
+    kpi:unit "days" .
+
+kpi:StockoutRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Stockout Rate"@en ;
+    rdfs:label "Taux de Rupture"@fr ;
+    kpi:hasCategory kpi:InventoryKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "StockoutIncidents / TotalSKUs * 100" ;
+    kpi:sourceClass aw:ProductInventory ;
+    kpi:unit "percentage" .
+
+kpi:FillRate a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Fill Rate"@en ;
+    rdfs:label "Taux de Service"@fr ;
+    kpi:hasCategory kpi:InventoryKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "OrdersFilledComplete / TotalOrders * 100" ;
+    kpi:sourceClass aw:SalesOrder, aw:ProductInventory ;
+    kpi:unit "percentage" .
+
+kpi:ItemsBelowReorderPoint a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Items Below Reorder Point"@en ;
+    rdfs:label "Articles Sous Point de Commande"@fr ;
+    kpi:hasCategory kpi:InventoryKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "COUNT products WHERE SUM(Quantity) < ReorderPoint" ;
+    kpi:sqlQuery "SELECT COUNT(*) FROM (SELECT inv.ProductID, SUM(inv.Quantity) as TotalQty, p.ReorderPoint FROM Production.ProductInventory inv JOIN Production.Product p ON inv.ProductID = p.ProductID GROUP BY inv.ProductID, p.ReorderPoint HAVING SUM(inv.Quantity) < p.ReorderPoint) below" ;
+    kpi:sourceTable "Production.ProductInventory, Production.Product" ;
+    kpi:sourceColumn "Quantity, ProductID, ReorderPoint" ;
+    kpi:sourceClass aw:ProductInventory, aw:Product ;
+    kpi:sourceProperty aw:reorderPoint ;
+    kpi:unit "count" .
+
+kpi:ItemsBelowSafetyStock a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Items Below Safety Stock"@en ;
+    rdfs:label "Articles Sous Stock de Sécurité"@fr ;
+    kpi:hasCategory kpi:InventoryKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "COUNT products WHERE SUM(Quantity) < SafetyStockLevel" ;
+    kpi:sqlQuery "SELECT COUNT(*) FROM (SELECT inv.ProductID, SUM(inv.Quantity) as TotalQty, p.SafetyStockLevel FROM Production.ProductInventory inv JOIN Production.Product p ON inv.ProductID = p.ProductID GROUP BY inv.ProductID, p.SafetyStockLevel HAVING SUM(inv.Quantity) < p.SafetyStockLevel) below" ;
+    kpi:sourceTable "Production.ProductInventory, Production.Product" ;
+    kpi:sourceColumn "Quantity, ProductID, SafetyStockLevel" ;
+    kpi:sourceClass aw:ProductInventory, aw:Product ;
+    kpi:sourceProperty aw:safetyStockLevel ;
+    kpi:unit "count" .
+
+kpi:DeadStockPercent a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Dead Stock %"@en ;
+    rdfs:label "Stock Mort %"@fr ;
+    kpi:hasCategory kpi:InventoryKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "NoMovementItems / TotalItems * 100" ;
+    kpi:sourceClass aw:ProductInventory ;
+    kpi:unit "percentage" .
+
+kpi:InventoryAccuracy a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Inventory Accuracy"@en ;
+    rdfs:label "Précision du Stock"@fr ;
+    kpi:hasCategory kpi:InventoryKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SystemCount / PhysicalCount * 100" ;
+    kpi:sourceClass aw:ProductInventory ;
+    kpi:unit "percentage" .
+
+# =============================================================================
+# KPIs FINANCIAL
+# =============================================================================
+
+kpi:NetProfitMargin a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Net Profit Margin"@en ;
+    rdfs:label "Marge Nette"@fr ;
+    kpi:hasCategory kpi:FinancialKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "NetIncome / Revenue * 100" ;
+    kpi:unit "percentage" .
+
+kpi:COGS a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Cost of Goods Sold"@en ;
+    rdfs:label "Coût des Marchandises Vendues"@fr ;
+    kpi:hasCategory kpi:FinancialKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "SUM(StandardCost * QtySold)" ;
+    kpi:sourceClass aw:Product, aw:SalesOrderLine ;
+    kpi:sourceProperty aw:standardCost ;
+    kpi:unit "currency" .
+
+kpi:CashConversionCycle a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Cash Conversion Cycle"@en ;
+    rdfs:label "Cycle de Conversion de Trésorerie"@fr ;
+    kpi:hasCategory kpi:FinancialKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "DIO + DSO - DPO" ;
+    kpi:unit "days" .
+
+kpi:DaysSalesOutstanding a kpi:KeyPerformanceIndicator ;
+    rdfs:label "Days Sales Outstanding"@en ;
+    rdfs:label "Délai Moyen de Paiement Client"@fr ;
+    kpi:hasCategory kpi:FinancialKPI ;
+    kpi:hasPriority kpi:Critical ;
+    kpi:formula "(AR / Revenue) * Days" ;
+    kpi:unit "days" .
+
+# =============================================================================
+# PROPRIÉTÉS KPI
+# =============================================================================
+
+kpi:hasCategory a owl:ObjectProperty ;
+    rdfs:label "has category"@en ;
+    rdfs:label "appartient à la catégorie"@fr ;
+    rdfs:domain kpi:KeyPerformanceIndicator ;
+    rdfs:range kpi:KPICategory .
+
+kpi:hasPriority a owl:ObjectProperty ;
+    rdfs:label "has priority"@en ;
+    rdfs:label "a pour priorité"@fr ;
+    rdfs:domain kpi:KeyPerformanceIndicator ;
+    rdfs:range kpi:Priority .
+
+kpi:hasTarget a owl:ObjectProperty ;
+    rdfs:label "has target"@en ;
+    rdfs:label "a pour objectif"@fr ;
+    rdfs:domain kpi:KeyPerformanceIndicator ;
+    rdfs:range kpi:Target .
+
+kpi:hasThreshold a owl:ObjectProperty ;
+    rdfs:label "has threshold"@en ;
+    rdfs:label "a pour seuil"@fr ;
+    rdfs:domain kpi:KeyPerformanceIndicator ;
+    rdfs:range kpi:Threshold .
+
+kpi:analyzedBy a owl:ObjectProperty ;
+    rdfs:label "analyzed by"@en ;
+    rdfs:label "analysé par"@fr ;
+    rdfs:domain kpi:KeyPerformanceIndicator ;
+    rdfs:range kpi:Dimension .
+
+kpi:sourceClass a owl:ObjectProperty ;
+    rdfs:label "source class"@en ;
+    rdfs:label "classe source"@fr ;
+    rdfs:domain kpi:KeyPerformanceIndicator ;
+    rdfs:range owl:Class ;
+    rdfs:comment "Classe de l'ontologie principale utilisée pour calculer ce KPI."@fr .
+
+kpi:sourceProperty a owl:ObjectProperty ;
+    rdfs:label "source property"@en ;
+    rdfs:label "propriété source"@fr ;
+    rdfs:domain kpi:KeyPerformanceIndicator ;
+    rdfs:range owl:DatatypeProperty ;
+    rdfs:comment "Propriété de données utilisée pour calculer ce KPI."@fr .
+
+kpi:formula a owl:DatatypeProperty ;
+    rdfs:label "formula"@en ;
+    rdfs:label "formule"@fr ;
+    rdfs:domain kpi:KeyPerformanceIndicator ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Formule de calcul du KPI."@fr .
+
+kpi:sqlQuery a owl:DatatypeProperty ;
+    rdfs:label "SQL Query"@en ;
+    rdfs:label "Requête SQL"@fr ;
+    rdfs:domain kpi:KeyPerformanceIndicator ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Requête SQL exécutable pour calculer le KPI sur AdventureWorks."@fr .
+
+kpi:sourceTable a owl:DatatypeProperty ;
+    rdfs:label "Source Table"@en ;
+    rdfs:label "Table Source"@fr ;
+    rdfs:domain kpi:KeyPerformanceIndicator ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Table(s) source dans la base de données AdventureWorks."@fr .
+
+kpi:sourceColumn a owl:DatatypeProperty ;
+    rdfs:label "Source Column"@en ;
+    rdfs:label "Colonne Source"@fr ;
+    rdfs:domain kpi:KeyPerformanceIndicator ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Colonne(s) source utilisées pour le calcul du KPI."@fr .
+
+kpi:unit a owl:DatatypeProperty ;
+    rdfs:label "unit"@en ;
+    rdfs:label "unité"@fr ;
+    rdfs:domain kpi:KeyPerformanceIndicator ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Unité de mesure du KPI (currency, percentage, count, days, etc.)."@fr .
+
+kpi:targetValue a owl:DatatypeProperty ;
+    rdfs:label "target value"@en ;
+    rdfs:label "valeur cible"@fr ;
+    rdfs:domain kpi:Target ;
+    rdfs:range xsd:decimal .
+
+kpi:thresholdValue a owl:DatatypeProperty ;
+    rdfs:label "threshold value"@en ;
+    rdfs:label "valeur seuil"@fr ;
+    rdfs:domain kpi:Threshold ;
+    rdfs:range xsd:decimal .
+
+kpi:thresholdType a owl:DatatypeProperty ;
+    rdfs:label "threshold type"@en ;
+    rdfs:label "type de seuil"@fr ;
+    rdfs:domain kpi:Threshold ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Type: 'warning', 'critical', 'good', 'excellent'."@fr .
+
+# =============================================================================
+# FIN DE L'EXTENSION KPI
+# =============================================================================

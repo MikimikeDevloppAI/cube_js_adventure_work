@@ -1,0 +1,1463 @@
+{
+  "tables": {
+    "HumanResources.Department": {
+      "schema": "HumanResources",
+      "name": "Department",
+      "row_count": 16,
+      "columns": [
+        "DepartmentID",
+        "Name",
+        "GroupName"
+      ],
+      "primary_keys": [
+        "DepartmentID"
+      ],
+      "foreign_keys": []
+    },
+    "HumanResources.Employee": {
+      "schema": "HumanResources",
+      "name": "Employee",
+      "row_count": 290,
+      "columns": [
+        "BusinessEntityID",
+        "JobTitle",
+        "BirthDate",
+        "HireDate",
+        "Gender",
+        "VacationHours",
+        "SickLeaveHours",
+        "DepartmentID"
+      ],
+      "primary_keys": [
+        "BusinessEntityID"
+      ],
+      "foreign_keys": [
+        "DepartmentID"
+      ]
+    },
+    "Production.Location": {
+      "schema": "Production",
+      "name": "Location",
+      "row_count": 7,
+      "columns": [
+        "LocationID",
+        "Name"
+      ],
+      "primary_keys": [
+        "LocationID"
+      ],
+      "foreign_keys": []
+    },
+    "Production.Product": {
+      "schema": "Production",
+      "name": "Product",
+      "row_count": 350,
+      "columns": [
+        "ProductID",
+        "Name",
+        "ProductNumber",
+        "ProductSubcategoryID",
+        "ListPrice",
+        "StandardCost",
+        "SafetyStockLevel",
+        "ReorderPoint",
+        "Color",
+        "Size",
+        "Weight"
+      ],
+      "primary_keys": [
+        "ProductID"
+      ],
+      "foreign_keys": [
+        "ProductSubcategoryID"
+      ]
+    },
+    "Production.ProductCategory": {
+      "schema": "Production",
+      "name": "ProductCategory",
+      "row_count": 4,
+      "columns": [
+        "ProductCategoryID",
+        "Name"
+      ],
+      "primary_keys": [
+        "ProductCategoryID"
+      ],
+      "foreign_keys": []
+    },
+    "Production.ProductInventory": {
+      "schema": "Production",
+      "name": "ProductInventory",
+      "row_count": 696,
+      "columns": [
+        "ProductID",
+        "LocationID",
+        "Shelf",
+        "Bin",
+        "Quantity"
+      ],
+      "primary_keys": [],
+      "foreign_keys": [
+        "ProductID",
+        "LocationID"
+      ]
+    },
+    "Production.ProductSubcategory": {
+      "schema": "Production",
+      "name": "ProductSubcategory",
+      "row_count": 29,
+      "columns": [
+        "ProductSubcategoryID",
+        "ProductCategoryID",
+        "Name"
+      ],
+      "primary_keys": [
+        "ProductSubcategoryID"
+      ],
+      "foreign_keys": [
+        "ProductCategoryID"
+      ]
+    },
+    "Production.WorkOrder": {
+      "schema": "Production",
+      "name": "WorkOrder",
+      "row_count": 72591,
+      "columns": [
+        "WorkOrderID",
+        "ProductID",
+        "OrderQty",
+        "StockedQty",
+        "ScrappedQty",
+        "StartDate",
+        "EndDate",
+        "DueDate",
+        "ScrapReasonID"
+      ],
+      "primary_keys": [
+        "WorkOrderID"
+      ],
+      "foreign_keys": [
+        "ProductID",
+        "ScrapReasonID"
+      ]
+    },
+    "Purchasing.PurchaseOrderDetail": {
+      "schema": "Purchasing",
+      "name": "PurchaseOrderDetail",
+      "row_count": 12014,
+      "columns": [
+        "PurchaseOrderID",
+        "PurchaseOrderDetailID",
+        "ProductID",
+        "OrderQty",
+        "UnitPrice",
+        "LineTotal",
+        "ReceivedQty",
+        "RejectedQty",
+        "DueDate"
+      ],
+      "primary_keys": [
+        "PurchaseOrderDetailID"
+      ],
+      "foreign_keys": [
+        "PurchaseOrderID",
+        "ProductID"
+      ]
+    },
+    "Purchasing.PurchaseOrderHeader": {
+      "schema": "Purchasing",
+      "name": "PurchaseOrderHeader",
+      "row_count": 4012,
+      "columns": [
+        "PurchaseOrderID",
+        "VendorID",
+        "OrderDate",
+        "ShipDate",
+        "Status",
+        "SubTotal",
+        "TaxAmt",
+        "Freight",
+        "TotalDue"
+      ],
+      "primary_keys": [
+        "PurchaseOrderID"
+      ],
+      "foreign_keys": [
+        "VendorID"
+      ]
+    },
+    "Purchasing.Vendor": {
+      "schema": "Purchasing",
+      "name": "Vendor",
+      "row_count": 104,
+      "columns": [
+        "BusinessEntityID",
+        "Name",
+        "AccountNumber",
+        "CreditRating",
+        "ActiveFlag"
+      ],
+      "primary_keys": [
+        "BusinessEntityID"
+      ],
+      "foreign_keys": []
+    },
+    "Sales.Customer": {
+      "schema": "Sales",
+      "name": "Customer",
+      "row_count": 19820,
+      "columns": [
+        "CustomerID",
+        "TerritoryID",
+        "AccountNumber",
+        "CustomerType"
+      ],
+      "primary_keys": [
+        "CustomerID"
+      ],
+      "foreign_keys": [
+        "TerritoryID"
+      ]
+    },
+    "Sales.SalesOrderDetail": {
+      "schema": "Sales",
+      "name": "SalesOrderDetail",
+      "row_count": 125829,
+      "columns": [
+        "SalesOrderID",
+        "SalesOrderDetailID",
+        "ProductID",
+        "OrderQty",
+        "UnitPrice",
+        "UnitPriceDiscount",
+        "LineTotal"
+      ],
+      "primary_keys": [
+        "SalesOrderDetailID"
+      ],
+      "foreign_keys": [
+        "SalesOrderID",
+        "ProductID"
+      ]
+    },
+    "Sales.SalesOrderHeader": {
+      "schema": "Sales",
+      "name": "SalesOrderHeader",
+      "row_count": 31465,
+      "columns": [
+        "SalesOrderID",
+        "OrderDate",
+        "DueDate",
+        "ShipDate",
+        "Status",
+        "OnlineOrderFlag",
+        "CustomerID",
+        "SalesPersonID",
+        "TerritoryID",
+        "SubTotal",
+        "TaxAmt",
+        "Freight",
+        "TotalDue"
+      ],
+      "primary_keys": [
+        "SalesOrderID"
+      ],
+      "foreign_keys": [
+        "CustomerID",
+        "SalesPersonID",
+        "TerritoryID"
+      ]
+    },
+    "Sales.SalesPerson": {
+      "schema": "Sales",
+      "name": "SalesPerson",
+      "row_count": 17,
+      "columns": [
+        "BusinessEntityID",
+        "TerritoryID",
+        "SalesQuota",
+        "Bonus",
+        "CommissionPct",
+        "SalesYTD",
+        "SalesLastYear"
+      ],
+      "primary_keys": [
+        "BusinessEntityID"
+      ],
+      "foreign_keys": [
+        "TerritoryID"
+      ]
+    },
+    "Sales.SalesTerritory": {
+      "schema": "Sales",
+      "name": "SalesTerritory",
+      "row_count": 10,
+      "columns": [
+        "TerritoryID",
+        "Name",
+        "Group",
+        "CountryRegionCode"
+      ],
+      "primary_keys": [
+        "TerritoryID"
+      ],
+      "foreign_keys": []
+    }
+  },
+  "all_columns": {
+    "HumanResources.Department.DepartmentID": {
+      "table": "HumanResources.Department",
+      "column": "DepartmentID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "16",
+        "sum": "136",
+        "mean": 8.5
+      }
+    },
+    "HumanResources.Department.Name": {
+      "table": "HumanResources.Department",
+      "column": "Name",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "HumanResources.Department.GroupName": {
+      "table": "HumanResources.Department",
+      "column": "GroupName",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "HumanResources.Employee.BusinessEntityID": {
+      "table": "HumanResources.Employee",
+      "column": "BusinessEntityID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "290",
+        "sum": "42195",
+        "mean": 145.5
+      }
+    },
+    "HumanResources.Employee.JobTitle": {
+      "table": "HumanResources.Employee",
+      "column": "JobTitle",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "HumanResources.Employee.BirthDate": {
+      "table": "HumanResources.Employee",
+      "column": "BirthDate",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "HumanResources.Employee.HireDate": {
+      "table": "HumanResources.Employee",
+      "column": "HireDate",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "HumanResources.Employee.Gender": {
+      "table": "HumanResources.Employee",
+      "column": "Gender",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "HumanResources.Employee.VacationHours": {
+      "table": "HumanResources.Employee",
+      "column": "VacationHours",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "1",
+        "max": "98",
+        "sum": "13730",
+        "mean": 47.34
+      }
+    },
+    "HumanResources.Employee.SickLeaveHours": {
+      "table": "HumanResources.Employee",
+      "column": "SickLeaveHours",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "0",
+        "max": "79",
+        "sum": "11855",
+        "mean": 40.88
+      }
+    },
+    "HumanResources.Employee.DepartmentID": {
+      "table": "HumanResources.Employee",
+      "column": "DepartmentID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "16",
+        "sum": "2407",
+        "mean": 8.3
+      }
+    },
+    "Production.Location.LocationID": {
+      "table": "Production.Location",
+      "column": "LocationID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "7",
+        "sum": "28",
+        "mean": 4.0
+      }
+    },
+    "Production.Location.Name": {
+      "table": "Production.Location",
+      "column": "Name",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Production.Product.ProductID": {
+      "table": "Production.Product",
+      "column": "ProductID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "350",
+        "sum": "61425",
+        "mean": 175.5
+      }
+    },
+    "Production.Product.Name": {
+      "table": "Production.Product",
+      "column": "Name",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Production.Product.ProductNumber": {
+      "table": "Production.Product",
+      "column": "ProductNumber",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Production.Product.ProductSubcategoryID": {
+      "table": "Production.Product",
+      "column": "ProductSubcategoryID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "29",
+        "sum": "5502",
+        "mean": 15.72
+      }
+    },
+    "Production.Product.ListPrice": {
+      "table": "Production.Product",
+      "column": "ListPrice",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 5.9,
+        "max": 3268.27,
+        "sum": 109399.25,
+        "mean": 312.57
+      }
+    },
+    "Production.Product.StandardCost": {
+      "table": "Production.Product",
+      "column": "StandardCost",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 3.05,
+        "max": 1775.22,
+        "sum": 58244.47,
+        "mean": 166.41
+      }
+    },
+    "Production.Product.SafetyStockLevel": {
+      "table": "Production.Product",
+      "column": "SafetyStockLevel",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "100",
+        "max": "991",
+        "sum": "191160",
+        "mean": 546.17
+      }
+    },
+    "Production.Product.ReorderPoint": {
+      "table": "Production.Product",
+      "column": "ReorderPoint",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "51",
+        "max": "499",
+        "sum": "98260",
+        "mean": 280.74
+      }
+    },
+    "Production.Product.Color": {
+      "table": "Production.Product",
+      "column": "Color",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Production.Product.Size": {
+      "table": "Production.Product",
+      "column": "Size",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Production.Product.Weight": {
+      "table": "Production.Product",
+      "column": "Weight",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 0.23,
+        "max": 24.83,
+        "sum": 3008.8,
+        "mean": 12.54
+      }
+    },
+    "Production.ProductCategory.ProductCategoryID": {
+      "table": "Production.ProductCategory",
+      "column": "ProductCategoryID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "4",
+        "sum": "10",
+        "mean": 2.5
+      }
+    },
+    "Production.ProductCategory.Name": {
+      "table": "Production.ProductCategory",
+      "column": "Name",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Production.ProductInventory.ProductID": {
+      "table": "Production.ProductInventory",
+      "column": "ProductID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "350",
+        "sum": "124193",
+        "mean": 178.44
+      }
+    },
+    "Production.ProductInventory.LocationID": {
+      "table": "Production.ProductInventory",
+      "column": "LocationID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "7",
+        "sum": "2870",
+        "mean": 4.12
+      }
+    },
+    "Production.ProductInventory.Shelf": {
+      "table": "Production.ProductInventory",
+      "column": "Shelf",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Production.ProductInventory.Bin": {
+      "table": "Production.ProductInventory",
+      "column": "Bin",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "1",
+        "max": "99",
+        "sum": "34775",
+        "mean": 49.96
+      }
+    },
+    "Production.ProductInventory.Quantity": {
+      "table": "Production.ProductInventory",
+      "column": "Quantity",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "0",
+        "max": "499",
+        "sum": "167855",
+        "mean": 241.17
+      }
+    },
+    "Production.ProductSubcategory.ProductSubcategoryID": {
+      "table": "Production.ProductSubcategory",
+      "column": "ProductSubcategoryID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "29",
+        "sum": "435",
+        "mean": 15.0
+      }
+    },
+    "Production.ProductSubcategory.ProductCategoryID": {
+      "table": "Production.ProductSubcategory",
+      "column": "ProductCategoryID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "4",
+        "sum": "79",
+        "mean": 2.72
+      }
+    },
+    "Production.ProductSubcategory.Name": {
+      "table": "Production.ProductSubcategory",
+      "column": "Name",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Production.WorkOrder.WorkOrderID": {
+      "table": "Production.WorkOrder",
+      "column": "WorkOrderID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "72591",
+        "sum": "2634762936",
+        "mean": 36296.0
+      }
+    },
+    "Production.WorkOrder.ProductID": {
+      "table": "Production.WorkOrder",
+      "column": "ProductID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "350",
+        "sum": "12739049",
+        "mean": 175.49
+      }
+    },
+    "Production.WorkOrder.OrderQty": {
+      "table": "Production.WorkOrder",
+      "column": "OrderQty",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "10",
+        "max": "499",
+        "sum": "18474029",
+        "mean": 254.49
+      }
+    },
+    "Production.WorkOrder.StockedQty": {
+      "table": "Production.WorkOrder",
+      "column": "StockedQty",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "10",
+        "max": "499",
+        "sum": "18046858",
+        "mean": 248.61
+      }
+    },
+    "Production.WorkOrder.ScrappedQty": {
+      "table": "Production.WorkOrder",
+      "column": "ScrappedQty",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "0",
+        "max": "24",
+        "sum": "427171",
+        "mean": 5.88
+      }
+    },
+    "Production.WorkOrder.StartDate": {
+      "table": "Production.WorkOrder",
+      "column": "StartDate",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Production.WorkOrder.EndDate": {
+      "table": "Production.WorkOrder",
+      "column": "EndDate",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Production.WorkOrder.DueDate": {
+      "table": "Production.WorkOrder",
+      "column": "DueDate",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Production.WorkOrder.ScrapReasonID": {
+      "table": "Production.WorkOrder",
+      "column": "ScrapReasonID",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": 1.0,
+        "max": 16.0,
+        "sum": 522119.0,
+        "mean": 8.49
+      }
+    },
+    "Purchasing.PurchaseOrderDetail.PurchaseOrderID": {
+      "table": "Purchasing.PurchaseOrderDetail",
+      "column": "PurchaseOrderID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "4012",
+        "sum": "23869025",
+        "mean": 1986.77
+      }
+    },
+    "Purchasing.PurchaseOrderDetail.PurchaseOrderDetailID": {
+      "table": "Purchasing.PurchaseOrderDetail",
+      "column": "PurchaseOrderDetailID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "12014",
+        "sum": "72174105",
+        "mean": 6007.5
+      }
+    },
+    "Purchasing.PurchaseOrderDetail.ProductID": {
+      "table": "Purchasing.PurchaseOrderDetail",
+      "column": "ProductID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "350",
+        "sum": "2128304",
+        "mean": 177.15
+      }
+    },
+    "Purchasing.PurchaseOrderDetail.OrderQty": {
+      "table": "Purchasing.PurchaseOrderDetail",
+      "column": "OrderQty",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "50",
+        "max": "499",
+        "sum": "3290814",
+        "mean": 273.91
+      }
+    },
+    "Purchasing.PurchaseOrderDetail.UnitPrice": {
+      "table": "Purchasing.PurchaseOrderDetail",
+      "column": "UnitPrice",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 2.77,
+        "max": 1943.27,
+        "sum": 1995185.08,
+        "mean": 166.07
+      }
+    },
+    "Purchasing.PurchaseOrderDetail.LineTotal": {
+      "table": "Purchasing.PurchaseOrderDetail",
+      "column": "LineTotal",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 208.31,
+        "max": 896778.74,
+        "sum": 550077840.53,
+        "mean": 45786.4
+      }
+    },
+    "Purchasing.PurchaseOrderDetail.ReceivedQty": {
+      "table": "Purchasing.PurchaseOrderDetail",
+      "column": "ReceivedQty",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "43",
+        "max": "499",
+        "sum": "3258728",
+        "mean": 271.24
+      }
+    },
+    "Purchasing.PurchaseOrderDetail.RejectedQty": {
+      "table": "Purchasing.PurchaseOrderDetail",
+      "column": "RejectedQty",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "0",
+        "max": "14",
+        "sum": "43039",
+        "mean": 3.58
+      }
+    },
+    "Purchasing.PurchaseOrderDetail.DueDate": {
+      "table": "Purchasing.PurchaseOrderDetail",
+      "column": "DueDate",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Purchasing.PurchaseOrderHeader.PurchaseOrderID": {
+      "table": "Purchasing.PurchaseOrderHeader",
+      "column": "PurchaseOrderID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "4012",
+        "sum": "8050078",
+        "mean": 2006.5
+      }
+    },
+    "Purchasing.PurchaseOrderHeader.VendorID": {
+      "table": "Purchasing.PurchaseOrderHeader",
+      "column": "VendorID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "104",
+        "sum": "209782",
+        "mean": 52.29
+      }
+    },
+    "Purchasing.PurchaseOrderHeader.OrderDate": {
+      "table": "Purchasing.PurchaseOrderHeader",
+      "column": "OrderDate",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Purchasing.PurchaseOrderHeader.ShipDate": {
+      "table": "Purchasing.PurchaseOrderHeader",
+      "column": "ShipDate",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Purchasing.PurchaseOrderHeader.Status": {
+      "table": "Purchasing.PurchaseOrderHeader",
+      "column": "Status",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "1",
+        "max": "4",
+        "sum": "14447",
+        "mean": 3.6
+      }
+    },
+    "Purchasing.PurchaseOrderHeader.SubTotal": {
+      "table": "Purchasing.PurchaseOrderHeader",
+      "column": "SubTotal",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 233.98,
+        "max": 1337796.98,
+        "sum": 550077840.53,
+        "mean": 137108.14
+      }
+    },
+    "Purchasing.PurchaseOrderHeader.TaxAmt": {
+      "table": "Purchasing.PurchaseOrderHeader",
+      "column": "TaxAmt",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 18.72,
+        "max": 107023.76,
+        "sum": 44006227.35,
+        "mean": 10968.65
+      }
+    },
+    "Purchasing.PurchaseOrderHeader.Freight": {
+      "table": "Purchasing.PurchaseOrderHeader",
+      "column": "Freight",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 3.68,
+        "max": 38581.61,
+        "sum": 11146881.8,
+        "mean": 2778.39
+      }
+    },
+    "Purchasing.PurchaseOrderHeader.TotalDue": {
+      "table": "Purchasing.PurchaseOrderHeader",
+      "column": "TotalDue",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 256.38,
+        "max": 1465841.9,
+        "sum": 605230949.6800001,
+        "mean": 150855.17
+      }
+    },
+    "Purchasing.Vendor.BusinessEntityID": {
+      "table": "Purchasing.Vendor",
+      "column": "BusinessEntityID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "104",
+        "sum": "5460",
+        "mean": 52.5
+      }
+    },
+    "Purchasing.Vendor.Name": {
+      "table": "Purchasing.Vendor",
+      "column": "Name",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Purchasing.Vendor.AccountNumber": {
+      "table": "Purchasing.Vendor",
+      "column": "AccountNumber",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Purchasing.Vendor.CreditRating": {
+      "table": "Purchasing.Vendor",
+      "column": "CreditRating",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "1",
+        "max": "5",
+        "sum": "339",
+        "mean": 3.26
+      }
+    },
+    "Purchasing.Vendor.ActiveFlag": {
+      "table": "Purchasing.Vendor",
+      "column": "ActiveFlag",
+      "dtype": "bool",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Sales.Customer.CustomerID": {
+      "table": "Sales.Customer",
+      "column": "CustomerID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "19820",
+        "sum": "196426110",
+        "mean": 9910.5
+      }
+    },
+    "Sales.Customer.TerritoryID": {
+      "table": "Sales.Customer",
+      "column": "TerritoryID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "10",
+        "sum": "110000",
+        "mean": 5.55
+      }
+    },
+    "Sales.Customer.AccountNumber": {
+      "table": "Sales.Customer",
+      "column": "AccountNumber",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Sales.Customer.CustomerType": {
+      "table": "Sales.Customer",
+      "column": "CustomerType",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Sales.SalesOrderDetail.SalesOrderID": {
+      "table": "Sales.SalesOrderDetail",
+      "column": "SalesOrderID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "31465",
+        "sum": "1980411736",
+        "mean": 15738.91
+      }
+    },
+    "Sales.SalesOrderDetail.SalesOrderDetailID": {
+      "table": "Sales.SalesOrderDetail",
+      "column": "SalesOrderDetailID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "125829",
+        "sum": "7916531535",
+        "mean": 62915.0
+      }
+    },
+    "Sales.SalesOrderDetail.ProductID": {
+      "table": "Sales.SalesOrderDetail",
+      "column": "ProductID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "350",
+        "sum": "22113554",
+        "mean": 175.74
+      }
+    },
+    "Sales.SalesOrderDetail.OrderQty": {
+      "table": "Sales.SalesOrderDetail",
+      "column": "OrderQty",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "1",
+        "max": "9",
+        "sum": "628336",
+        "mean": 4.99
+      }
+    },
+    "Sales.SalesOrderDetail.UnitPrice": {
+      "table": "Sales.SalesOrderDetail",
+      "column": "UnitPrice",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 5.9,
+        "max": 3268.27,
+        "sum": 39657727.09,
+        "mean": 315.17
+      }
+    },
+    "Sales.SalesOrderDetail.UnitPriceDiscount": {
+      "table": "Sales.SalesOrderDetail",
+      "column": "UnitPriceDiscount",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 0.0,
+        "max": 0.15,
+        "sum": 6299.8,
+        "mean": 0.05
+      }
+    },
+    "Sales.SalesOrderDetail.LineTotal": {
+      "table": "Sales.SalesOrderDetail",
+      "column": "LineTotal",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 5.02,
+        "max": 29414.43,
+        "sum": 188037320.93,
+        "mean": 1494.39
+      }
+    },
+    "Sales.SalesOrderHeader.SalesOrderID": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "SalesOrderID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "31465",
+        "sum": "495038845",
+        "mean": 15733.0
+      }
+    },
+    "Sales.SalesOrderHeader.OrderDate": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "OrderDate",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Sales.SalesOrderHeader.DueDate": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "DueDate",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Sales.SalesOrderHeader.ShipDate": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "ShipDate",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Sales.SalesOrderHeader.Status": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "Status",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": "1",
+        "max": "6",
+        "sum": "154858",
+        "mean": 4.92
+      }
+    },
+    "Sales.SalesOrderHeader.OnlineOrderFlag": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "OnlineOrderFlag",
+      "dtype": "bool",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Sales.SalesOrderHeader.CustomerID": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "CustomerID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "2",
+        "max": "19820",
+        "sum": "312430797",
+        "mean": 9929.47
+      }
+    },
+    "Sales.SalesOrderHeader.SalesPersonID": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "SalesPersonID",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": 1.0,
+        "max": 17.0,
+        "sum": 198055.0,
+        "mean": 8.99
+      }
+    },
+    "Sales.SalesOrderHeader.TerritoryID": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "TerritoryID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "10",
+        "sum": "175495",
+        "mean": 5.58
+      }
+    },
+    "Sales.SalesOrderHeader.SubTotal": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "SubTotal",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 5.9,
+        "max": 68622.95,
+        "sum": 188037320.93,
+        "mean": 5976.08
+      }
+    },
+    "Sales.SalesOrderHeader.TaxAmt": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "TaxAmt",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 0.47,
+        "max": 5489.84,
+        "sum": 15042986.15,
+        "mean": 478.09
+      }
+    },
+    "Sales.SalesOrderHeader.Freight": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "Freight",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 0.13,
+        "max": 2333.15,
+        "sum": 6570953.5600000005,
+        "mean": 208.83
+      }
+    },
+    "Sales.SalesOrderHeader.TotalDue": {
+      "table": "Sales.SalesOrderHeader",
+      "column": "TotalDue",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 6.5,
+        "max": 75968.68,
+        "sum": 209651260.64,
+        "mean": 6663.0
+      }
+    },
+    "Sales.SalesPerson.BusinessEntityID": {
+      "table": "Sales.SalesPerson",
+      "column": "BusinessEntityID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "17",
+        "sum": "153",
+        "mean": 9.0
+      }
+    },
+    "Sales.SalesPerson.TerritoryID": {
+      "table": "Sales.SalesPerson",
+      "column": "TerritoryID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "9",
+        "sum": "96",
+        "mean": 5.65
+      }
+    },
+    "Sales.SalesPerson.SalesQuota": {
+      "table": "Sales.SalesPerson",
+      "column": "SalesQuota",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 136861.37,
+        "max": 482543.87,
+        "sum": 5630951.109999999,
+        "mean": 331232.42
+      }
+    },
+    "Sales.SalesPerson.Bonus": {
+      "table": "Sales.SalesPerson",
+      "column": "Bonus",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 906.93,
+        "max": 9994.29,
+        "sum": 93604.6,
+        "mean": 5506.15
+      }
+    },
+    "Sales.SalesPerson.CommissionPct": {
+      "table": "Sales.SalesPerson",
+      "column": "CommissionPct",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 0.0101,
+        "max": 0.019,
+        "sum": 0.2391,
+        "mean": 0.01
+      }
+    },
+    "Sales.SalesPerson.SalesYTD": {
+      "table": "Sales.SalesPerson",
+      "column": "SalesYTD",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 781378.63,
+        "max": 2932405.0,
+        "sum": 34020209.900000006,
+        "mean": 2001188.82
+      }
+    },
+    "Sales.SalesPerson.SalesLastYear": {
+      "table": "Sales.SalesPerson",
+      "column": "SalesLastYear",
+      "dtype": "float64",
+      "is_numeric": true,
+      "is_key": false,
+      "stats": {
+        "min": 442696.03,
+        "max": 2465266.26,
+        "sum": 19572633.959999997,
+        "mean": 1151331.41
+      }
+    },
+    "Sales.SalesTerritory.TerritoryID": {
+      "table": "Sales.SalesTerritory",
+      "column": "TerritoryID",
+      "dtype": "int64",
+      "is_numeric": true,
+      "is_key": true,
+      "stats": {
+        "min": "1",
+        "max": "10",
+        "sum": "55",
+        "mean": 5.5
+      }
+    },
+    "Sales.SalesTerritory.Name": {
+      "table": "Sales.SalesTerritory",
+      "column": "Name",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Sales.SalesTerritory.Group": {
+      "table": "Sales.SalesTerritory",
+      "column": "Group",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    },
+    "Sales.SalesTerritory.CountryRegionCode": {
+      "table": "Sales.SalesTerritory",
+      "column": "CountryRegionCode",
+      "dtype": "object",
+      "is_numeric": false,
+      "is_key": false,
+      "stats": null
+    }
+  },
+  "kpi_formulas": {}
+}

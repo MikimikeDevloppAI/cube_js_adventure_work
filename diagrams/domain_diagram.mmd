@@ -1,0 +1,99 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e1f5fe', 'primaryTextColor': '#01579b', 'primaryBorderColor': '#0288d1', 'lineColor': '#0288d1', 'secondaryColor': '#fff3e0', 'tertiaryColor': '#f3e5f5'}}}%%
+
+graph TB
+    subgraph PERSON["📋 PERSON DOMAIN"]
+        BE[BusinessEntity<br/>─────────<br/>Supertype]
+        P[Person<br/>─────────<br/>firstName<br/>lastName<br/>email]
+        ADDR[Address<br/>─────────<br/>addressLine1<br/>city<br/>postalCode]
+        SP[StateProvince]
+        CR[CountryRegion]
+
+        BE --> P
+        P -->|hasAddress| ADDR
+        ADDR -->|locatedIn| SP
+        SP -->|partOfCountry| CR
+    end
+
+    subgraph HR["👥 HUMAN RESOURCES"]
+        EMP[Employee<br/>─────────<br/>jobTitle<br/>hireDate<br/>salary]
+        DEPT[Department<br/>─────────<br/>name]
+        SHIFT[Shift<br/>─────────<br/>startTime<br/>endTime]
+
+        P --> EMP
+        EMP -->|worksIn| DEPT
+        EMP -->|hasShift| SHIFT
+        EMP -->|reportsTo| EMP
+    end
+
+    subgraph PROD["�icing PRODUCTION"]
+        PCAT[ProductCategory<br/>─────────<br/>Bikes, Components<br/>Clothing, Accessories]
+        PSUB[ProductSubcategory<br/>─────────<br/>Mountain, Road<br/>Brakes, Wheels]
+        PRD[Product<br/>─────────<br/>productName<br/>productNumber<br/>listPrice<br/>standardCost]
+        PMOD[ProductModel]
+        INV[ProductInventory<br/>─────────<br/>quantity]
+        LOC[Location<br/>─────────<br/>name]
+        WO[WorkOrder<br/>─────────<br/>startDate<br/>endDate]
+        BOM[BillOfMaterials]
+
+        PCAT -->|hasSubcategory| PSUB
+        PSUB -->|containsProduct| PRD
+        PRD -->|hasModel| PMOD
+        PRD -->|hasComponent| PRD
+        INV -->|inventoryOf| PRD
+        INV -->|storedAt| LOC
+        WO -->|producesProduct| PRD
+        BOM -.->|defines| PRD
+    end
+
+    subgraph PURCH["📦 PURCHASING"]
+        VEN[Vendor<br/>─────────<br/>vendorName<br/>creditRating]
+        PO[PurchaseOrder<br/>─────────<br/>orderNumber<br/>orderDate<br/>totalDue]
+        POL[PurchaseOrderLine<br/>─────────<br/>quantity<br/>unitPrice]
+        SHIP[ShipMethod]
+
+        BE --> VEN
+        VEN -->|suppliedBy| PRD
+        PO -->|orderedFrom| VEN
+        PO -->|hasPurchaseLine| POL
+        POL -->|purchaseLineProduct| PRD
+        PO -->|shippedVia| SHIP
+    end
+
+    subgraph SALES["💰 SALES"]
+        CUST[Customer<br/>─────────<br/>accountNumber]
+        STORE[Store<br/>─────────<br/>name]
+        SO[SalesOrder<br/>─────────<br/>orderNumber<br/>orderDate<br/>totalDue<br/>status]
+        SOL[SalesOrderLine<br/>─────────<br/>quantity<br/>unitPrice<br/>lineTotal]
+        SPRS[SalesPerson<br/>─────────<br/>salesQuota<br/>bonus]
+        TERR[SalesTerritory<br/>─────────<br/>name<br/>salesYTD]
+        OFFER[SpecialOffer<br/>─────────<br/>discount]
+
+        BE --> CUST
+        CUST --> STORE
+        EMP --> SPRS
+        SO -->|placedBy| CUST
+        SO -->|handledBy| SPRS
+        SO -->|hasSalesLine| SOL
+        SOL -->|salesLineProduct| PRD
+        SOL -->|hasSpecialOffer| OFFER
+        SPRS -->|assignedToTerritory| TERR
+        CUST -->|inTerritory| TERR
+    end
+
+    %% Cross-domain links
+    ADDR -.-> VEN
+    ADDR -.-> CUST
+
+    classDef supertype fill:#ffeb3b,stroke:#f57f17,stroke-width:3px
+    classDef person fill:#e3f2fd,stroke:#1976d2
+    classDef hr fill:#e8f5e9,stroke:#388e3c
+    classDef production fill:#fff3e0,stroke:#f57c00
+    classDef purchasing fill:#fce4ec,stroke:#c2185b
+    classDef sales fill:#f3e5f5,stroke:#7b1fa2
+
+    class BE supertype
+    class P,ADDR,SP,CR person
+    class EMP,DEPT,SHIFT hr
+    class PCAT,PSUB,PRD,PMOD,INV,LOC,WO,BOM production
+    class VEN,PO,POL,SHIP purchasing
+    class CUST,STORE,SO,SOL,SPRS,TERR,OFFER sales

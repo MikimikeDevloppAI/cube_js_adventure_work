@@ -1,0 +1,784 @@
+@prefix aw: <http://adventureworks.com/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# =============================================================================
+# ADVENTUREWORKS ONTOLOGY
+# =============================================================================
+# Version: 1.0
+# Description: Ontologie pour la base de données AdventureWorks de Microsoft
+# Basée sur les meilleures pratiques d'ontologie (W3C OWL, Schema.org, FOAF)
+# =============================================================================
+
+<http://adventureworks.com/ontology> a owl:Ontology ;
+    rdfs:label "AdventureWorks Ontology"@en ;
+    rdfs:label "Ontologie AdventureWorks"@fr ;
+    rdfs:comment "Ontologie décrivant le domaine métier d'Adventure Works Cycles, une entreprise fictive de fabrication de vélos."@fr ;
+    owl:versionInfo "1.0" .
+
+# =============================================================================
+# CLASSES PRINCIPALES (CORE CLASSES)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# ENTITÉ DE BASE (Supertype Pattern)
+# -----------------------------------------------------------------------------
+
+aw:BusinessEntity a owl:Class ;
+    rdfs:label "Business Entity"@en ;
+    rdfs:label "Entité Commerciale"@fr ;
+    rdfs:comment "Classe abstraite représentant toute entité pouvant avoir des relations commerciales (personne, organisation, fournisseur)."@fr ;
+    rdfs:subClassOf owl:Thing .
+
+# -----------------------------------------------------------------------------
+# DOMAINE: PERSONNE (Person Schema)
+# -----------------------------------------------------------------------------
+
+aw:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:label "Personne"@fr ;
+    rdfs:comment "Représente une personne physique dans le système."@fr ;
+    rdfs:subClassOf aw:BusinessEntity ;
+    rdfs:subClassOf foaf:Person .
+
+aw:Address a owl:Class ;
+    rdfs:label "Address"@en ;
+    rdfs:label "Adresse"@fr ;
+    rdfs:comment "Adresse postale d'une entité commerciale."@fr ;
+    rdfs:subClassOf schema:PostalAddress .
+
+aw:AddressType a owl:Class ;
+    rdfs:label "Address Type"@en ;
+    rdfs:label "Type d'Adresse"@fr ;
+    rdfs:comment "Classification des types d'adresses (domicile, bureau, livraison, facturation)."@fr ;
+    rdfs:subClassOf skos:Concept .
+
+aw:ContactType a owl:Class ;
+    rdfs:label "Contact Type"@en ;
+    rdfs:label "Type de Contact"@fr ;
+    rdfs:comment "Classification des types de contacts."@fr ;
+    rdfs:subClassOf skos:Concept .
+
+aw:CountryRegion a owl:Class ;
+    rdfs:label "Country/Region"@en ;
+    rdfs:label "Pays/Région"@fr ;
+    rdfs:comment "Pays ou région géographique."@fr ;
+    rdfs:subClassOf schema:Country .
+
+aw:StateProvince a owl:Class ;
+    rdfs:label "State/Province"@en ;
+    rdfs:label "État/Province"@fr ;
+    rdfs:comment "État ou province au sein d'un pays."@fr ;
+    rdfs:subClassOf schema:AdministrativeArea .
+
+# -----------------------------------------------------------------------------
+# DOMAINE: RESSOURCES HUMAINES (HumanResources Schema)
+# -----------------------------------------------------------------------------
+
+aw:Employee a owl:Class ;
+    rdfs:label "Employee"@en ;
+    rdfs:label "Employé"@fr ;
+    rdfs:comment "Personne employée par Adventure Works Cycles."@fr ;
+    rdfs:subClassOf aw:Person ;
+    rdfs:subClassOf org:Membership .
+
+aw:Department a owl:Class ;
+    rdfs:label "Department"@en ;
+    rdfs:label "Département"@fr ;
+    rdfs:comment "Unité organisationnelle au sein de l'entreprise."@fr ;
+    rdfs:subClassOf org:OrganizationalUnit .
+
+aw:Shift a owl:Class ;
+    rdfs:label "Shift"@en ;
+    rdfs:label "Équipe/Horaire"@fr ;
+    rdfs:comment "Période de travail définie (jour, soir, nuit)."@fr .
+
+aw:JobCandidate a owl:Class ;
+    rdfs:label "Job Candidate"@en ;
+    rdfs:label "Candidat"@fr ;
+    rdfs:comment "Personne postulant à un emploi."@fr ;
+    rdfs:subClassOf aw:Person .
+
+# -----------------------------------------------------------------------------
+# DOMAINE: PRODUCTION (Production Schema)
+# -----------------------------------------------------------------------------
+
+aw:Product a owl:Class ;
+    rdfs:label "Product"@en ;
+    rdfs:label "Produit"@fr ;
+    rdfs:comment "Article manufacturé ou vendu par Adventure Works."@fr ;
+    rdfs:subClassOf schema:Product .
+
+aw:ProductCategory a owl:Class ;
+    rdfs:label "Product Category"@en ;
+    rdfs:label "Catégorie de Produit"@fr ;
+    rdfs:comment "Classification de haut niveau des produits (Vélos, Composants, Vêtements, Accessoires)."@fr ;
+    rdfs:subClassOf skos:Concept .
+
+aw:ProductSubcategory a owl:Class ;
+    rdfs:label "Product Subcategory"@en ;
+    rdfs:label "Sous-catégorie de Produit"@fr ;
+    rdfs:comment "Classification détaillée des produits au sein d'une catégorie."@fr ;
+    rdfs:subClassOf skos:Concept .
+
+aw:ProductModel a owl:Class ;
+    rdfs:label "Product Model"@en ;
+    rdfs:label "Modèle de Produit"@fr ;
+    rdfs:comment "Modèle ou ligne de produits regroupant plusieurs variantes."@fr .
+
+aw:ProductDescription a owl:Class ;
+    rdfs:label "Product Description"@en ;
+    rdfs:label "Description de Produit"@fr ;
+    rdfs:comment "Description textuelle d'un produit dans différentes langues."@fr .
+
+aw:BillOfMaterials a owl:Class ;
+    rdfs:label "Bill of Materials"@en ;
+    rdfs:label "Nomenclature"@fr ;
+    rdfs:comment "Liste des composants nécessaires à la fabrication d'un produit."@fr .
+
+aw:WorkOrder a owl:Class ;
+    rdfs:label "Work Order"@en ;
+    rdfs:label "Ordre de Fabrication"@fr ;
+    rdfs:comment "Ordre de production pour la fabrication d'un produit."@fr .
+
+aw:Location a owl:Class ;
+    rdfs:label "Location"@en ;
+    rdfs:label "Emplacement"@fr ;
+    rdfs:comment "Emplacement physique dans l'entrepôt ou l'usine."@fr ;
+    rdfs:subClassOf schema:Place .
+
+aw:ProductInventory a owl:Class ;
+    rdfs:label "Product Inventory"@en ;
+    rdfs:label "Stock Produit"@fr ;
+    rdfs:comment "Quantité de produit disponible à un emplacement donné."@fr .
+
+aw:UnitMeasure a owl:Class ;
+    rdfs:label "Unit of Measure"@en ;
+    rdfs:label "Unité de Mesure"@fr ;
+    rdfs:comment "Unité de mesure pour les produits (pièce, kg, mètre, etc.)."@fr .
+
+aw:ScrapReason a owl:Class ;
+    rdfs:label "Scrap Reason"@en ;
+    rdfs:label "Motif de Rebut"@fr ;
+    rdfs:comment "Raison pour laquelle un produit a été mis au rebut."@fr .
+
+# -----------------------------------------------------------------------------
+# DOMAINE: ACHATS (Purchasing Schema)
+# -----------------------------------------------------------------------------
+
+aw:Vendor a owl:Class ;
+    rdfs:label "Vendor"@en ;
+    rdfs:label "Fournisseur"@fr ;
+    rdfs:comment "Entreprise fournissant des produits ou services à Adventure Works."@fr ;
+    rdfs:subClassOf aw:BusinessEntity ;
+    rdfs:subClassOf schema:Organization .
+
+aw:PurchaseOrder a owl:Class ;
+    rdfs:label "Purchase Order"@en ;
+    rdfs:label "Commande d'Achat"@fr ;
+    rdfs:comment "Commande passée à un fournisseur."@fr ;
+    rdfs:subClassOf schema:Order .
+
+aw:PurchaseOrderLine a owl:Class ;
+    rdfs:label "Purchase Order Line"@en ;
+    rdfs:label "Ligne de Commande d'Achat"@fr ;
+    rdfs:comment "Détail d'une ligne dans une commande d'achat."@fr .
+
+aw:ShipMethod a owl:Class ;
+    rdfs:label "Ship Method"@en ;
+    rdfs:label "Mode d'Expédition"@fr ;
+    rdfs:comment "Méthode de livraison des commandes."@fr .
+
+# -----------------------------------------------------------------------------
+# DOMAINE: VENTES (Sales Schema)
+# -----------------------------------------------------------------------------
+
+aw:Customer a owl:Class ;
+    rdfs:label "Customer"@en ;
+    rdfs:label "Client"@fr ;
+    rdfs:comment "Client achetant des produits Adventure Works."@fr ;
+    rdfs:subClassOf aw:BusinessEntity .
+
+aw:Store a owl:Class ;
+    rdfs:label "Store"@en ;
+    rdfs:label "Magasin"@fr ;
+    rdfs:comment "Point de vente ou revendeur."@fr ;
+    rdfs:subClassOf aw:Customer ;
+    rdfs:subClassOf schema:Store .
+
+aw:SalesOrder a owl:Class ;
+    rdfs:label "Sales Order"@en ;
+    rdfs:label "Commande de Vente"@fr ;
+    rdfs:comment "Commande passée par un client."@fr ;
+    rdfs:subClassOf schema:Order .
+
+aw:SalesOrderLine a owl:Class ;
+    rdfs:label "Sales Order Line"@en ;
+    rdfs:label "Ligne de Commande de Vente"@fr ;
+    rdfs:comment "Détail d'une ligne dans une commande de vente."@fr .
+
+aw:SalesPerson a owl:Class ;
+    rdfs:label "Sales Person"@en ;
+    rdfs:label "Commercial"@fr ;
+    rdfs:comment "Employé responsable des ventes."@fr ;
+    rdfs:subClassOf aw:Employee .
+
+aw:SalesTerritory a owl:Class ;
+    rdfs:label "Sales Territory"@en ;
+    rdfs:label "Territoire de Vente"@fr ;
+    rdfs:comment "Zone géographique assignée aux ventes."@fr ;
+    rdfs:subClassOf schema:Place .
+
+aw:SpecialOffer a owl:Class ;
+    rdfs:label "Special Offer"@en ;
+    rdfs:label "Offre Spéciale"@fr ;
+    rdfs:comment "Promotion ou réduction sur les produits."@fr ;
+    rdfs:subClassOf schema:Offer .
+
+aw:SalesReason a owl:Class ;
+    rdfs:label "Sales Reason"@en ;
+    rdfs:label "Motif de Vente"@fr ;
+    rdfs:comment "Raison pour laquelle un client a effectué un achat."@fr .
+
+aw:Currency a owl:Class ;
+    rdfs:label "Currency"@en ;
+    rdfs:label "Devise"@fr ;
+    rdfs:comment "Devise monétaire utilisée pour les transactions."@fr .
+
+aw:CreditCard a owl:Class ;
+    rdfs:label "Credit Card"@en ;
+    rdfs:label "Carte de Crédit"@fr ;
+    rdfs:comment "Information de carte de crédit d'un client."@fr .
+
+aw:ShoppingCartItem a owl:Class ;
+    rdfs:label "Shopping Cart Item"@en ;
+    rdfs:label "Article du Panier"@fr ;
+    rdfs:comment "Produit dans le panier d'achat en ligne."@fr .
+
+# =============================================================================
+# PROPRIÉTÉS D'OBJET (Object Properties - Relations)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Relations PERSON
+# -----------------------------------------------------------------------------
+
+aw:hasAddress a owl:ObjectProperty ;
+    rdfs:label "has address"@en ;
+    rdfs:label "a pour adresse"@fr ;
+    rdfs:domain aw:BusinessEntity ;
+    rdfs:range aw:Address .
+
+aw:addressType a owl:ObjectProperty ;
+    rdfs:label "address type"@en ;
+    rdfs:label "type d'adresse"@fr ;
+    rdfs:domain aw:Address ;
+    rdfs:range aw:AddressType .
+
+aw:locatedIn a owl:ObjectProperty ;
+    rdfs:label "located in"@en ;
+    rdfs:label "situé dans"@fr ;
+    rdfs:domain aw:Address ;
+    rdfs:range aw:StateProvince .
+
+aw:partOfCountry a owl:ObjectProperty ;
+    rdfs:label "part of country"@en ;
+    rdfs:label "fait partie du pays"@fr ;
+    rdfs:domain aw:StateProvince ;
+    rdfs:range aw:CountryRegion .
+
+# -----------------------------------------------------------------------------
+# Relations HUMAN RESOURCES
+# -----------------------------------------------------------------------------
+
+aw:worksIn a owl:ObjectProperty ;
+    rdfs:label "works in"@en ;
+    rdfs:label "travaille dans"@fr ;
+    rdfs:domain aw:Employee ;
+    rdfs:range aw:Department .
+
+aw:hasShift a owl:ObjectProperty ;
+    rdfs:label "has shift"@en ;
+    rdfs:label "a pour équipe"@fr ;
+    rdfs:domain aw:Employee ;
+    rdfs:range aw:Shift .
+
+aw:reportsTo a owl:ObjectProperty ;
+    rdfs:label "reports to"@en ;
+    rdfs:label "rend compte à"@fr ;
+    rdfs:domain aw:Employee ;
+    rdfs:range aw:Employee .
+
+# -----------------------------------------------------------------------------
+# Relations PRODUCTION
+# -----------------------------------------------------------------------------
+
+aw:belongsToCategory a owl:ObjectProperty ;
+    rdfs:label "belongs to category"@en ;
+    rdfs:label "appartient à la catégorie"@fr ;
+    rdfs:domain aw:ProductSubcategory ;
+    rdfs:range aw:ProductCategory .
+
+aw:hasSubcategory a owl:ObjectProperty ;
+    rdfs:label "has subcategory"@en ;
+    rdfs:label "a pour sous-catégorie"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range aw:ProductSubcategory ;
+    owl:inverseOf aw:containsProduct .
+
+aw:containsProduct a owl:ObjectProperty ;
+    rdfs:label "contains product"@en ;
+    rdfs:label "contient le produit"@fr ;
+    rdfs:domain aw:ProductSubcategory ;
+    rdfs:range aw:Product .
+
+aw:hasModel a owl:ObjectProperty ;
+    rdfs:label "has model"@en ;
+    rdfs:label "a pour modèle"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range aw:ProductModel .
+
+aw:hasDescription a owl:ObjectProperty ;
+    rdfs:label "has description"@en ;
+    rdfs:label "a pour description"@fr ;
+    rdfs:domain aw:ProductModel ;
+    rdfs:range aw:ProductDescription .
+
+aw:hasComponent a owl:ObjectProperty ;
+    rdfs:label "has component"@en ;
+    rdfs:label "a pour composant"@fr ;
+    rdfs:comment "Relation entre un produit assemblé et ses composants."@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range aw:Product .
+
+aw:storedAt a owl:ObjectProperty ;
+    rdfs:label "stored at"@en ;
+    rdfs:label "stocké à"@fr ;
+    rdfs:domain aw:ProductInventory ;
+    rdfs:range aw:Location .
+
+aw:inventoryOf a owl:ObjectProperty ;
+    rdfs:label "inventory of"@en ;
+    rdfs:label "inventaire de"@fr ;
+    rdfs:domain aw:ProductInventory ;
+    rdfs:range aw:Product .
+
+aw:producesProduct a owl:ObjectProperty ;
+    rdfs:label "produces product"@en ;
+    rdfs:label "produit le produit"@fr ;
+    rdfs:domain aw:WorkOrder ;
+    rdfs:range aw:Product .
+
+aw:scrappedFor a owl:ObjectProperty ;
+    rdfs:label "scrapped for"@en ;
+    rdfs:label "mis au rebut pour"@fr ;
+    rdfs:domain aw:WorkOrder ;
+    rdfs:range aw:ScrapReason .
+
+# -----------------------------------------------------------------------------
+# Relations PURCHASING
+# -----------------------------------------------------------------------------
+
+aw:suppliedBy a owl:ObjectProperty ;
+    rdfs:label "supplied by"@en ;
+    rdfs:label "fourni par"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range aw:Vendor .
+
+aw:orderedFrom a owl:ObjectProperty ;
+    rdfs:label "ordered from"@en ;
+    rdfs:label "commandé à"@fr ;
+    rdfs:domain aw:PurchaseOrder ;
+    rdfs:range aw:Vendor .
+
+aw:hasPurchaseLine a owl:ObjectProperty ;
+    rdfs:label "has purchase line"@en ;
+    rdfs:label "a pour ligne d'achat"@fr ;
+    rdfs:domain aw:PurchaseOrder ;
+    rdfs:range aw:PurchaseOrderLine .
+
+aw:purchaseLineProduct a owl:ObjectProperty ;
+    rdfs:label "purchase line product"@en ;
+    rdfs:label "produit de la ligne d'achat"@fr ;
+    rdfs:domain aw:PurchaseOrderLine ;
+    rdfs:range aw:Product .
+
+aw:shippedVia a owl:ObjectProperty ;
+    rdfs:label "shipped via"@en ;
+    rdfs:label "expédié via"@fr ;
+    rdfs:domain aw:PurchaseOrder ;
+    rdfs:range aw:ShipMethod .
+
+# -----------------------------------------------------------------------------
+# Relations SALES
+# -----------------------------------------------------------------------------
+
+aw:placedBy a owl:ObjectProperty ;
+    rdfs:label "placed by"@en ;
+    rdfs:label "passée par"@fr ;
+    rdfs:domain aw:SalesOrder ;
+    rdfs:range aw:Customer .
+
+aw:handledBy a owl:ObjectProperty ;
+    rdfs:label "handled by"@en ;
+    rdfs:label "gérée par"@fr ;
+    rdfs:domain aw:SalesOrder ;
+    rdfs:range aw:SalesPerson .
+
+aw:hasSalesLine a owl:ObjectProperty ;
+    rdfs:label "has sales line"@en ;
+    rdfs:label "a pour ligne de vente"@fr ;
+    rdfs:domain aw:SalesOrder ;
+    rdfs:range aw:SalesOrderLine .
+
+aw:salesLineProduct a owl:ObjectProperty ;
+    rdfs:label "sales line product"@en ;
+    rdfs:label "produit de la ligne de vente"@fr ;
+    rdfs:domain aw:SalesOrderLine ;
+    rdfs:range aw:Product .
+
+aw:hasSpecialOffer a owl:ObjectProperty ;
+    rdfs:label "has special offer"@en ;
+    rdfs:label "bénéficie de l'offre"@fr ;
+    rdfs:domain aw:SalesOrderLine ;
+    rdfs:range aw:SpecialOffer .
+
+aw:assignedToTerritory a owl:ObjectProperty ;
+    rdfs:label "assigned to territory"@en ;
+    rdfs:label "assigné au territoire"@fr ;
+    rdfs:domain aw:SalesPerson ;
+    rdfs:range aw:SalesTerritory .
+
+aw:inTerritory a owl:ObjectProperty ;
+    rdfs:label "in territory"@en ;
+    rdfs:label "dans le territoire"@fr ;
+    rdfs:domain aw:Customer ;
+    rdfs:range aw:SalesTerritory .
+
+aw:hasSalesReason a owl:ObjectProperty ;
+    rdfs:label "has sales reason"@en ;
+    rdfs:label "a pour motif de vente"@fr ;
+    rdfs:domain aw:SalesOrder ;
+    rdfs:range aw:SalesReason .
+
+aw:paidWith a owl:ObjectProperty ;
+    rdfs:label "paid with"@en ;
+    rdfs:label "payé avec"@fr ;
+    rdfs:domain aw:SalesOrder ;
+    rdfs:range aw:CreditCard .
+
+aw:ownsCreditCard a owl:ObjectProperty ;
+    rdfs:label "owns credit card"@en ;
+    rdfs:label "possède la carte de crédit"@fr ;
+    rdfs:domain aw:Person ;
+    rdfs:range aw:CreditCard .
+
+aw:usedCurrency a owl:ObjectProperty ;
+    rdfs:label "used currency"@en ;
+    rdfs:label "devise utilisée"@fr ;
+    rdfs:domain aw:SalesOrder ;
+    rdfs:range aw:Currency .
+
+# =============================================================================
+# PROPRIÉTÉS DE DONNÉES (Data Properties - Attributs)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Attributs PERSON
+# -----------------------------------------------------------------------------
+
+aw:firstName a owl:DatatypeProperty ;
+    rdfs:label "first name"@en ;
+    rdfs:label "prénom"@fr ;
+    rdfs:domain aw:Person ;
+    rdfs:range xsd:string .
+
+aw:lastName a owl:DatatypeProperty ;
+    rdfs:label "last name"@en ;
+    rdfs:label "nom de famille"@fr ;
+    rdfs:domain aw:Person ;
+    rdfs:range xsd:string .
+
+aw:middleName a owl:DatatypeProperty ;
+    rdfs:label "middle name"@en ;
+    rdfs:label "deuxième prénom"@fr ;
+    rdfs:domain aw:Person ;
+    rdfs:range xsd:string .
+
+aw:emailAddress a owl:DatatypeProperty ;
+    rdfs:label "email address"@en ;
+    rdfs:label "adresse email"@fr ;
+    rdfs:domain aw:Person ;
+    rdfs:range xsd:string .
+
+aw:phoneNumber a owl:DatatypeProperty ;
+    rdfs:label "phone number"@en ;
+    rdfs:label "numéro de téléphone"@fr ;
+    rdfs:domain aw:Person ;
+    rdfs:range xsd:string .
+
+aw:addressLine1 a owl:DatatypeProperty ;
+    rdfs:label "address line 1"@en ;
+    rdfs:label "ligne d'adresse 1"@fr ;
+    rdfs:domain aw:Address ;
+    rdfs:range xsd:string .
+
+aw:addressLine2 a owl:DatatypeProperty ;
+    rdfs:label "address line 2"@en ;
+    rdfs:label "ligne d'adresse 2"@fr ;
+    rdfs:domain aw:Address ;
+    rdfs:range xsd:string .
+
+aw:city a owl:DatatypeProperty ;
+    rdfs:label "city"@en ;
+    rdfs:label "ville"@fr ;
+    rdfs:domain aw:Address ;
+    rdfs:range xsd:string .
+
+aw:postalCode a owl:DatatypeProperty ;
+    rdfs:label "postal code"@en ;
+    rdfs:label "code postal"@fr ;
+    rdfs:domain aw:Address ;
+    rdfs:range xsd:string .
+
+# -----------------------------------------------------------------------------
+# Attributs EMPLOYEE
+# -----------------------------------------------------------------------------
+
+aw:jobTitle a owl:DatatypeProperty ;
+    rdfs:label "job title"@en ;
+    rdfs:label "titre du poste"@fr ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:string .
+
+aw:hireDate a owl:DatatypeProperty ;
+    rdfs:label "hire date"@en ;
+    rdfs:label "date d'embauche"@fr ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:date .
+
+aw:birthDate a owl:DatatypeProperty ;
+    rdfs:label "birth date"@en ;
+    rdfs:label "date de naissance"@fr ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:date .
+
+aw:gender a owl:DatatypeProperty ;
+    rdfs:label "gender"@en ;
+    rdfs:label "genre"@fr ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:string .
+
+aw:salary a owl:DatatypeProperty ;
+    rdfs:label "salary"@en ;
+    rdfs:label "salaire"@fr ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:decimal .
+
+aw:vacationHours a owl:DatatypeProperty ;
+    rdfs:label "vacation hours"@en ;
+    rdfs:label "heures de congé"@fr ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:integer .
+
+aw:sickLeaveHours a owl:DatatypeProperty ;
+    rdfs:label "sick leave hours"@en ;
+    rdfs:label "heures de maladie"@fr ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:integer .
+
+# -----------------------------------------------------------------------------
+# Attributs PRODUCT
+# -----------------------------------------------------------------------------
+
+aw:productName a owl:DatatypeProperty ;
+    rdfs:label "product name"@en ;
+    rdfs:label "nom du produit"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:string .
+
+aw:productNumber a owl:DatatypeProperty ;
+    rdfs:label "product number"@en ;
+    rdfs:label "numéro de produit"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:string .
+
+aw:color a owl:DatatypeProperty ;
+    rdfs:label "color"@en ;
+    rdfs:label "couleur"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:string .
+
+aw:size a owl:DatatypeProperty ;
+    rdfs:label "size"@en ;
+    rdfs:label "taille"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:string .
+
+aw:weight a owl:DatatypeProperty ;
+    rdfs:label "weight"@en ;
+    rdfs:label "poids"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:decimal .
+
+aw:listPrice a owl:DatatypeProperty ;
+    rdfs:label "list price"@en ;
+    rdfs:label "prix catalogue"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:decimal .
+
+aw:standardCost a owl:DatatypeProperty ;
+    rdfs:label "standard cost"@en ;
+    rdfs:label "coût standard"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:decimal .
+
+aw:sellStartDate a owl:DatatypeProperty ;
+    rdfs:label "sell start date"@en ;
+    rdfs:label "date de début de vente"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:date .
+
+aw:sellEndDate a owl:DatatypeProperty ;
+    rdfs:label "sell end date"@en ;
+    rdfs:label "date de fin de vente"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:date .
+
+aw:safetyStockLevel a owl:DatatypeProperty ;
+    rdfs:label "safety stock level"@en ;
+    rdfs:label "niveau de stock de sécurité"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:integer .
+
+aw:reorderPoint a owl:DatatypeProperty ;
+    rdfs:label "reorder point"@en ;
+    rdfs:label "point de réapprovisionnement"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:integer .
+
+# -----------------------------------------------------------------------------
+# Attributs ORDER (Purchase & Sales)
+# -----------------------------------------------------------------------------
+
+aw:orderNumber a owl:DatatypeProperty ;
+    rdfs:label "order number"@en ;
+    rdfs:label "numéro de commande"@fr ;
+    rdfs:range xsd:string .
+
+aw:orderDate a owl:DatatypeProperty ;
+    rdfs:label "order date"@en ;
+    rdfs:label "date de commande"@fr ;
+    rdfs:range xsd:date .
+
+aw:dueDate a owl:DatatypeProperty ;
+    rdfs:label "due date"@en ;
+    rdfs:label "date d'échéance"@fr ;
+    rdfs:range xsd:date .
+
+aw:shipDate a owl:DatatypeProperty ;
+    rdfs:label "ship date"@en ;
+    rdfs:label "date d'expédition"@fr ;
+    rdfs:range xsd:date .
+
+aw:status a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:label "statut"@fr ;
+    rdfs:range xsd:string .
+
+aw:totalDue a owl:DatatypeProperty ;
+    rdfs:label "total due"@en ;
+    rdfs:label "montant total dû"@fr ;
+    rdfs:range xsd:decimal .
+
+aw:subTotal a owl:DatatypeProperty ;
+    rdfs:label "sub total"@en ;
+    rdfs:label "sous-total"@fr ;
+    rdfs:range xsd:decimal .
+
+aw:taxAmount a owl:DatatypeProperty ;
+    rdfs:label "tax amount"@en ;
+    rdfs:label "montant des taxes"@fr ;
+    rdfs:range xsd:decimal .
+
+aw:freight a owl:DatatypeProperty ;
+    rdfs:label "freight"@en ;
+    rdfs:label "frais de port"@fr ;
+    rdfs:range xsd:decimal .
+
+# -----------------------------------------------------------------------------
+# Attributs ORDER LINE
+# -----------------------------------------------------------------------------
+
+aw:quantity a owl:DatatypeProperty ;
+    rdfs:label "quantity"@en ;
+    rdfs:label "quantité"@fr ;
+    rdfs:range xsd:integer .
+
+aw:unitPrice a owl:DatatypeProperty ;
+    rdfs:label "unit price"@en ;
+    rdfs:label "prix unitaire"@fr ;
+    rdfs:range xsd:decimal .
+
+aw:lineTotal a owl:DatatypeProperty ;
+    rdfs:label "line total"@en ;
+    rdfs:label "total de la ligne"@fr ;
+    rdfs:range xsd:decimal .
+
+aw:discount a owl:DatatypeProperty ;
+    rdfs:label "discount"@en ;
+    rdfs:label "remise"@fr ;
+    rdfs:range xsd:decimal .
+
+# -----------------------------------------------------------------------------
+# Attributs SALES TERRITORY
+# -----------------------------------------------------------------------------
+
+aw:territoryName a owl:DatatypeProperty ;
+    rdfs:label "territory name"@en ;
+    rdfs:label "nom du territoire"@fr ;
+    rdfs:domain aw:SalesTerritory ;
+    rdfs:range xsd:string .
+
+aw:salesQuota a owl:DatatypeProperty ;
+    rdfs:label "sales quota"@en ;
+    rdfs:label "quota de ventes"@fr ;
+    rdfs:domain aw:SalesTerritory ;
+    rdfs:range xsd:decimal .
+
+aw:salesYTD a owl:DatatypeProperty ;
+    rdfs:label "sales YTD"@en ;
+    rdfs:label "ventes depuis le début de l'année"@fr ;
+    rdfs:domain aw:SalesTerritory ;
+    rdfs:range xsd:decimal .
+
+# -----------------------------------------------------------------------------
+# Attributs VENDOR
+# -----------------------------------------------------------------------------
+
+aw:vendorName a owl:DatatypeProperty ;
+    rdfs:label "vendor name"@en ;
+    rdfs:label "nom du fournisseur"@fr ;
+    rdfs:domain aw:Vendor ;
+    rdfs:range xsd:string .
+
+aw:creditRating a owl:DatatypeProperty ;
+    rdfs:label "credit rating"@en ;
+    rdfs:label "note de crédit"@fr ;
+    rdfs:domain aw:Vendor ;
+    rdfs:range xsd:integer .
+
+aw:activeFlag a owl:DatatypeProperty ;
+    rdfs:label "active flag"@en ;
+    rdfs:label "indicateur actif"@fr ;
+    rdfs:range xsd:boolean .
+
+# =============================================================================
+# FIN DE L'ONTOLOGIE
+# =============================================================================

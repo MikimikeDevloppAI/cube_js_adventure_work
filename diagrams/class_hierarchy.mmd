@@ -1,0 +1,265 @@
+%%{init: {'theme': 'forest'}}%%
+
+classDiagram
+    direction TB
+
+    %% === SUPERTYPE ===
+    class BusinessEntity {
+        <<abstract>>
+        +int businessEntityID
+        +guid rowguid
+        +datetime modifiedDate
+    }
+
+    %% === PERSON DOMAIN ===
+    class Person {
+        +string firstName
+        +string lastName
+        +string middleName
+        +string emailAddress
+        +string phoneNumber
+        +string personType
+    }
+
+    class Address {
+        +string addressLine1
+        +string addressLine2
+        +string city
+        +string postalCode
+    }
+
+    class StateProvince {
+        +string stateProvinceCode
+        +string name
+    }
+
+    class CountryRegion {
+        +string countryRegionCode
+        +string name
+    }
+
+    %% === HR DOMAIN ===
+    class Employee {
+        +string jobTitle
+        +date birthDate
+        +date hireDate
+        +decimal salary
+        +int vacationHours
+        +int sickLeaveHours
+        +string gender
+    }
+
+    class Department {
+        +string name
+        +string groupName
+    }
+
+    class Shift {
+        +string name
+        +time startTime
+        +time endTime
+    }
+
+    %% === PRODUCTION DOMAIN ===
+    class Product {
+        +string productName
+        +string productNumber
+        +string color
+        +string size
+        +decimal weight
+        +decimal listPrice
+        +decimal standardCost
+        +date sellStartDate
+        +date sellEndDate
+        +int safetyStockLevel
+        +int reorderPoint
+    }
+
+    class ProductCategory {
+        +string name
+    }
+
+    class ProductSubcategory {
+        +string name
+    }
+
+    class ProductModel {
+        +string name
+        +string catalogDescription
+    }
+
+    class ProductInventory {
+        +int quantity
+        +int bin
+        +int shelf
+    }
+
+    class Location {
+        +string name
+        +decimal costRate
+        +decimal availability
+    }
+
+    class WorkOrder {
+        +int orderQty
+        +date startDate
+        +date endDate
+        +date dueDate
+    }
+
+    class BillOfMaterials {
+        +decimal perAssemblyQty
+        +date startDate
+        +date endDate
+    }
+
+    %% === PURCHASING DOMAIN ===
+    class Vendor {
+        +string vendorName
+        +string accountNumber
+        +int creditRating
+        +boolean activeFlag
+    }
+
+    class PurchaseOrder {
+        +string orderNumber
+        +date orderDate
+        +date shipDate
+        +decimal subTotal
+        +decimal taxAmount
+        +decimal freight
+        +decimal totalDue
+        +int status
+    }
+
+    class PurchaseOrderLine {
+        +int quantity
+        +decimal unitPrice
+        +decimal lineTotal
+        +date dueDate
+    }
+
+    class ShipMethod {
+        +string name
+        +decimal shipBase
+        +decimal shipRate
+    }
+
+    %% === SALES DOMAIN ===
+    class Customer {
+        +string accountNumber
+    }
+
+    class Store {
+        +string name
+        +string demographics
+    }
+
+    class SalesOrder {
+        +string orderNumber
+        +date orderDate
+        +date dueDate
+        +date shipDate
+        +decimal subTotal
+        +decimal taxAmount
+        +decimal freight
+        +decimal totalDue
+        +string status
+        +boolean onlineOrderFlag
+    }
+
+    class SalesOrderLine {
+        +int quantity
+        +decimal unitPrice
+        +decimal discount
+        +decimal lineTotal
+    }
+
+    class SalesPerson {
+        +decimal salesQuota
+        +decimal bonus
+        +decimal commissionPct
+        +decimal salesYTD
+        +decimal salesLastYear
+    }
+
+    class SalesTerritory {
+        +string name
+        +string countryRegionCode
+        +string group
+        +decimal salesYTD
+        +decimal salesLastYear
+        +decimal costYTD
+        +decimal costLastYear
+    }
+
+    class SpecialOffer {
+        +string description
+        +decimal discountPct
+        +string type
+        +date startDate
+        +date endDate
+    }
+
+    class Currency {
+        +string currencyCode
+        +string name
+    }
+
+    class CreditCard {
+        +string cardType
+        +string cardNumber
+        +int expMonth
+        +int expYear
+    }
+
+    %% === INHERITANCE RELATIONSHIPS ===
+    BusinessEntity <|-- Person : extends
+    BusinessEntity <|-- Vendor : extends
+    BusinessEntity <|-- Customer : extends
+    Person <|-- Employee : extends
+    Employee <|-- SalesPerson : extends
+    Customer <|-- Store : extends
+
+    %% === PERSON RELATIONSHIPS ===
+    Person "1" --> "*" Address : hasAddress
+    Address "*" --> "1" StateProvince : locatedIn
+    StateProvince "*" --> "1" CountryRegion : partOfCountry
+
+    %% === HR RELATIONSHIPS ===
+    Employee "*" --> "1" Department : worksIn
+    Employee "*" --> "1" Shift : hasShift
+    Employee "*" --> "0..1" Employee : reportsTo
+
+    %% === PRODUCTION RELATIONSHIPS ===
+    ProductCategory "1" --> "*" ProductSubcategory : hasSubcategory
+    ProductSubcategory "1" --> "*" Product : containsProduct
+    Product "*" --> "0..1" ProductModel : hasModel
+    Product "1" --> "*" Product : hasComponent
+    ProductInventory "*" --> "1" Product : inventoryOf
+    ProductInventory "*" --> "1" Location : storedAt
+    WorkOrder "*" --> "1" Product : producesProduct
+    BillOfMaterials "*" --> "1" Product : parentProduct
+    BillOfMaterials "*" --> "1" Product : componentProduct
+
+    %% === PURCHASING RELATIONSHIPS ===
+    Vendor "1" --> "*" Product : suppliedBy
+    PurchaseOrder "*" --> "1" Vendor : orderedFrom
+    PurchaseOrder "1" --> "*" PurchaseOrderLine : hasPurchaseLine
+    PurchaseOrderLine "*" --> "1" Product : purchaseLineProduct
+    PurchaseOrder "*" --> "1" ShipMethod : shippedVia
+    PurchaseOrder "*" --> "1" Employee : approvedBy
+
+    %% === SALES RELATIONSHIPS ===
+    SalesOrder "*" --> "1" Customer : placedBy
+    SalesOrder "*" --> "0..1" SalesPerson : handledBy
+    SalesOrder "1" --> "*" SalesOrderLine : hasSalesLine
+    SalesOrderLine "*" --> "1" Product : salesLineProduct
+    SalesOrderLine "*" --> "0..1" SpecialOffer : hasSpecialOffer
+    SalesPerson "*" --> "0..1" SalesTerritory : assignedToTerritory
+    Customer "*" --> "0..1" SalesTerritory : inTerritory
+    SalesOrder "*" --> "0..1" Currency : usedCurrency
+    SalesOrder "*" --> "0..1" CreditCard : paidWith
+    Person "1" --> "*" CreditCard : ownsCreditCard
+    SalesOrder "*" --> "1" Address : shipToAddress
+    SalesOrder "*" --> "1" Address : billToAddress

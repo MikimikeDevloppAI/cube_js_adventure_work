@@ -1,0 +1,11 @@
+TerritoryID,Name,Group,CountryRegionCode
+1,Northwest,North America,US
+2,Northeast,North America,US
+3,Central,North America,US
+4,Southwest,North America,US
+5,Southeast,North America,US
+6,Canada,North America,CA
+7,France,Europe,FR
+8,Germany,Europe,DE
+9,Australia,Pacific,AU
+10,United Kingdom,Europe,GB

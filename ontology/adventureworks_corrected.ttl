@@ -1,0 +1,1147 @@
+@prefix aw: <http://adventureworks.com/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# =============================================================================
+# ADVENTUREWORKS ONTOLOGY - VERSION CORRIGEE
+# =============================================================================
+# Version: 2.0 (Corrigee basee sur analyse des donnees reelles)
+# Date: 2025-12-08
+# Description: Ontologie alignee avec les vraies colonnes de la base AdventureWorks
+# =============================================================================
+
+<http://adventureworks.com/ontology> a owl:Ontology ;
+    rdfs:label "AdventureWorks Ontology"@en ;
+    rdfs:label "Ontologie AdventureWorks"@fr ;
+    rdfs:comment "Ontologie corrigee basee sur l'analyse des donnees reelles d'Adventure Works Cycles."@fr ;
+    owl:versionInfo "2.0" .
+
+# =============================================================================
+# CLASSES PRINCIPALES - PERSON DOMAIN
+# =============================================================================
+
+aw:BusinessEntity a owl:Class ;
+    rdfs:label "Business Entity"@en ;
+    rdfs:label "Entite Commerciale"@fr ;
+    rdfs:comment "Supertype pour Person, Vendor, Customer. Table: Person.BusinessEntity"@fr ;
+    aw:sourceTable "Person.BusinessEntity" .
+
+aw:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:label "Personne"@fr ;
+    rdfs:subClassOf aw:BusinessEntity ;
+    aw:sourceTable "Person.Person" .
+
+aw:Address a owl:Class ;
+    rdfs:label "Address"@en ;
+    rdfs:label "Adresse"@fr ;
+    aw:sourceTable "Person.Address" .
+
+aw:StateProvince a owl:Class ;
+    rdfs:label "State Province"@en ;
+    rdfs:label "Etat Province"@fr ;
+    aw:sourceTable "Person.StateProvince" .
+
+aw:CountryRegion a owl:Class ;
+    rdfs:label "Country Region"@en ;
+    rdfs:label "Pays Region"@fr ;
+    aw:sourceTable "Person.CountryRegion" .
+
+# =============================================================================
+# CLASSES - HUMAN RESOURCES DOMAIN
+# =============================================================================
+
+aw:Employee a owl:Class ;
+    rdfs:label "Employee"@en ;
+    rdfs:label "Employe"@fr ;
+    rdfs:subClassOf aw:Person ;
+    rdfs:comment "Table: HumanResources.Employee - Cle: BusinessEntityID"@fr ;
+    aw:sourceTable "HumanResources.Employee" ;
+    aw:primaryKey "BusinessEntityID" .
+
+aw:Department a owl:Class ;
+    rdfs:label "Department"@en ;
+    rdfs:label "Departement"@fr ;
+    rdfs:comment "Table: HumanResources.Department - Cle: DepartmentID"@fr ;
+    aw:sourceTable "HumanResources.Department" ;
+    aw:primaryKey "DepartmentID" .
+
+aw:Shift a owl:Class ;
+    rdfs:label "Shift"@en ;
+    rdfs:label "Equipe"@fr ;
+    aw:sourceTable "HumanResources.Shift" .
+
+# =============================================================================
+# CLASSES - PRODUCTION DOMAIN
+# =============================================================================
+
+aw:Product a owl:Class ;
+    rdfs:label "Product"@en ;
+    rdfs:label "Produit"@fr ;
+    rdfs:comment "Table: Production.Product - Cle: ProductID"@fr ;
+    aw:sourceTable "Production.Product" ;
+    aw:primaryKey "ProductID" .
+
+aw:ProductCategory a owl:Class ;
+    rdfs:label "Product Category"@en ;
+    rdfs:label "Categorie de Produit"@fr ;
+    rdfs:comment "Table: Production.ProductCategory - Cle: ProductCategoryID"@fr ;
+    aw:sourceTable "Production.ProductCategory" ;
+    aw:primaryKey "ProductCategoryID" .
+
+aw:ProductSubcategory a owl:Class ;
+    rdfs:label "Product Subcategory"@en ;
+    rdfs:label "Sous-categorie de Produit"@fr ;
+    rdfs:comment "Table: Production.ProductSubcategory - Cle: ProductSubcategoryID"@fr ;
+    aw:sourceTable "Production.ProductSubcategory" ;
+    aw:primaryKey "ProductSubcategoryID" .
+
+aw:ProductInventory a owl:Class ;
+    rdfs:label "Product Inventory"@en ;
+    rdfs:label "Stock Produit"@fr ;
+    rdfs:comment "Table: Production.ProductInventory - Cle composite: ProductID + LocationID"@fr ;
+    aw:sourceTable "Production.ProductInventory" ;
+    aw:primaryKey "ProductID, LocationID" .
+
+aw:Location a owl:Class ;
+    rdfs:label "Location"@en ;
+    rdfs:label "Emplacement"@fr ;
+    rdfs:comment "Table: Production.Location - Cle: LocationID"@fr ;
+    aw:sourceTable "Production.Location" ;
+    aw:primaryKey "LocationID" .
+
+aw:WorkOrder a owl:Class ;
+    rdfs:label "Work Order"@en ;
+    rdfs:label "Ordre de Fabrication"@fr ;
+    rdfs:comment "Table: Production.WorkOrder - Cle: WorkOrderID"@fr ;
+    aw:sourceTable "Production.WorkOrder" ;
+    aw:primaryKey "WorkOrderID" .
+
+aw:ScrapReason a owl:Class ;
+    rdfs:label "Scrap Reason"@en ;
+    rdfs:label "Motif de Rebut"@fr ;
+    aw:sourceTable "Production.ScrapReason" ;
+    aw:primaryKey "ScrapReasonID" .
+
+# =============================================================================
+# CLASSES - PURCHASING DOMAIN
+# =============================================================================
+
+aw:Vendor a owl:Class ;
+    rdfs:label "Vendor"@en ;
+    rdfs:label "Fournisseur"@fr ;
+    rdfs:subClassOf aw:BusinessEntity ;
+    rdfs:comment "Table: Purchasing.Vendor - Cle: BusinessEntityID"@fr ;
+    aw:sourceTable "Purchasing.Vendor" ;
+    aw:primaryKey "BusinessEntityID" .
+
+aw:PurchaseOrderHeader a owl:Class ;
+    rdfs:label "Purchase Order"@en ;
+    rdfs:label "Commande d'Achat"@fr ;
+    rdfs:comment "Table: Purchasing.PurchaseOrderHeader - Cle: PurchaseOrderID"@fr ;
+    aw:sourceTable "Purchasing.PurchaseOrderHeader" ;
+    aw:primaryKey "PurchaseOrderID" .
+
+aw:PurchaseOrderDetail a owl:Class ;
+    rdfs:label "Purchase Order Detail"@en ;
+    rdfs:label "Ligne de Commande d'Achat"@fr ;
+    rdfs:comment "Table: Purchasing.PurchaseOrderDetail - Cle: PurchaseOrderDetailID"@fr ;
+    aw:sourceTable "Purchasing.PurchaseOrderDetail" ;
+    aw:primaryKey "PurchaseOrderDetailID" .
+
+# =============================================================================
+# CLASSES - SALES DOMAIN
+# =============================================================================
+
+aw:Customer a owl:Class ;
+    rdfs:label "Customer"@en ;
+    rdfs:label "Client"@fr ;
+    rdfs:comment "Table: Sales.Customer - Cle: CustomerID"@fr ;
+    aw:sourceTable "Sales.Customer" ;
+    aw:primaryKey "CustomerID" .
+
+aw:SalesOrderHeader a owl:Class ;
+    rdfs:label "Sales Order"@en ;
+    rdfs:label "Commande de Vente"@fr ;
+    rdfs:comment "Table: Sales.SalesOrderHeader - Cle: SalesOrderID"@fr ;
+    aw:sourceTable "Sales.SalesOrderHeader" ;
+    aw:primaryKey "SalesOrderID" .
+
+aw:SalesOrderDetail a owl:Class ;
+    rdfs:label "Sales Order Detail"@en ;
+    rdfs:label "Ligne de Commande de Vente"@fr ;
+    rdfs:comment "Table: Sales.SalesOrderDetail - Cle: SalesOrderDetailID"@fr ;
+    aw:sourceTable "Sales.SalesOrderDetail" ;
+    aw:primaryKey "SalesOrderDetailID" .
+
+aw:SalesPerson a owl:Class ;
+    rdfs:label "Sales Person"@en ;
+    rdfs:label "Commercial"@fr ;
+    rdfs:subClassOf aw:Employee ;
+    rdfs:comment "Table: Sales.SalesPerson - Cle: BusinessEntityID"@fr ;
+    aw:sourceTable "Sales.SalesPerson" ;
+    aw:primaryKey "BusinessEntityID" .
+
+aw:SalesTerritory a owl:Class ;
+    rdfs:label "Sales Territory"@en ;
+    rdfs:label "Territoire de Vente"@fr ;
+    rdfs:comment "Table: Sales.SalesTerritory - Cle: TerritoryID"@fr ;
+    aw:sourceTable "Sales.SalesTerritory" ;
+    aw:primaryKey "TerritoryID" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - EMPLOYEE (HumanResources.Employee)
+# =============================================================================
+
+aw:BusinessEntityID a owl:DatatypeProperty ;
+    rdfs:label "Business Entity ID"@en ;
+    rdfs:label "Identifiant Entite"@fr ;
+    rdfs:comment "Identifiant unique de l'employe. Cle primaire qui lie l'employe a la table Person.BusinessEntity. Colonne: BusinessEntityID"@fr ;
+    rdfs:comment "Unique identifier for the employee. Primary key linking to Person.BusinessEntity."@en ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "BusinessEntityID" ;
+    aw:semanticMeaning "Identifiant technique unique pour chaque employe dans le systeme RH"@fr .
+
+aw:JobTitle a owl:DatatypeProperty ;
+    rdfs:label "Job Title"@en ;
+    rdfs:label "Titre du Poste"@fr ;
+    rdfs:comment "Intitule officiel du poste occupe par l'employe (ex: Design Engineer, Production Technician). Colonne: JobTitle"@fr ;
+    rdfs:comment "Official job title held by the employee."@en ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "JobTitle" ;
+    aw:semanticMeaning "Designation du poste dans la hierarchie de l'entreprise"@fr .
+
+aw:BirthDate a owl:DatatypeProperty ;
+    rdfs:label "Birth Date"@en ;
+    rdfs:label "Date de Naissance"@fr ;
+    rdfs:comment "Date de naissance de l'employe. Utilisee pour les calculs d'age et les statistiques demographiques."@fr ;
+    rdfs:comment "Employee's date of birth. Used for age calculations and demographic statistics."@en ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:date ;
+    aw:sourceColumn "BirthDate" ;
+    aw:semanticMeaning "Permet de calculer l'age des employes et d'analyser la pyramide des ages"@fr .
+
+aw:HireDate a owl:DatatypeProperty ;
+    rdfs:label "Hire Date"@en ;
+    rdfs:label "Date d'Embauche"@fr ;
+    rdfs:comment "Date d'embauche de l'employe. Base pour le calcul de l'anciennete."@fr ;
+    rdfs:comment "Date when the employee was hired. Used for tenure calculations."@en ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:date ;
+    aw:sourceColumn "HireDate" ;
+    aw:semanticMeaning "Date de debut de contrat - calcul anciennete = DATEDIFF(YEAR, HireDate, GETDATE())"@fr ;
+    aw:usedInKPI "H009_AverageTenure" .
+
+aw:Gender a owl:DatatypeProperty ;
+    rdfs:label "Gender"@en ;
+    rdfs:label "Genre"@fr ;
+    rdfs:comment "Genre de l'employe. Valeurs: M (Masculin), F (Feminin). Utilise pour les analyses de diversite."@fr ;
+    rdfs:comment "Employee gender. Values: M (Male), F (Female). Used for diversity analytics."@en ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "Gender" ;
+    aw:allowedValues "M, F" ;
+    aw:semanticMeaning "Information demographique pour analyses RH et conformite egalite"@fr .
+
+aw:VacationHours a owl:DatatypeProperty ;
+    rdfs:label "Vacation Hours"@en ;
+    rdfs:label "Heures de Conge"@fr ;
+    rdfs:comment "Solde d'heures de conges payes disponibles. Diminue a chaque prise de conge."@fr ;
+    rdfs:comment "Available paid vacation hours balance. Decreases with each vacation taken."@en ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "VacationHours" ;
+    aw:valueRange "1-98" ;
+    aw:semanticMeaning "Compteur de droits aux conges - indicateur d'absenteisme potentiel"@fr ;
+    aw:usedInKPI "H014_VacationUsage" .
+
+aw:SickLeaveHours a owl:DatatypeProperty ;
+    rdfs:label "Sick Leave Hours"@en ;
+    rdfs:label "Heures de Maladie"@fr ;
+    rdfs:comment "Solde d'heures de conge maladie disponibles. Indicateur de sante et absenteisme."@fr ;
+    rdfs:comment "Available sick leave hours balance. Indicator of health and absenteeism."@en ;
+    rdfs:domain aw:Employee ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "SickLeaveHours" ;
+    aw:valueRange "0-79" ;
+    aw:semanticMeaning "Compteur de jours maladie - indicateur de sante organisationnelle"@fr ;
+    aw:usedInKPI "H013_SickLeaveUsage" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - DEPARTMENT (HumanResources.Department)
+# =============================================================================
+
+aw:DepartmentID a owl:DatatypeProperty ;
+    rdfs:label "Department ID"@en ;
+    rdfs:comment "Cle primaire Department. Colonne: DepartmentID"@fr ;
+    rdfs:domain aw:Department ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "DepartmentID" .
+
+aw:DepartmentName a owl:DatatypeProperty ;
+    rdfs:label "Department Name"@en ;
+    rdfs:label "Nom du Departement"@fr ;
+    rdfs:comment "Colonne: Name (string)"@fr ;
+    rdfs:domain aw:Department ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "Name" .
+
+aw:GroupName a owl:DatatypeProperty ;
+    rdfs:label "Group Name"@en ;
+    rdfs:label "Nom du Groupe"@fr ;
+    rdfs:comment "Colonne: GroupName (string) - Valeurs: Executive, R&D, Sales, Manufacturing, etc."@fr ;
+    rdfs:domain aw:Department ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "GroupName" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - PRODUCT (Production.Product)
+# =============================================================================
+
+aw:ProductID a owl:DatatypeProperty ;
+    rdfs:label "Product ID"@en ;
+    rdfs:comment "Cle primaire Product. Colonne: ProductID"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "ProductID" .
+
+aw:ProductName a owl:DatatypeProperty ;
+    rdfs:label "Product Name"@en ;
+    rdfs:label "Nom du Produit"@fr ;
+    rdfs:comment "Colonne: Name (string)"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "Name" .
+
+aw:ProductNumber a owl:DatatypeProperty ;
+    rdfs:label "Product Number"@en ;
+    rdfs:label "Numero de Produit"@fr ;
+    rdfs:comment "Colonne: ProductNumber (string)"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "ProductNumber" .
+
+aw:ListPrice a owl:DatatypeProperty ;
+    rdfs:label "List Price"@en ;
+    rdfs:label "Prix Catalogue"@fr ;
+    rdfs:comment "Colonne: ListPrice (float64) - Range: 5.90 - 3268.27"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "ListPrice" .
+
+aw:StandardCost a owl:DatatypeProperty ;
+    rdfs:label "Standard Cost"@en ;
+    rdfs:label "Cout Standard"@fr ;
+    rdfs:comment "Cout standard de fabrication ou d'achat du produit. CRITIQUE pour le calcul de la marge brute."@fr ;
+    rdfs:comment "Standard manufacturing or purchase cost. CRITICAL for gross margin calculation."@en ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "StandardCost" ;
+    aw:valueRange "3.05 - 1775.22" ;
+    aw:semanticMeaning "Cout de revient - base du calcul: Marge = LineTotal - (OrderQty * StandardCost)"@fr ;
+    aw:usedInKPI "S025_GrossProfit, S026_GrossMarginPct, P013_ScrapCost, I001_TotalInventoryValue, I006_InventoryTurnover" .
+
+aw:SafetyStockLevel a owl:DatatypeProperty ;
+    rdfs:label "Safety Stock Level"@en ;
+    rdfs:label "Niveau Stock Securite"@fr ;
+    rdfs:comment "Niveau minimum de stock a maintenir pour eviter les ruptures. Alerte si Quantity < SafetyStockLevel."@fr ;
+    rdfs:comment "Minimum stock level to maintain to avoid stockouts. Alert when Quantity < SafetyStockLevel."@en ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "SafetyStockLevel" ;
+    aw:valueRange "100-991" ;
+    aw:semanticMeaning "Seuil d'alerte critique - risque de rupture si stock inferieur"@fr ;
+    aw:usedInKPI "I018_ItemsBelowSafetyStock" .
+
+aw:ReorderPoint a owl:DatatypeProperty ;
+    rdfs:label "Reorder Point"@en ;
+    rdfs:label "Point de Reapprovisionnement"@fr ;
+    rdfs:comment "Seuil declenchant une commande de reapprovisionnement. Toujours >= SafetyStockLevel."@fr ;
+    rdfs:comment "Threshold triggering a reorder. Always >= SafetyStockLevel."@en ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "ReorderPoint" ;
+    aw:valueRange "51-499" ;
+    aw:semanticMeaning "Seuil de commande - declenche approvisionnement quand stock <= ReorderPoint"@fr ;
+    aw:usedInKPI "I017_ItemsBelowReorderPoint" .
+
+aw:Color a owl:DatatypeProperty ;
+    rdfs:label "Color"@en ;
+    rdfs:label "Couleur"@fr ;
+    rdfs:comment "Colonne: Color (string, nullable) - Valeurs: Black, Silver, Red, Blue, Yellow"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "Color" .
+
+aw:Size a owl:DatatypeProperty ;
+    rdfs:label "Size"@en ;
+    rdfs:label "Taille"@fr ;
+    rdfs:comment "Colonne: Size (string, nullable) - Valeurs: S, M, L, XL"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "Size" .
+
+aw:Weight a owl:DatatypeProperty ;
+    rdfs:label "Weight"@en ;
+    rdfs:label "Poids"@fr ;
+    rdfs:comment "Colonne: Weight (float64, nullable) - Range: 0.23-24.83"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "Weight" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - PRODUCT INVENTORY (Production.ProductInventory)
+# =============================================================================
+
+aw:Quantity a owl:DatatypeProperty ;
+    rdfs:label "Quantity"@en ;
+    rdfs:label "Quantite"@fr ;
+    rdfs:comment "Colonne: Quantity (int64) - Range: 0-499"@fr ;
+    rdfs:domain aw:ProductInventory ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "Quantity" .
+
+aw:Shelf a owl:DatatypeProperty ;
+    rdfs:label "Shelf"@en ;
+    rdfs:label "Etagere"@fr ;
+    rdfs:comment "Colonne: Shelf (string) - Valeurs: A, B, C, D, E"@fr ;
+    rdfs:domain aw:ProductInventory ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "Shelf" .
+
+aw:Bin a owl:DatatypeProperty ;
+    rdfs:label "Bin"@en ;
+    rdfs:label "Casier"@fr ;
+    rdfs:comment "Colonne: Bin (int64) - Range: 1-99"@fr ;
+    rdfs:domain aw:ProductInventory ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "Bin" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - LOCATION (Production.Location)
+# =============================================================================
+
+aw:LocationID a owl:DatatypeProperty ;
+    rdfs:label "Location ID"@en ;
+    rdfs:comment "Cle primaire Location. Colonne: LocationID"@fr ;
+    rdfs:domain aw:Location ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "LocationID" .
+
+aw:LocationName a owl:DatatypeProperty ;
+    rdfs:label "Location Name"@en ;
+    rdfs:label "Nom Emplacement"@fr ;
+    rdfs:comment "Colonne: Name (string)"@fr ;
+    rdfs:domain aw:Location ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "Name" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - WORK ORDER (Production.WorkOrder)
+# =============================================================================
+
+aw:WorkOrderID a owl:DatatypeProperty ;
+    rdfs:label "Work Order ID"@en ;
+    rdfs:comment "Cle primaire WorkOrder. Colonne: WorkOrderID"@fr ;
+    rdfs:domain aw:WorkOrder ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "WorkOrderID" .
+
+aw:OrderQty a owl:DatatypeProperty ;
+    rdfs:label "Order Quantity"@en ;
+    rdfs:label "Quantite Commandee"@fr ;
+    rdfs:comment "Colonne: OrderQty (int64) - Range: 10-499"@fr ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "OrderQty" .
+
+aw:StockedQty a owl:DatatypeProperty ;
+    rdfs:label "Stocked Quantity"@en ;
+    rdfs:label "Quantite Stockee"@fr ;
+    rdfs:comment "Colonne: StockedQty (int64) - Quantite effectivement stockee"@fr ;
+    rdfs:domain aw:WorkOrder ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "StockedQty" .
+
+aw:ScrappedQty a owl:DatatypeProperty ;
+    rdfs:label "Scrapped Quantity"@en ;
+    rdfs:label "Quantite Rebutee"@fr ;
+    rdfs:comment "Quantite mise au rebut pour defauts de fabrication. Base du calcul du taux de rebut."@fr ;
+    rdfs:comment "Quantity scrapped due to manufacturing defects. Used for scrap rate calculation."@en ;
+    rdfs:domain aw:WorkOrder ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "ScrappedQty" ;
+    aw:valueRange "0-24" ;
+    aw:semanticMeaning "Perte de production - ScrapRate = ScrappedQty / OrderQty * 100"@fr ;
+    aw:usedInKPI "P009_ScrapRate, P010_YieldRate, P013_ScrapCost" .
+
+aw:StartDate a owl:DatatypeProperty ;
+    rdfs:label "Start Date"@en ;
+    rdfs:label "Date Debut"@fr ;
+    rdfs:comment "Colonne: StartDate (datetime)"@fr ;
+    rdfs:domain aw:WorkOrder ;
+    rdfs:range xsd:dateTime ;
+    aw:sourceColumn "StartDate" .
+
+aw:EndDate a owl:DatatypeProperty ;
+    rdfs:label "End Date"@en ;
+    rdfs:label "Date Fin"@fr ;
+    rdfs:comment "Colonne: EndDate (datetime)"@fr ;
+    rdfs:domain aw:WorkOrder ;
+    rdfs:range xsd:dateTime ;
+    aw:sourceColumn "EndDate" .
+
+aw:DueDate a owl:DatatypeProperty ;
+    rdfs:label "Due Date"@en ;
+    rdfs:label "Date Echeance"@fr ;
+    rdfs:comment "Colonne: DueDate (datetime)"@fr ;
+    rdfs:range xsd:dateTime ;
+    aw:sourceColumn "DueDate" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - VENDOR (Purchasing.Vendor)
+# =============================================================================
+
+aw:VendorName a owl:DatatypeProperty ;
+    rdfs:label "Vendor Name"@en ;
+    rdfs:label "Nom Fournisseur"@fr ;
+    rdfs:comment "Colonne: Name (string)"@fr ;
+    rdfs:domain aw:Vendor ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "Name" .
+
+aw:AccountNumber a owl:DatatypeProperty ;
+    rdfs:label "Account Number"@en ;
+    rdfs:label "Numero de Compte"@fr ;
+    rdfs:comment "Colonne: AccountNumber (string)"@fr ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "AccountNumber" .
+
+aw:CreditRating a owl:DatatypeProperty ;
+    rdfs:label "Credit Rating"@en ;
+    rdfs:label "Note de Credit"@fr ;
+    rdfs:comment "Colonne: CreditRating (int64) - Range: 1-5"@fr ;
+    rdfs:domain aw:Vendor ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "CreditRating" .
+
+aw:ActiveFlag a owl:DatatypeProperty ;
+    rdfs:label "Active Flag"@en ;
+    rdfs:label "Indicateur Actif"@fr ;
+    rdfs:comment "Colonne: ActiveFlag (bool)"@fr ;
+    rdfs:domain aw:Vendor ;
+    rdfs:range xsd:boolean ;
+    aw:sourceColumn "ActiveFlag" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - PURCHASE ORDER (Purchasing.PurchaseOrderHeader)
+# =============================================================================
+
+aw:PurchaseOrderID a owl:DatatypeProperty ;
+    rdfs:label "Purchase Order ID"@en ;
+    rdfs:comment "Cle primaire PurchaseOrder. Colonne: PurchaseOrderID"@fr ;
+    rdfs:domain aw:PurchaseOrderHeader ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "PurchaseOrderID" .
+
+aw:OrderDate a owl:DatatypeProperty ;
+    rdfs:label "Order Date"@en ;
+    rdfs:label "Date de Commande"@fr ;
+    rdfs:comment "Colonne: OrderDate (datetime)"@fr ;
+    rdfs:range xsd:dateTime ;
+    aw:sourceColumn "OrderDate" .
+
+aw:ShipDate a owl:DatatypeProperty ;
+    rdfs:label "Ship Date"@en ;
+    rdfs:label "Date d'Expedition"@fr ;
+    rdfs:comment "Colonne: ShipDate (datetime)"@fr ;
+    rdfs:range xsd:dateTime ;
+    aw:sourceColumn "ShipDate" .
+
+aw:Status a owl:DatatypeProperty ;
+    rdfs:label "Status"@en ;
+    rdfs:label "Statut"@fr ;
+    rdfs:comment "Colonne: Status (int64) - 1=Pending, 2=Approved, 3=Rejected, 4=Complete"@fr ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "Status" .
+
+aw:SubTotal a owl:DatatypeProperty ;
+    rdfs:label "Sub Total"@en ;
+    rdfs:label "Sous-Total"@fr ;
+    rdfs:comment "Colonne: SubTotal (float64)"@fr ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "SubTotal" .
+
+aw:TaxAmt a owl:DatatypeProperty ;
+    rdfs:label "Tax Amount"@en ;
+    rdfs:label "Montant Taxes"@fr ;
+    rdfs:comment "Colonne: TaxAmt (float64)"@fr ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "TaxAmt" .
+
+aw:Freight a owl:DatatypeProperty ;
+    rdfs:label "Freight"@en ;
+    rdfs:label "Frais de Port"@fr ;
+    rdfs:comment "Colonne: Freight (float64)"@fr ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "Freight" .
+
+aw:TotalDue a owl:DatatypeProperty ;
+    rdfs:label "Total Due"@en ;
+    rdfs:label "Total a Payer"@fr ;
+    rdfs:comment "Montant total de la commande = SubTotal + TaxAmt + Freight. C'est LE chiffre d'affaires pour les ventes."@fr ;
+    rdfs:comment "Total order amount = SubTotal + TaxAmt + Freight. This IS the revenue for sales."@en ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "TotalDue" ;
+    aw:semanticMeaning "Chiffre d'affaires - KPI principal de vente"@fr ;
+    aw:formula "SubTotal + TaxAmt + Freight" ;
+    aw:usedInKPI "S001_TotalRevenue, S002_RevenueYTD, S005_AverageOrderValue, S008_RevenueByTerritory, C008_AvgRevenuePerCustomer, H023_RevenuePerEmployee" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - PURCHASE ORDER DETAIL (Purchasing.PurchaseOrderDetail)
+# =============================================================================
+
+aw:PurchaseOrderDetailID a owl:DatatypeProperty ;
+    rdfs:label "Purchase Order Detail ID"@en ;
+    rdfs:comment "Cle primaire PurchaseOrderDetail. Colonne: PurchaseOrderDetailID"@fr ;
+    rdfs:domain aw:PurchaseOrderDetail ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "PurchaseOrderDetailID" .
+
+aw:UnitPrice a owl:DatatypeProperty ;
+    rdfs:label "Unit Price"@en ;
+    rdfs:label "Prix Unitaire"@fr ;
+    rdfs:comment "Colonne: UnitPrice (float64)"@fr ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "UnitPrice" .
+
+aw:LineTotal a owl:DatatypeProperty ;
+    rdfs:label "Line Total"@en ;
+    rdfs:label "Total Ligne"@fr ;
+    rdfs:comment "Montant total de la ligne = OrderQty * UnitPrice * (1 - UnitPriceDiscount). Base pour le calcul de la marge brute."@fr ;
+    rdfs:comment "Line total = OrderQty * UnitPrice * (1 - UnitPriceDiscount). Used for gross margin calculation."@en ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "LineTotal" ;
+    aw:semanticMeaning "Revenue par ligne - somme = chiffre d'affaires produits"@fr ;
+    aw:formula "OrderQty * UnitPrice * (1 - UnitPriceDiscount)" ;
+    aw:usedInKPI "S025_GrossProfit, S026_GrossMarginPct" .
+
+aw:ReceivedQty a owl:DatatypeProperty ;
+    rdfs:label "Received Quantity"@en ;
+    rdfs:label "Quantite Recue"@fr ;
+    rdfs:comment "Colonne: ReceivedQty (int64) - Uniquement pour PurchaseOrderDetail"@fr ;
+    rdfs:domain aw:PurchaseOrderDetail ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "ReceivedQty" .
+
+aw:RejectedQty a owl:DatatypeProperty ;
+    rdfs:label "Rejected Quantity"@en ;
+    rdfs:label "Quantite Rejetee"@fr ;
+    rdfs:comment "Quantite rejetee pour non-conformite qualite. Indicateur de performance fournisseur."@fr ;
+    rdfs:comment "Quantity rejected for quality non-conformance. Vendor performance indicator."@en ;
+    rdfs:domain aw:PurchaseOrderDetail ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "RejectedQty" ;
+    aw:valueRange "0-14" ;
+    aw:semanticMeaning "Qualite fournisseur - RejectionRate = RejectedQty / ReceivedQty * 100"@fr ;
+    aw:usedInKPI "PU017_RejectionRate" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - CUSTOMER (Sales.Customer)
+# =============================================================================
+
+aw:CustomerID a owl:DatatypeProperty ;
+    rdfs:label "Customer ID"@en ;
+    rdfs:comment "Cle primaire Customer. Colonne: CustomerID"@fr ;
+    rdfs:domain aw:Customer ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "CustomerID" .
+
+aw:CustomerType a owl:DatatypeProperty ;
+    rdfs:label "Customer Type"@en ;
+    rdfs:label "Type de Client"@fr ;
+    rdfs:comment "Colonne: CustomerType (string) - Valeurs: S (Store), I (Individual)"@fr ;
+    rdfs:domain aw:Customer ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "CustomerType" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - SALES ORDER (Sales.SalesOrderHeader)
+# =============================================================================
+
+aw:SalesOrderID a owl:DatatypeProperty ;
+    rdfs:label "Sales Order ID"@en ;
+    rdfs:comment "Cle primaire SalesOrder. Colonne: SalesOrderID"@fr ;
+    rdfs:domain aw:SalesOrderHeader ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "SalesOrderID" .
+
+aw:OnlineOrderFlag a owl:DatatypeProperty ;
+    rdfs:label "Online Order Flag"@en ;
+    rdfs:label "Indicateur Commande En Ligne"@fr ;
+    rdfs:comment "Colonne: OnlineOrderFlag (bool) - True si commande en ligne"@fr ;
+    rdfs:domain aw:SalesOrderHeader ;
+    rdfs:range xsd:boolean ;
+    aw:sourceColumn "OnlineOrderFlag" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - SALES ORDER DETAIL (Sales.SalesOrderDetail)
+# =============================================================================
+
+aw:SalesOrderDetailID a owl:DatatypeProperty ;
+    rdfs:label "Sales Order Detail ID"@en ;
+    rdfs:comment "Cle primaire SalesOrderDetail. Colonne: SalesOrderDetailID"@fr ;
+    rdfs:domain aw:SalesOrderDetail ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "SalesOrderDetailID" .
+
+aw:UnitPriceDiscount a owl:DatatypeProperty ;
+    rdfs:label "Unit Price Discount"@en ;
+    rdfs:label "Remise Prix Unitaire"@fr ;
+    rdfs:comment "Colonne: UnitPriceDiscount (float64) - Range: 0-0.15 (15%)"@fr ;
+    rdfs:domain aw:SalesOrderDetail ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "UnitPriceDiscount" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - SALES PERSON (Sales.SalesPerson)
+# =============================================================================
+
+aw:SalesQuota a owl:DatatypeProperty ;
+    rdfs:label "Sales Quota"@en ;
+    rdfs:label "Quota de Ventes"@fr ;
+    rdfs:comment "Colonne: SalesQuota (float64) - Range: 136,861 - 482,543"@fr ;
+    rdfs:domain aw:SalesPerson ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "SalesQuota" .
+
+aw:Bonus a owl:DatatypeProperty ;
+    rdfs:label "Bonus"@en ;
+    rdfs:label "Prime"@fr ;
+    rdfs:comment "Colonne: Bonus (float64) - Range: 906 - 9994"@fr ;
+    rdfs:domain aw:SalesPerson ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "Bonus" .
+
+aw:CommissionPct a owl:DatatypeProperty ;
+    rdfs:label "Commission Percentage"@en ;
+    rdfs:label "Pourcentage Commission"@fr ;
+    rdfs:comment "Colonne: CommissionPct (float64) - Range: 0.01 - 0.02"@fr ;
+    rdfs:domain aw:SalesPerson ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "CommissionPct" .
+
+aw:SalesYTD a owl:DatatypeProperty ;
+    rdfs:label "Sales YTD"@en ;
+    rdfs:label "Ventes Annee en Cours"@fr ;
+    rdfs:comment "Colonne: SalesYTD (float64)"@fr ;
+    rdfs:domain aw:SalesPerson ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "SalesYTD" .
+
+aw:SalesLastYear a owl:DatatypeProperty ;
+    rdfs:label "Sales Last Year"@en ;
+    rdfs:label "Ventes Annee Precedente"@fr ;
+    rdfs:comment "Colonne: SalesLastYear (float64)"@fr ;
+    rdfs:domain aw:SalesPerson ;
+    rdfs:range xsd:decimal ;
+    aw:sourceColumn "SalesLastYear" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - SALES TERRITORY (Sales.SalesTerritory)
+# =============================================================================
+
+aw:TerritoryID a owl:DatatypeProperty ;
+    rdfs:label "Territory ID"@en ;
+    rdfs:comment "Cle primaire SalesTerritory. Colonne: TerritoryID"@fr ;
+    rdfs:domain aw:SalesTerritory ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "TerritoryID" .
+
+aw:TerritoryName a owl:DatatypeProperty ;
+    rdfs:label "Territory Name"@en ;
+    rdfs:label "Nom du Territoire"@fr ;
+    rdfs:comment "Colonne: Name (string)"@fr ;
+    rdfs:domain aw:SalesTerritory ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "Name" .
+
+aw:TerritoryGroup a owl:DatatypeProperty ;
+    rdfs:label "Territory Group"@en ;
+    rdfs:label "Groupe Territoire"@fr ;
+    rdfs:comment "Colonne: Group (string) - Valeurs: North America, Europe, Pacific"@fr ;
+    rdfs:domain aw:SalesTerritory ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "Group" .
+
+aw:CountryRegionCode a owl:DatatypeProperty ;
+    rdfs:label "Country Region Code"@en ;
+    rdfs:label "Code Pays Region"@fr ;
+    rdfs:comment "Colonne: CountryRegionCode (string) - Valeurs: US, CA, FR, DE, AU, GB"@fr ;
+    rdfs:domain aw:SalesTerritory ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "CountryRegionCode" .
+
+# =============================================================================
+# PROPRIETES DE DONNEES - PRODUCT CATEGORY & SUBCATEGORY
+# =============================================================================
+
+aw:ProductCategoryID a owl:DatatypeProperty ;
+    rdfs:label "Product Category ID"@en ;
+    rdfs:comment "Cle primaire ProductCategory. Colonne: ProductCategoryID"@fr ;
+    rdfs:domain aw:ProductCategory ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "ProductCategoryID" .
+
+aw:ProductSubcategoryID a owl:DatatypeProperty ;
+    rdfs:label "Product Subcategory ID"@en ;
+    rdfs:comment "Cle primaire ProductSubcategory. Colonne: ProductSubcategoryID"@fr ;
+    rdfs:domain aw:ProductSubcategory ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "ProductSubcategoryID" .
+
+aw:CategoryName a owl:DatatypeProperty ;
+    rdfs:label "Category Name"@en ;
+    rdfs:label "Nom Categorie"@fr ;
+    rdfs:comment "Colonne: Name (string)"@fr ;
+    rdfs:range xsd:string ;
+    aw:sourceColumn "Name" .
+
+# =============================================================================
+# PROPRIETES D'OBJET (RELATIONS / FOREIGN KEYS)
+# =============================================================================
+
+# Employee -> Department
+aw:worksInDepartment a owl:ObjectProperty ;
+    rdfs:label "works in department"@en ;
+    rdfs:label "travaille dans le departement"@fr ;
+    rdfs:comment "FK: HumanResources.Employee.DepartmentID -> HumanResources.Department.DepartmentID"@fr ;
+    rdfs:domain aw:Employee ;
+    rdfs:range aw:Department ;
+    aw:foreignKey "DepartmentID" .
+
+# Product -> ProductSubcategory
+aw:hasSubcategory a owl:ObjectProperty ;
+    rdfs:label "has subcategory"@en ;
+    rdfs:label "a pour sous-categorie"@fr ;
+    rdfs:comment "FK: Production.Product.ProductSubcategoryID -> Production.ProductSubcategory.ProductSubcategoryID"@fr ;
+    rdfs:domain aw:Product ;
+    rdfs:range aw:ProductSubcategory ;
+    aw:foreignKey "ProductSubcategoryID" .
+
+# ProductSubcategory -> ProductCategory
+aw:belongsToCategory a owl:ObjectProperty ;
+    rdfs:label "belongs to category"@en ;
+    rdfs:label "appartient a la categorie"@fr ;
+    rdfs:comment "FK: Production.ProductSubcategory.ProductCategoryID -> Production.ProductCategory.ProductCategoryID"@fr ;
+    rdfs:domain aw:ProductSubcategory ;
+    rdfs:range aw:ProductCategory ;
+    aw:foreignKey "ProductCategoryID" .
+
+# ProductInventory -> Product
+aw:inventoryForProduct a owl:ObjectProperty ;
+    rdfs:label "inventory for product"@en ;
+    rdfs:label "inventaire du produit"@fr ;
+    rdfs:comment "FK: Production.ProductInventory.ProductID -> Production.Product.ProductID"@fr ;
+    rdfs:domain aw:ProductInventory ;
+    rdfs:range aw:Product ;
+    aw:foreignKey "ProductID" .
+
+# ProductInventory -> Location
+aw:storedAtLocation a owl:ObjectProperty ;
+    rdfs:label "stored at location"@en ;
+    rdfs:label "stocke a l'emplacement"@fr ;
+    rdfs:comment "FK: Production.ProductInventory.LocationID -> Production.Location.LocationID"@fr ;
+    rdfs:domain aw:ProductInventory ;
+    rdfs:range aw:Location ;
+    aw:foreignKey "LocationID" .
+
+# WorkOrder -> Product
+aw:producesProduct a owl:ObjectProperty ;
+    rdfs:label "produces product"@en ;
+    rdfs:label "produit le produit"@fr ;
+    rdfs:comment "FK: Production.WorkOrder.ProductID -> Production.Product.ProductID"@fr ;
+    rdfs:domain aw:WorkOrder ;
+    rdfs:range aw:Product ;
+    aw:foreignKey "ProductID" .
+
+# WorkOrder -> ScrapReason
+aw:hasScrapReason a owl:ObjectProperty ;
+    rdfs:label "has scrap reason"@en ;
+    rdfs:label "a pour motif de rebut"@fr ;
+    rdfs:comment "FK: Production.WorkOrder.ScrapReasonID -> Production.ScrapReason.ScrapReasonID (nullable)"@fr ;
+    rdfs:domain aw:WorkOrder ;
+    rdfs:range aw:ScrapReason ;
+    aw:foreignKey "ScrapReasonID" .
+
+# PurchaseOrderHeader -> Vendor
+aw:orderedFromVendor a owl:ObjectProperty ;
+    rdfs:label "ordered from vendor"@en ;
+    rdfs:label "commande au fournisseur"@fr ;
+    rdfs:comment "FK: Purchasing.PurchaseOrderHeader.VendorID -> Purchasing.Vendor.BusinessEntityID"@fr ;
+    rdfs:domain aw:PurchaseOrderHeader ;
+    rdfs:range aw:Vendor ;
+    aw:foreignKey "VendorID" .
+
+# PurchaseOrderDetail -> PurchaseOrderHeader
+aw:belongsToPurchaseOrder a owl:ObjectProperty ;
+    rdfs:label "belongs to purchase order"@en ;
+    rdfs:label "appartient a la commande d'achat"@fr ;
+    rdfs:comment "FK: Purchasing.PurchaseOrderDetail.PurchaseOrderID -> Purchasing.PurchaseOrderHeader.PurchaseOrderID"@fr ;
+    rdfs:domain aw:PurchaseOrderDetail ;
+    rdfs:range aw:PurchaseOrderHeader ;
+    aw:foreignKey "PurchaseOrderID" .
+
+# PurchaseOrderDetail -> Product
+aw:purchasesProduct a owl:ObjectProperty ;
+    rdfs:label "purchases product"@en ;
+    rdfs:label "achete le produit"@fr ;
+    rdfs:comment "FK: Purchasing.PurchaseOrderDetail.ProductID -> Production.Product.ProductID"@fr ;
+    rdfs:domain aw:PurchaseOrderDetail ;
+    rdfs:range aw:Product ;
+    aw:foreignKey "ProductID" .
+
+# Customer -> SalesTerritory
+aw:inTerritory a owl:ObjectProperty ;
+    rdfs:label "in territory"@en ;
+    rdfs:label "dans le territoire"@fr ;
+    rdfs:comment "FK: Sales.Customer.TerritoryID -> Sales.SalesTerritory.TerritoryID"@fr ;
+    rdfs:domain aw:Customer ;
+    rdfs:range aw:SalesTerritory ;
+    aw:foreignKey "TerritoryID" .
+
+# SalesOrderHeader -> Customer
+aw:placedByCustomer a owl:ObjectProperty ;
+    rdfs:label "placed by customer"@en ;
+    rdfs:label "passee par le client"@fr ;
+    rdfs:comment "FK: Sales.SalesOrderHeader.CustomerID -> Sales.Customer.CustomerID"@fr ;
+    rdfs:domain aw:SalesOrderHeader ;
+    rdfs:range aw:Customer ;
+    aw:foreignKey "CustomerID" .
+
+# SalesOrderHeader -> SalesPerson
+aw:handledBySalesPerson a owl:ObjectProperty ;
+    rdfs:label "handled by salesperson"@en ;
+    rdfs:label "geree par le commercial"@fr ;
+    rdfs:comment "FK: Sales.SalesOrderHeader.SalesPersonID -> Sales.SalesPerson.BusinessEntityID (nullable)"@fr ;
+    rdfs:domain aw:SalesOrderHeader ;
+    rdfs:range aw:SalesPerson ;
+    aw:foreignKey "SalesPersonID" .
+
+# SalesOrderHeader -> SalesTerritory
+aw:inSalesTerritory a owl:ObjectProperty ;
+    rdfs:label "in sales territory"@en ;
+    rdfs:label "dans le territoire de vente"@fr ;
+    rdfs:comment "FK: Sales.SalesOrderHeader.TerritoryID -> Sales.SalesTerritory.TerritoryID"@fr ;
+    rdfs:domain aw:SalesOrderHeader ;
+    rdfs:range aw:SalesTerritory ;
+    aw:foreignKey "TerritoryID" .
+
+# SalesOrderDetail -> SalesOrderHeader
+aw:belongsToSalesOrder a owl:ObjectProperty ;
+    rdfs:label "belongs to sales order"@en ;
+    rdfs:label "appartient a la commande de vente"@fr ;
+    rdfs:comment "FK: Sales.SalesOrderDetail.SalesOrderID -> Sales.SalesOrderHeader.SalesOrderID"@fr ;
+    rdfs:domain aw:SalesOrderDetail ;
+    rdfs:range aw:SalesOrderHeader ;
+    aw:foreignKey "SalesOrderID" .
+
+# SalesOrderDetail -> Product
+aw:sellsProduct a owl:ObjectProperty ;
+    rdfs:label "sells product"@en ;
+    rdfs:label "vend le produit"@fr ;
+    rdfs:comment "FK: Sales.SalesOrderDetail.ProductID -> Production.Product.ProductID"@fr ;
+    rdfs:domain aw:SalesOrderDetail ;
+    rdfs:range aw:Product ;
+    aw:foreignKey "ProductID" .
+
+# SalesPerson -> SalesTerritory
+aw:assignedToTerritory a owl:ObjectProperty ;
+    rdfs:label "assigned to territory"@en ;
+    rdfs:label "assigne au territoire"@fr ;
+    rdfs:comment "FK: Sales.SalesPerson.TerritoryID -> Sales.SalesTerritory.TerritoryID"@fr ;
+    rdfs:domain aw:SalesPerson ;
+    rdfs:range aw:SalesTerritory ;
+    aw:foreignKey "TerritoryID" .
+
+# =============================================================================
+# ANNOTATIONS POUR LE MAPPING ET LA SEMANTIQUE
+# =============================================================================
+
+aw:sourceTable a owl:AnnotationProperty ;
+    rdfs:label "Source Table"@en ;
+    rdfs:comment "Nom de la table source dans la base de donnees"@fr .
+
+aw:sourceColumn a owl:AnnotationProperty ;
+    rdfs:label "Source Column"@en ;
+    rdfs:comment "Nom de la colonne source dans la base de donnees"@fr .
+
+aw:primaryKey a owl:AnnotationProperty ;
+    rdfs:label "Primary Key"@en ;
+    rdfs:comment "Colonne(s) cle primaire"@fr .
+
+aw:foreignKey a owl:AnnotationProperty ;
+    rdfs:label "Foreign Key"@en ;
+    rdfs:comment "Colonne cle etrangere"@fr .
+
+aw:semanticMeaning a owl:AnnotationProperty ;
+    rdfs:label "Semantic Meaning"@en ;
+    rdfs:label "Signification Semantique"@fr ;
+    rdfs:comment "Description detaillee de la signification metier de la propriete"@fr .
+
+aw:usedInKPI a owl:AnnotationProperty ;
+    rdfs:label "Used in KPI"@en ;
+    rdfs:label "Utilise dans KPI"@fr ;
+    rdfs:comment "Liste des KPIs qui utilisent cette propriete"@fr .
+
+aw:valueRange a owl:AnnotationProperty ;
+    rdfs:label "Value Range"@en ;
+    rdfs:label "Plage de Valeurs"@fr ;
+    rdfs:comment "Plage de valeurs observee dans les donnees reelles"@fr .
+
+aw:allowedValues a owl:AnnotationProperty ;
+    rdfs:label "Allowed Values"@en ;
+    rdfs:label "Valeurs Autorisees"@fr ;
+    rdfs:comment "Liste des valeurs autorisees pour cette propriete"@fr .
+
+aw:formula a owl:AnnotationProperty ;
+    rdfs:label "Formula"@en ;
+    rdfs:label "Formule"@fr ;
+    rdfs:comment "Formule de calcul si la colonne est derivee"@fr .
+
+# =============================================================================
+# PROPRIETES SUPPLEMENTAIRES IDENTIFIEES DANS L'ANALYSE
+# =============================================================================
+
+# Sales.SalesOrderHeader - Proprietes manquantes
+aw:SalesPersonID a owl:DatatypeProperty ;
+    rdfs:label "Sales Person ID"@en ;
+    rdfs:label "ID Commercial"@fr ;
+    rdfs:comment "Reference vers le commercial responsable de la vente. NULL pour les commandes en ligne (OnlineOrderFlag=True)."@fr ;
+    rdfs:comment "Reference to the sales person handling the sale. NULL for online orders."@en ;
+    rdfs:domain aw:SalesOrderHeader ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "SalesPersonID" ;
+    aw:semanticMeaning "Cle etrangere vers Sales.SalesPerson - permet d'attribuer les ventes aux commerciaux"@fr .
+
+# Sales.SalesOrderDetail - Propriete manquante
+aw:SalesDetailProductID a owl:DatatypeProperty ;
+    rdfs:label "Product ID (Sales Detail)"@en ;
+    rdfs:label "ID Produit (Detail Vente)"@fr ;
+    rdfs:comment "Reference vers le produit vendu dans cette ligne de commande."@fr ;
+    rdfs:comment "Reference to the product sold in this order line."@en ;
+    rdfs:domain aw:SalesOrderDetail ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "ProductID" ;
+    aw:semanticMeaning "Cle etrangere vers Production.Product - identifie le produit vendu"@fr .
+
+# Production.WorkOrder - Propriete manquante
+aw:WorkOrderScrapReasonID a owl:DatatypeProperty ;
+    rdfs:label "Scrap Reason ID"@en ;
+    rdfs:label "ID Motif Rebut"@fr ;
+    rdfs:comment "Reference vers le motif de mise au rebut. NULL si pas de rebut ou rebut sans motif specifie."@fr ;
+    rdfs:comment "Reference to scrap reason. NULL if no scrap or unspecified reason."@en ;
+    rdfs:domain aw:WorkOrder ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "ScrapReasonID" ;
+    aw:semanticMeaning "Cle etrangere vers Production.ScrapReason - categorise les causes de rebut"@fr .
+
+# Purchasing.PurchaseOrderDetail - Propriete manquante
+aw:PurchaseDetailProductID a owl:DatatypeProperty ;
+    rdfs:label "Product ID (Purchase Detail)"@en ;
+    rdfs:label "ID Produit (Detail Achat)"@fr ;
+    rdfs:comment "Reference vers le produit achete dans cette ligne de commande."@fr ;
+    rdfs:comment "Reference to the product purchased in this order line."@en ;
+    rdfs:domain aw:PurchaseOrderDetail ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "ProductID" ;
+    aw:semanticMeaning "Cle etrangere vers Production.Product - identifie le produit achete"@fr .
+
+# Purchasing.PurchaseOrderHeader - Propriete manquante
+aw:VendorID a owl:DatatypeProperty ;
+    rdfs:label "Vendor ID"@en ;
+    rdfs:label "ID Fournisseur"@fr ;
+    rdfs:comment "Reference vers le fournisseur de cette commande d'achat."@fr ;
+    rdfs:comment "Reference to the vendor for this purchase order."@en ;
+    rdfs:domain aw:PurchaseOrderHeader ;
+    rdfs:range xsd:integer ;
+    aw:sourceColumn "VendorID" ;
+    aw:semanticMeaning "Cle etrangere vers Purchasing.Vendor - identifie le fournisseur"@fr ;
+    aw:usedInKPI "PU002_SpendByVendor" .
+
+# =============================================================================
+# VALEURS DE STATUT (ENUMERATIONS SEMANTIQUES)
+# =============================================================================
+
+# Statut des commandes de vente
+aw:SalesOrderStatus a owl:Class ;
+    rdfs:label "Sales Order Status"@en ;
+    rdfs:label "Statut Commande Vente"@fr ;
+    rdfs:comment "Enumeration des statuts possibles pour une commande de vente"@fr .
+
+aw:StatusInProcess a aw:SalesOrderStatus ;
+    rdfs:label "In Process"@en ;
+    rdfs:label "En Cours"@fr ;
+    aw:statusCode 1 .
+
+aw:StatusApproved a aw:SalesOrderStatus ;
+    rdfs:label "Approved"@en ;
+    rdfs:label "Approuvee"@fr ;
+    aw:statusCode 2 .
+
+aw:StatusBackordered a aw:SalesOrderStatus ;
+    rdfs:label "Backordered"@en ;
+    rdfs:label "En Retard"@fr ;
+    aw:statusCode 3 .
+
+aw:StatusRejected a aw:SalesOrderStatus ;
+    rdfs:label "Rejected"@en ;
+    rdfs:label "Rejetee"@fr ;
+    aw:statusCode 4 .
+
+aw:StatusShipped a aw:SalesOrderStatus ;
+    rdfs:label "Shipped"@en ;
+    rdfs:label "Expediee"@fr ;
+    aw:statusCode 5 .
+
+aw:StatusCancelled a aw:SalesOrderStatus ;
+    rdfs:label "Cancelled"@en ;
+    rdfs:label "Annulee"@fr ;
+    aw:statusCode 6 .
+
+# Type de client
+aw:CustomerTypeClass a owl:Class ;
+    rdfs:label "Customer Type"@en ;
+    rdfs:label "Type de Client"@fr ;
+    rdfs:comment "Enumeration des types de clients"@fr .
+
+aw:IndividualCustomer a aw:CustomerTypeClass ;
+    rdfs:label "Individual"@en ;
+    rdfs:label "Particulier"@fr ;
+    rdfs:comment "Client particulier (B2C)"@fr ;
+    aw:typeCode "I" .
+
+aw:StoreCustomer a aw:CustomerTypeClass ;
+    rdfs:label "Store"@en ;
+    rdfs:label "Revendeur"@fr ;
+    rdfs:comment "Client entreprise/revendeur (B2B)"@fr ;
+    aw:typeCode "S" .
+
+aw:statusCode a owl:AnnotationProperty ;
+    rdfs:label "Status Code"@en ;
+    rdfs:comment "Code numerique du statut"@fr .
+
+aw:typeCode a owl:AnnotationProperty ;
+    rdfs:label "Type Code"@en ;
+    rdfs:comment "Code caractere du type"@fr .
+
+# =============================================================================
+# FIN DE L'ONTOLOGIE CORRIGEE
+# =============================================================================

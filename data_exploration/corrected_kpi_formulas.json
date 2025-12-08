@@ -1,0 +1,295 @@
+{
+  "sales": {
+    "S001_TotalRevenue": {
+      "formula": "SUM(Sales.SalesOrderHeader.TotalDue)",
+      "real_columns": [
+        "Sales.SalesOrderHeader.TotalDue"
+      ],
+      "calculation": "SUM(TotalDue) = 209,651,260.64",
+      "sql": "SELECT SUM(TotalDue) FROM Sales.SalesOrderHeader"
+    },
+    "S002_RevenueYTD": {
+      "formula": "SUM(Sales.SalesOrderHeader.TotalDue) WHERE YEAR(OrderDate) = YEAR(GETDATE())",
+      "real_columns": [
+        "Sales.SalesOrderHeader.TotalDue",
+        "Sales.SalesOrderHeader.OrderDate"
+      ],
+      "sql": "SELECT SUM(TotalDue) FROM Sales.SalesOrderHeader WHERE YEAR(OrderDate) = YEAR(GETDATE())"
+    },
+    "S005_AverageOrderValue": {
+      "formula": "SUM(Sales.SalesOrderHeader.TotalDue) / COUNT(DISTINCT Sales.SalesOrderHeader.SalesOrderID)",
+      "real_columns": [
+        "Sales.SalesOrderHeader.TotalDue",
+        "Sales.SalesOrderHeader.SalesOrderID"
+      ],
+      "calculation": "AVG = 6,663.00",
+      "sql": "SELECT SUM(TotalDue) / COUNT(DISTINCT SalesOrderID) FROM Sales.SalesOrderHeader"
+    },
+    "S008_RevenueByTerritory": {
+      "formula": "SUM(Sales.SalesOrderHeader.TotalDue) GROUP BY Sales.SalesOrderHeader.TerritoryID",
+      "real_columns": [
+        "Sales.SalesOrderHeader.TotalDue",
+        "Sales.SalesOrderHeader.TerritoryID"
+      ],
+      "sql": "SELECT TerritoryID, SUM(TotalDue) FROM Sales.SalesOrderHeader GROUP BY TerritoryID"
+    },
+    "S011_TotalOrders": {
+      "formula": "COUNT(DISTINCT Sales.SalesOrderHeader.SalesOrderID)",
+      "real_columns": [
+        "Sales.SalesOrderHeader.SalesOrderID"
+      ],
+      "calculation": "COUNT = 31,465",
+      "sql": "SELECT COUNT(DISTINCT SalesOrderID) FROM Sales.SalesOrderHeader"
+    },
+    "S013_TotalUnitsSold": {
+      "formula": "SUM(Sales.SalesOrderDetail.OrderQty)",
+      "real_columns": [
+        "Sales.SalesOrderDetail.OrderQty"
+      ],
+      "calculation": "SUM = 628,336",
+      "sql": "SELECT SUM(OrderQty) FROM Sales.SalesOrderDetail"
+    },
+    "S025_GrossProfit": {
+      "formula": "SUM(Sales.SalesOrderDetail.LineTotal) - SUM(Sales.SalesOrderDetail.OrderQty * Production.Product.StandardCost)",
+      "real_columns": [
+        "Sales.SalesOrderDetail.LineTotal",
+        "Sales.SalesOrderDetail.OrderQty",
+        "Sales.SalesOrderDetail.ProductID",
+        "Production.Product.StandardCost"
+      ],
+      "sql": "\n                    SELECT SUM(sod.LineTotal) - SUM(sod.OrderQty * p.StandardCost)\n                    FROM Sales.SalesOrderDetail sod\n                    JOIN Production.Product p ON sod.ProductID = p.ProductID\n                "
+    },
+    "S026_GrossMarginPct": {
+      "formula": "(SUM(LineTotal) - SUM(OrderQty * StandardCost)) / SUM(LineTotal) * 100",
+      "real_columns": [
+        "Sales.SalesOrderDetail.LineTotal",
+        "Sales.SalesOrderDetail.OrderQty",
+        "Production.Product.StandardCost"
+      ],
+      "sql": "\n                    SELECT (SUM(sod.LineTotal) - SUM(sod.OrderQty * p.StandardCost)) / SUM(sod.LineTotal) * 100\n                    FROM Sales.SalesOrderDetail sod\n                    JOIN Production.Product p ON sod.ProductID = p.ProductID\n                "
+    },
+    "S032_OnTimeDeliveryRate": {
+      "formula": "COUNT(CASE WHEN ShipDate <= DueDate THEN 1 END) / COUNT(*) * 100",
+      "real_columns": [
+        "Sales.SalesOrderHeader.ShipDate",
+        "Sales.SalesOrderHeader.DueDate"
+      ],
+      "sql": "\n                    SELECT CAST(SUM(CASE WHEN ShipDate <= DueDate THEN 1 ELSE 0 END) AS FLOAT)\n                           / COUNT(*) * 100\n                    FROM Sales.SalesOrderHeader\n                    WHERE ShipDate IS NOT NULL\n                "
+    }
+  },
+  "production": {
+    "P002_ProductionVolume": {
+      "formula": "SUM(Production.WorkOrder.OrderQty)",
+      "real_columns": [
+        "Production.WorkOrder.OrderQty"
+      ],
+      "calculation": "SUM = 18,474,029",
+      "sql": "SELECT SUM(OrderQty) FROM Production.WorkOrder"
+    },
+    "P009_ScrapRate": {
+      "formula": "SUM(Production.WorkOrder.ScrappedQty) / SUM(Production.WorkOrder.OrderQty) * 100",
+      "real_columns": [
+        "Production.WorkOrder.ScrappedQty",
+        "Production.WorkOrder.OrderQty"
+      ],
+      "calculation": "2.31%",
+      "sql": "SELECT SUM(ScrappedQty) * 100.0 / SUM(OrderQty) FROM Production.WorkOrder"
+    },
+    "P010_YieldRate": {
+      "formula": "(SUM(Production.WorkOrder.OrderQty) - SUM(Production.WorkOrder.ScrappedQty)) / SUM(Production.WorkOrder.OrderQty) * 100",
+      "real_columns": [
+        "Production.WorkOrder.OrderQty",
+        "Production.WorkOrder.ScrappedQty"
+      ],
+      "sql": "SELECT (SUM(OrderQty) - SUM(ScrappedQty)) * 100.0 / SUM(OrderQty) FROM Production.WorkOrder"
+    },
+    "P013_ScrapCost": {
+      "formula": "SUM(Production.WorkOrder.ScrappedQty * Production.Product.StandardCost)",
+      "real_columns": [
+        "Production.WorkOrder.ScrappedQty",
+        "Production.WorkOrder.ProductID",
+        "Production.Product.StandardCost"
+      ],
+      "sql": "\n                    SELECT SUM(wo.ScrappedQty * p.StandardCost)\n                    FROM Production.WorkOrder wo\n                    JOIN Production.Product p ON wo.ProductID = p.ProductID\n                "
+    },
+    "P017_WorkOrdersCompleted": {
+      "formula": "COUNT(Production.WorkOrder) WHERE EndDate IS NOT NULL",
+      "real_columns": [
+        "Production.WorkOrder.WorkOrderID",
+        "Production.WorkOrder.EndDate"
+      ],
+      "sql": "SELECT COUNT(*) FROM Production.WorkOrder WHERE EndDate IS NOT NULL"
+    },
+    "P018_WorkOrdersOnTimeRate": {
+      "formula": "COUNT(CASE WHEN EndDate <= DueDate THEN 1 END) / COUNT(*) * 100",
+      "real_columns": [
+        "Production.WorkOrder.EndDate",
+        "Production.WorkOrder.DueDate"
+      ],
+      "sql": "\n                    SELECT CAST(SUM(CASE WHEN EndDate <= DueDate THEN 1 ELSE 0 END) AS FLOAT)\n                           / COUNT(*) * 100\n                    FROM Production.WorkOrder\n                    WHERE EndDate IS NOT NULL\n                "
+    }
+  },
+  "purchasing": {
+    "PU001_TotalPurchaseSpend": {
+      "formula": "SUM(Purchasing.PurchaseOrderHeader.TotalDue)",
+      "real_columns": [
+        "Purchasing.PurchaseOrderHeader.TotalDue"
+      ],
+      "calculation": "SUM = 605,230,949.68",
+      "sql": "SELECT SUM(TotalDue) FROM Purchasing.PurchaseOrderHeader"
+    },
+    "PU002_SpendByVendor": {
+      "formula": "SUM(Purchasing.PurchaseOrderHeader.TotalDue) GROUP BY VendorID",
+      "real_columns": [
+        "Purchasing.PurchaseOrderHeader.TotalDue",
+        "Purchasing.PurchaseOrderHeader.VendorID"
+      ],
+      "sql": "SELECT VendorID, SUM(TotalDue) FROM Purchasing.PurchaseOrderHeader GROUP BY VendorID"
+    },
+    "PU009_TotalPurchaseOrders": {
+      "formula": "COUNT(DISTINCT Purchasing.PurchaseOrderHeader.PurchaseOrderID)",
+      "real_columns": [
+        "Purchasing.PurchaseOrderHeader.PurchaseOrderID"
+      ],
+      "calculation": "COUNT = 4,012",
+      "sql": "SELECT COUNT(DISTINCT PurchaseOrderID) FROM Purchasing.PurchaseOrderHeader"
+    },
+    "PU017_RejectionRate": {
+      "formula": "SUM(Purchasing.PurchaseOrderDetail.RejectedQty) / SUM(Purchasing.PurchaseOrderDetail.ReceivedQty) * 100",
+      "real_columns": [
+        "Purchasing.PurchaseOrderDetail.RejectedQty",
+        "Purchasing.PurchaseOrderDetail.ReceivedQty"
+      ],
+      "sql": "SELECT SUM(RejectedQty) * 100.0 / SUM(ReceivedQty) FROM Purchasing.PurchaseOrderDetail"
+    }
+  },
+  "hr": {
+    "H001_TotalHeadcount": {
+      "formula": "COUNT(DISTINCT HumanResources.Employee.BusinessEntityID)",
+      "real_columns": [
+        "HumanResources.Employee.BusinessEntityID"
+      ],
+      "calculation": "COUNT = 290",
+      "sql": "SELECT COUNT(DISTINCT BusinessEntityID) FROM HumanResources.Employee"
+    },
+    "H002_HeadcountByDepartment": {
+      "formula": "COUNT(HumanResources.Employee.BusinessEntityID) GROUP BY DepartmentID",
+      "real_columns": [
+        "HumanResources.Employee.BusinessEntityID",
+        "HumanResources.Employee.DepartmentID"
+      ],
+      "sql": "SELECT DepartmentID, COUNT(*) FROM HumanResources.Employee GROUP BY DepartmentID"
+    },
+    "H009_AverageTenure": {
+      "formula": "AVG(DATEDIFF(YEAR, HumanResources.Employee.HireDate, GETDATE()))",
+      "real_columns": [
+        "HumanResources.Employee.HireDate"
+      ],
+      "sql": "SELECT AVG(DATEDIFF(YEAR, HireDate, GETDATE())) FROM HumanResources.Employee"
+    },
+    "H013_SickLeaveUsage": {
+      "formula": "AVG(HumanResources.Employee.SickLeaveHours)",
+      "real_columns": [
+        "HumanResources.Employee.SickLeaveHours"
+      ],
+      "calculation": "AVG = 40.9",
+      "sql": "SELECT AVG(SickLeaveHours) FROM HumanResources.Employee"
+    },
+    "H014_VacationUsage": {
+      "formula": "AVG(HumanResources.Employee.VacationHours)",
+      "real_columns": [
+        "HumanResources.Employee.VacationHours"
+      ],
+      "calculation": "AVG = 47.3",
+      "sql": "SELECT AVG(VacationHours) FROM HumanResources.Employee"
+    },
+    "H023_RevenuePerEmployee": {
+      "formula": "SUM(Sales.SalesOrderHeader.TotalDue) / COUNT(DISTINCT HumanResources.Employee.BusinessEntityID)",
+      "real_columns": [
+        "Sales.SalesOrderHeader.TotalDue",
+        "HumanResources.Employee.BusinessEntityID"
+      ],
+      "sql": "\n                    SELECT (SELECT SUM(TotalDue) FROM Sales.SalesOrderHeader)\n                           / (SELECT COUNT(*) FROM HumanResources.Employee)\n                "
+    }
+  },
+  "customer": {
+    "C001_TotalCustomers": {
+      "formula": "COUNT(DISTINCT Sales.Customer.CustomerID)",
+      "real_columns": [
+        "Sales.Customer.CustomerID"
+      ],
+      "calculation": "COUNT = 19,820",
+      "sql": "SELECT COUNT(DISTINCT CustomerID) FROM Sales.Customer"
+    },
+    "C005_CustomersByTerritory": {
+      "formula": "COUNT(Sales.Customer.CustomerID) GROUP BY TerritoryID",
+      "real_columns": [
+        "Sales.Customer.CustomerID",
+        "Sales.Customer.TerritoryID"
+      ],
+      "sql": "SELECT TerritoryID, COUNT(*) FROM Sales.Customer GROUP BY TerritoryID"
+    },
+    "C008_AvgRevenuePerCustomer": {
+      "formula": "SUM(Sales.SalesOrderHeader.TotalDue) / COUNT(DISTINCT Sales.SalesOrderHeader.CustomerID)",
+      "real_columns": [
+        "Sales.SalesOrderHeader.TotalDue",
+        "Sales.SalesOrderHeader.CustomerID"
+      ],
+      "sql": "SELECT SUM(TotalDue) / COUNT(DISTINCT CustomerID) FROM Sales.SalesOrderHeader"
+    },
+    "C014_RepeatPurchaseRate": {
+      "formula": "COUNT(Customers with 2+ orders) / COUNT(DISTINCT CustomerID) * 100",
+      "real_columns": [
+        "Sales.SalesOrderHeader.CustomerID"
+      ],
+      "sql": "\n                    SELECT COUNT(*) * 100.0 / (SELECT COUNT(DISTINCT CustomerID) FROM Sales.SalesOrderHeader)\n                    FROM (\n                        SELECT CustomerID, COUNT(*) as OrderCount\n                        FROM Sales.SalesOrderHeader\n                        GROUP BY CustomerID\n                        HAVING COUNT(*) >= 2\n                    ) repeats\n                "
+    }
+  },
+  "inventory": {
+    "I001_TotalInventoryValue": {
+      "formula": "SUM(Production.ProductInventory.Quantity * Production.Product.StandardCost)",
+      "real_columns": [
+        "Production.ProductInventory.Quantity",
+        "Production.ProductInventory.ProductID",
+        "Production.Product.StandardCost"
+      ],
+      "sql": "\n                    SELECT SUM(inv.Quantity * p.StandardCost)\n                    FROM Production.ProductInventory inv\n                    JOIN Production.Product p ON inv.ProductID = p.ProductID\n                "
+    },
+    "I002_InventoryByLocation": {
+      "formula": "SUM(Production.ProductInventory.Quantity) GROUP BY LocationID",
+      "real_columns": [
+        "Production.ProductInventory.Quantity",
+        "Production.ProductInventory.LocationID"
+      ],
+      "sql": "SELECT LocationID, SUM(Quantity) FROM Production.ProductInventory GROUP BY LocationID"
+    },
+    "I006_InventoryTurnover": {
+      "formula": "SUM(Sales.SalesOrderDetail.OrderQty * Production.Product.StandardCost) / AVG(InventoryValue)",
+      "real_columns": [
+        "Sales.SalesOrderDetail.OrderQty",
+        "Production.Product.StandardCost",
+        "Production.ProductInventory.Quantity"
+      ],
+      "sql": "\n                    SELECT SUM(sod.OrderQty * p.StandardCost) /\n                           (SELECT SUM(inv.Quantity * p2.StandardCost)\n                            FROM Production.ProductInventory inv\n                            JOIN Production.Product p2 ON inv.ProductID = p2.ProductID)\n                    FROM Sales.SalesOrderDetail sod\n                    JOIN Production.Product p ON sod.ProductID = p.ProductID\n                "
+    },
+    "I017_ItemsBelowReorderPoint": {
+      "formula": "COUNT products WHERE SUM(Quantity) < ReorderPoint",
+      "real_columns": [
+        "Production.ProductInventory.Quantity",
+        "Production.ProductInventory.ProductID",
+        "Production.Product.ReorderPoint"
+      ],
+      "sql": "\n                    SELECT COUNT(*)\n                    FROM (\n                        SELECT inv.ProductID, SUM(inv.Quantity) as TotalQty, p.ReorderPoint\n                        FROM Production.ProductInventory inv\n                        JOIN Production.Product p ON inv.ProductID = p.ProductID\n                        GROUP BY inv.ProductID, p.ReorderPoint\n                        HAVING SUM(inv.Quantity) < p.ReorderPoint\n                    ) below\n                "
+    },
+    "I018_ItemsBelowSafetyStock": {
+      "formula": "COUNT products WHERE SUM(Quantity) < SafetyStockLevel",
+      "real_columns": [
+        "Production.ProductInventory.Quantity",
+        "Production.ProductInventory.ProductID",
+        "Production.Product.SafetyStockLevel"
+      ],
+      "sql": "\n                    SELECT COUNT(*)\n                    FROM (\n                        SELECT inv.ProductID, SUM(inv.Quantity) as TotalQty, p.SafetyStockLevel\n                        FROM Production.ProductInventory inv\n                        JOIN Production.Product p ON inv.ProductID = p.ProductID\n                        GROUP BY inv.ProductID, p.SafetyStockLevel\n                        HAVING SUM(inv.Quantity) < p.SafetyStockLevel\n                    ) below\n                "
+    }
+  },
+  "financial": {}
+}

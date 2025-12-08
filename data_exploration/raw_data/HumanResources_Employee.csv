@@ -1,0 +1,291 @@
+BusinessEntityID,JobTitle,BirthDate,HireDate,Gender,VacationHours,SickLeaveHours,DepartmentID
+1,Design Engineer,1965-08-24,2013-11-16,F,38,24,15
+2,Engineering Manager,1996-11-15,2019-12-22,M,38,21,5
+3,Production Technician,1986-09-08,2012-06-13,M,12,18,16
+4,Production Technician,1968-01-25,2012-04-13,F,37,1,8
+5,Buyer,1981-02-15,2018-12-24,F,3,77,1
+6,Buyer,1983-05-08,2010-06-21,F,46,25,10
+7,Production Technician,1992-10-18,2017-12-27,F,91,8,16
+8,Quality Assurance Technician,1999-05-19,2014-10-28,F,30,54,11
+9,Production Technician,1985-07-29,2016-11-29,M,95,58,11
+10,Engineering Manager,1971-11-29,2016-12-23,F,70,65,2
+11,Buyer,2000-02-20,2011-05-10,M,18,46,1
+12,Production Technician,1999-08-25,2014-02-15,M,31,71,11
+13,Quality Assurance Technician,1960-08-07,2013-11-28,M,37,5,2
+14,Production Technician,1989-12-08,2019-10-02,M,65,71,9
+15,Marketing Specialist,1973-10-18,2010-01-26,F,7,66,11
+16,Sales Representative,1982-12-19,2017-12-14,F,75,29,11
+17,Buyer,1987-05-02,2016-06-04,F,51,20,3
+18,Sales Representative,1997-10-22,2012-11-30,F,67,70,8
+19,Engineering Manager,1983-11-01,2013-08-24,M,43,40,6
+20,Design Engineer,1982-04-20,2010-09-20,M,8,52,12
+21,Quality Assurance Technician,1967-01-22,2018-05-29,F,3,12,12
+22,Marketing Specialist,1990-09-05,2012-01-27,F,36,55,8
+23,Sales Representative,1981-09-13,2017-09-14,F,72,3,9
+24,Production Technician,1968-07-20,2015-12-20,F,21,12,15
+25,Quality Assurance Technician,1985-05-02,2012-02-22,M,54,43,5
+26,Marketing Specialist,1967-11-21,2011-09-24,M,71,37,2
+27,Buyer,1979-10-30,2019-10-14,F,5,8,6
+28,Production Technician,1978-11-27,2010-08-31,M,20,37,4
+29,Marketing Specialist,1963-12-24,2011-02-07,M,75,65,15
+30,Design Engineer,1969-08-02,2015-09-17,M,42,29,9
+31,Design Engineer,1965-03-19,2015-01-29,M,28,65,12
+32,Production Technician,1987-03-09,2019-08-29,F,34,41,8
+33,Research and Development Engineer,1966-07-18,2011-06-22,F,1,38,1
+34,Sales Representative,1977-01-07,2014-02-04,F,42,66,12
+35,Quality Assurance Technician,1960-04-06,2018-04-19,F,37,65,8
+36,Engineering Manager,1966-10-30,2011-02-10,M,75,18,4
+37,Engineering Manager,1962-08-11,2011-08-08,F,53,39,4
+38,Buyer,1990-12-19,2015-09-06,F,22,58,13
+39,Research and Development Engineer,1989-07-28,2015-12-14,F,65,2,10
+40,Research and Development Engineer,1967-09-12,2011-11-10,M,67,54,8
+41,Engineering Manager,1998-03-03,2012-03-10,F,56,9,14
+42,Sales Representative,1997-07-20,2015-02-26,M,3,18,13
+43,Quality Assurance Technician,1976-10-15,2017-11-26,M,71,10,1
+44,Production Technician,1997-10-08,2013-07-28,F,35,10,14
+45,Production Technician,1987-12-09,2019-04-08,M,95,67,7
+46,Engineering Manager,1986-01-09,2012-12-16,F,76,53,3
+47,Design Engineer,1969-08-15,2019-01-13,F,16,25,8
+48,Marketing Specialist,1975-09-01,2012-06-23,F,90,78,7
+49,Marketing Specialist,1963-06-02,2013-08-20,F,73,20,6
+50,Research and Development Engineer,1995-02-21,2015-09-09,F,2,33,14
+51,Production Technician,1988-09-06,2016-11-18,M,41,20,6
+52,Sales Representative,1969-08-05,2011-08-23,F,47,50,8
+53,Sales Representative,1981-02-05,2018-07-15,M,50,19,16
+54,Research and Development Engineer,1998-05-23,2014-03-12,F,7,26,14
+55,Production Technician,1966-12-26,2013-11-26,M,19,69,16
+56,Production Technician,1991-03-29,2011-07-11,M,26,55,16
+57,Marketing Specialist,1997-11-12,2015-06-21,F,30,78,9
+58,Production Technician,1968-02-08,2016-08-10,F,84,26,8
+59,Engineering Manager,1960-08-14,2013-02-16,F,61,51,3
+60,Production Technician,1986-08-01,2018-03-29,F,54,52,9
+61,Buyer,1972-12-31,2019-03-01,M,95,5,8
+62,Sales Representative,1996-02-05,2019-08-30,F,73,5,16
+63,Design Engineer,1975-08-17,2016-09-17,M,54,17,5
+64,Engineering Manager,1977-05-31,2017-06-17,F,61,17,8
+65,Quality Assurance Technician,1981-04-25,2019-07-18,M,41,52,2
+66,Design Engineer,2000-10-14,2014-10-04,M,3,62,3
+67,Quality Assurance Technician,1981-03-06,2013-10-24,M,91,21,12
+68,Production Technician,1994-06-07,2010-01-13,M,63,16,15
+69,Sales Representative,1997-12-14,2015-09-13,F,96,0,5
+70,Quality Assurance Technician,1965-01-28,2019-09-22,M,34,16,14
+71,Sales Representative,2001-01-01,2011-09-03,F,8,44,16
+72,Design Engineer,1978-01-04,2011-08-04,F,22,45,6
+73,Production Technician,1962-03-14,2011-02-15,F,31,72,2
+74,Marketing Specialist,1998-01-01,2012-07-26,M,63,45,5
+75,Buyer,1981-04-30,2016-03-14,F,88,53,5
+76,Buyer,2000-11-02,2017-06-09,F,96,26,5
+77,Design Engineer,1985-03-18,2010-08-31,F,14,66,1
+78,Buyer,1979-11-02,2011-04-05,M,19,57,14
+79,Buyer,1970-04-22,2018-12-22,M,61,60,8
+80,Sales Representative,1972-09-23,2011-10-21,F,86,0,4
+81,Research and Development Engineer,1973-03-09,2014-06-28,F,77,45,3
+82,Sales Representative,1987-03-19,2012-03-10,F,18,38,8
+83,Buyer,2000-01-24,2013-11-22,F,10,74,15
+84,Quality Assurance Technician,1972-04-28,2013-10-15,M,54,54,5
+85,Design Engineer,1972-02-11,2016-07-01,M,43,35,9
+86,Buyer,1984-02-29,2010-01-15,F,91,49,14
+87,Production Technician,1998-04-13,2016-05-05,M,82,7,13
+88,Production Technician,1988-01-18,2010-06-18,F,8,33,13
+89,Quality Assurance Technician,2000-07-07,2012-02-08,F,31,49,11
+90,Production Technician,1991-05-11,2016-11-28,F,10,22,7
+91,Research and Development Engineer,1961-03-05,2010-10-09,M,89,5,13
+92,Engineering Manager,1982-03-11,2011-07-17,M,24,1,14
+93,Quality Assurance Technician,1984-12-27,2019-05-26,M,24,47,3
+94,Production Technician,1991-04-12,2016-11-24,M,44,30,15
+95,Design Engineer,1988-08-07,2012-05-29,F,39,57,1
+96,Research and Development Engineer,1965-03-03,2016-05-03,M,95,24,7
+97,Buyer,1996-12-14,2013-08-05,F,71,10,13
+98,Marketing Specialist,1973-11-22,2017-11-24,M,2,25,1
+99,Design Engineer,1960-01-05,2017-10-08,M,8,57,8
+100,Sales Representative,1974-09-01,2019-07-27,M,47,49,14
+101,Buyer,1998-04-03,2011-05-05,F,98,58,4
+102,Engineering Manager,1960-01-17,2018-09-04,M,43,62,7
+103,Marketing Specialist,1995-04-20,2011-03-28,F,46,45,13
+104,Marketing Specialist,1987-05-22,2019-11-27,F,33,12,7
+105,Buyer,2000-12-31,2011-04-15,F,88,7,5
+106,Sales Representative,1977-11-07,2015-06-28,F,79,57,4
+107,Production Technician,1993-06-26,2010-08-31,M,73,39,16
+108,Marketing Specialist,1982-03-20,2011-05-31,F,94,75,4
+109,Marketing Specialist,1973-06-24,2014-12-29,M,19,22,15
+110,Engineering Manager,1975-02-11,2010-11-29,F,37,77,3
+111,Quality Assurance Technician,1990-12-26,2010-02-01,M,56,24,14
+112,Sales Representative,1967-05-01,2010-02-14,F,35,38,7
+113,Marketing Specialist,1979-05-14,2010-09-26,F,14,57,16
+114,Marketing Specialist,1970-08-27,2010-02-28,M,68,4,11
+115,Production Technician,1998-10-05,2016-04-30,M,93,62,5
+116,Engineering Manager,1989-04-12,2014-01-15,F,31,23,2
+117,Engineering Manager,1979-06-14,2011-01-09,M,37,37,5
+118,Design Engineer,1991-05-18,2016-01-08,M,29,39,2
+119,Buyer,2000-05-31,2010-03-11,F,58,12,7
+120,Design Engineer,1976-03-05,2016-03-09,F,76,76,13
+121,Buyer,1968-12-04,2014-02-19,M,37,39,11
+122,Marketing Specialist,1983-09-08,2012-08-11,F,42,19,3
+123,Marketing Specialist,1976-04-25,2010-11-07,F,45,78,10
+124,Research and Development Engineer,1982-04-21,2010-09-03,F,98,65,13
+125,Production Technician,1981-05-26,2018-09-16,M,98,65,14
+126,Design Engineer,1972-07-15,2013-03-13,F,15,71,10
+127,Marketing Specialist,1998-07-09,2017-09-17,M,25,43,5
+128,Engineering Manager,1987-12-08,2011-06-17,F,89,49,12
+129,Buyer,1979-08-20,2016-06-05,M,41,40,4
+130,Production Technician,1989-02-05,2019-03-06,M,66,10,13
+131,Design Engineer,1974-05-25,2011-08-31,F,37,58,6
+132,Research and Development Engineer,1975-04-02,2015-04-08,F,9,18,2
+133,Research and Development Engineer,1978-12-27,2013-03-25,M,4,31,5
+134,Production Technician,1966-03-10,2015-10-30,M,42,38,2
+135,Quality Assurance Technician,1974-09-24,2010-07-25,F,3,69,11
+136,Production Technician,1979-01-03,2014-10-15,F,12,22,9
+137,Sales Representative,1974-02-05,2012-04-12,M,46,15,11
+138,Sales Representative,1972-06-21,2013-02-28,M,15,28,5
+139,Buyer,1999-11-23,2013-03-18,F,57,42,2
+140,Sales Representative,1979-04-23,2014-03-21,M,11,0,8
+141,Research and Development Engineer,2000-01-01,2016-01-01,M,30,1,9
+142,Production Technician,1993-09-22,2014-05-14,F,67,11,1
+143,Buyer,1994-02-02,2011-12-26,F,79,62,15
+144,Engineering Manager,1986-08-30,2019-10-06,M,12,54,9
+145,Research and Development Engineer,1987-05-01,2012-01-08,F,1,71,2
+146,Design Engineer,1997-03-01,2015-05-30,M,30,60,6
+147,Sales Representative,1973-12-25,2014-09-22,M,31,47,16
+148,Marketing Specialist,1966-05-16,2014-10-23,M,41,69,14
+149,Sales Representative,1995-12-30,2018-08-28,M,35,30,15
+150,Engineering Manager,1977-05-08,2017-05-11,M,91,44,12
+151,Buyer,1967-11-10,2017-11-12,M,14,33,8
+152,Buyer,2000-01-06,2010-05-09,M,26,8,8
+153,Sales Representative,1997-04-02,2013-11-25,M,67,44,12
+154,Buyer,1976-07-19,2016-10-23,F,28,68,11
+155,Sales Representative,1971-08-04,2011-01-21,F,71,26,7
+156,Marketing Specialist,1974-08-03,2012-05-29,M,49,73,6
+157,Production Technician,1967-12-05,2016-04-24,F,56,70,3
+158,Production Technician,1990-03-27,2016-09-13,M,9,62,11
+159,Research and Development Engineer,1988-04-29,2018-07-20,M,65,34,11
+160,Research and Development Engineer,1991-08-21,2011-08-04,M,96,0,12
+161,Production Technician,1994-07-17,2015-05-16,M,19,13,10
+162,Buyer,1990-10-20,2011-12-28,F,98,51,11
+163,Production Technician,1972-07-06,2017-02-26,F,2,11,15
+164,Buyer,1972-05-03,2019-07-19,M,23,40,8
+165,Engineering Manager,1960-11-24,2017-01-14,F,13,46,14
+166,Quality Assurance Technician,1994-04-13,2011-09-14,M,96,8,1
+167,Production Technician,1970-08-17,2013-12-04,M,76,20,13
+168,Quality Assurance Technician,1969-09-02,2017-04-05,F,41,70,9
+169,Research and Development Engineer,1970-05-28,2018-07-17,M,76,42,8
+170,Research and Development Engineer,1969-01-29,2014-02-01,F,62,5,10
+171,Production Technician,1996-08-02,2019-02-04,M,20,13,4
+172,Buyer,1977-09-05,2016-04-17,M,24,55,3
+173,Production Technician,1986-08-07,2019-11-02,M,35,56,15
+174,Production Technician,1977-10-11,2015-12-21,M,5,78,9
+175,Design Engineer,1999-10-20,2012-12-11,F,54,76,14
+176,Production Technician,1988-06-26,2013-11-09,M,11,4,6
+177,Engineering Manager,1969-09-27,2015-12-07,M,73,78,2
+178,Buyer,1960-08-18,2014-09-13,M,91,2,8
+179,Buyer,1971-06-08,2015-04-20,F,18,3,11
+180,Engineering Manager,1961-10-13,2013-09-30,M,55,26,4
+181,Quality Assurance Technician,1971-01-31,2019-06-15,F,25,21,6
+182,Buyer,1992-07-07,2012-11-08,F,10,44,5
+183,Quality Assurance Technician,1973-01-30,2016-09-20,F,81,14,5
+184,Research and Development Engineer,1972-12-30,2012-07-07,F,67,51,9
+185,Design Engineer,1991-09-13,2014-06-29,F,58,71,7
+186,Quality Assurance Technician,2000-07-19,2013-11-09,F,28,16,1
+187,Engineering Manager,1976-02-07,2010-08-25,M,23,43,4
+188,Design Engineer,1961-11-11,2019-01-23,M,55,31,15
+189,Quality Assurance Technician,1972-05-08,2012-01-23,F,41,33,3
+190,Buyer,1989-02-16,2013-06-28,M,12,65,8
+191,Production Technician,1995-12-20,2018-11-07,F,34,36,12
+192,Quality Assurance Technician,1968-07-22,2017-02-12,M,6,1,1
+193,Production Technician,1965-03-10,2014-05-11,F,56,48,7
+194,Buyer,1991-10-02,2012-08-22,F,83,62,2
+195,Buyer,1988-07-30,2014-10-17,F,45,77,6
+196,Buyer,1960-06-22,2014-05-22,F,66,41,16
+197,Production Technician,2000-06-11,2019-06-18,M,89,6,7
+198,Marketing Specialist,1964-08-26,2018-05-10,F,12,66,4
+199,Design Engineer,1995-04-12,2015-01-19,F,96,60,7
+200,Research and Development Engineer,1969-05-22,2012-06-11,F,89,60,8
+201,Design Engineer,1983-12-09,2013-05-28,M,62,56,8
+202,Production Technician,1979-04-14,2016-11-18,F,94,61,12
+203,Quality Assurance Technician,1971-09-25,2012-08-07,F,9,35,2
+204,Production Technician,1995-07-10,2018-07-29,M,31,68,3
+205,Production Technician,1993-11-07,2012-12-26,F,66,67,2
+206,Engineering Manager,1976-02-27,2014-05-11,F,75,74,2
+207,Buyer,1964-04-14,2019-11-26,F,81,12,4
+208,Production Technician,1961-10-16,2018-09-30,M,5,4,1
+209,Quality Assurance Technician,1996-03-21,2016-06-15,F,4,66,3
+210,Engineering Manager,1998-01-20,2014-07-19,F,40,54,1
+211,Sales Representative,1966-11-28,2013-02-10,F,34,49,15
+212,Engineering Manager,1984-05-16,2011-02-21,F,89,40,8
+213,Production Technician,1978-12-19,2015-12-22,F,93,59,9
+214,Engineering Manager,1974-06-27,2013-09-15,F,2,37,16
+215,Quality Assurance Technician,1965-08-28,2015-07-22,F,52,76,4
+216,Design Engineer,2000-03-11,2018-08-05,F,27,56,3
+217,Sales Representative,1978-09-03,2010-12-08,M,17,45,5
+218,Engineering Manager,1995-03-30,2013-02-04,M,80,75,9
+219,Production Technician,1984-02-04,2013-03-23,F,92,21,14
+220,Production Technician,1988-11-08,2017-03-26,F,87,21,12
+221,Production Technician,1983-01-02,2012-08-22,F,38,78,14
+222,Engineering Manager,1967-11-24,2012-10-14,M,69,10,3
+223,Design Engineer,1991-11-16,2016-06-24,F,54,77,11
+224,Quality Assurance Technician,1966-02-11,2014-12-17,M,16,33,10
+225,Engineering Manager,1972-11-19,2010-09-11,F,33,71,3
+226,Marketing Specialist,1979-11-21,2012-06-02,F,86,65,8
+227,Marketing Specialist,1977-08-29,2010-12-15,M,48,28,15
+228,Engineering Manager,1996-02-29,2019-03-12,M,67,61,6
+229,Marketing Specialist,1970-11-12,2012-02-24,F,62,45,3
+230,Marketing Specialist,1979-12-14,2016-08-25,F,95,53,15
+231,Design Engineer,1961-12-05,2015-11-15,M,45,34,12
+232,Production Technician,1978-08-31,2019-12-12,M,5,0,7
+233,Sales Representative,1983-02-20,2017-01-30,M,79,51,16
+234,Sales Representative,1982-08-28,2019-02-21,F,27,71,2
+235,Marketing Specialist,1990-07-24,2014-06-28,M,54,70,6
+236,Sales Representative,1962-06-14,2012-03-24,M,48,33,10
+237,Marketing Specialist,1978-09-06,2013-01-15,M,89,51,1
+238,Production Technician,1990-05-25,2015-03-26,M,88,36,14
+239,Marketing Specialist,1997-07-11,2019-07-03,F,93,16,8
+240,Quality Assurance Technician,1980-04-14,2014-09-28,M,45,31,3
+241,Production Technician,1990-09-08,2012-10-24,M,86,13,6
+242,Engineering Manager,1999-10-26,2011-07-14,M,58,13,7
+243,Marketing Specialist,1962-03-18,2011-12-10,M,80,24,14
+244,Marketing Specialist,1960-03-26,2018-01-17,F,4,27,12
+245,Sales Representative,1966-11-13,2017-08-19,M,20,48,8
+246,Buyer,1991-05-10,2011-07-23,M,37,72,5
+247,Engineering Manager,1971-09-06,2013-11-10,F,34,72,8
+248,Buyer,1991-07-06,2014-03-13,F,84,57,2
+249,Marketing Specialist,1969-08-12,2011-06-21,F,21,64,13
+250,Buyer,1995-09-06,2016-07-31,F,95,20,5
+251,Sales Representative,1987-09-26,2019-07-16,F,13,23,4
+252,Quality Assurance Technician,1964-10-03,2012-07-16,F,64,51,5
+253,Research and Development Engineer,1995-04-21,2014-09-18,F,9,69,15
+254,Engineering Manager,1983-11-09,2017-06-27,M,18,67,6
+255,Design Engineer,1976-11-10,2015-01-29,F,74,43,14
+256,Quality Assurance Technician,1986-11-13,2018-09-11,F,45,3,2
+257,Design Engineer,1986-01-01,2014-12-03,M,1,67,8
+258,Research and Development Engineer,1976-05-22,2018-08-07,M,63,79,14
+259,Sales Representative,1987-12-01,2010-08-25,M,10,7,12
+260,Sales Representative,1977-06-09,2013-12-17,F,88,43,3
+261,Engineering Manager,1963-12-29,2010-12-05,M,28,77,5
+262,Design Engineer,1978-10-14,2011-11-07,F,59,14,3
+263,Design Engineer,1972-12-01,2010-11-02,M,11,49,14
+264,Engineering Manager,1980-07-16,2011-01-24,F,8,34,13
+265,Sales Representative,1994-04-18,2017-08-28,F,96,67,13
+266,Buyer,2000-12-12,2012-08-27,M,10,49,9
+267,Research and Development Engineer,1989-02-13,2019-03-20,M,24,9,5
+268,Marketing Specialist,1990-09-24,2019-03-04,M,19,27,5
+269,Buyer,1993-10-30,2010-05-19,M,48,68,1
+270,Sales Representative,1987-01-02,2016-06-06,F,5,14,15
+271,Quality Assurance Technician,1979-12-31,2012-01-27,M,55,4,14
+272,Research and Development Engineer,1985-10-19,2015-04-30,F,56,34,10
+273,Buyer,1996-10-29,2012-09-02,M,15,72,8
+274,Research and Development Engineer,1989-07-01,2018-03-17,M,87,21,7
+275,Research and Development Engineer,1973-04-03,2015-02-09,M,97,47,7
+276,Sales Representative,1993-05-07,2012-09-10,M,80,44,3
+277,Research and Development Engineer,1971-11-06,2018-04-21,F,48,77,14
+278,Sales Representative,1969-01-04,2018-12-05,F,90,23,6
+279,Design Engineer,1969-08-17,2018-11-13,M,22,71,12
+280,Buyer,1990-09-14,2016-08-14,M,71,10,10
+281,Design Engineer,1960-06-01,2017-08-20,F,21,1,3
+282,Engineering Manager,1999-10-24,2018-10-21,F,85,68,4
+283,Design Engineer,2000-08-25,2019-09-13,M,28,41,7
+284,Production Technician,1975-02-12,2015-01-26,M,80,54,2
+285,Buyer,1999-08-08,2013-03-24,F,13,58,14
+286,Production Technician,1965-05-09,2016-11-14,M,38,75,13
+287,Research and Development Engineer,1976-11-15,2014-08-16,F,57,59,15
+288,Design Engineer,1980-08-14,2016-11-14,M,77,66,9
+289,Buyer,1993-10-01,2015-07-04,F,37,74,13
+290,Engineering Manager,1986-08-13,2014-05-02,F,28,33,11

@@ -1,0 +1,39 @@
+cubes:
+  - name: customers
+    title: Customers
+    description: Customer master data for customer segmentation and analysis
+    sql_table: customer
+
+    joins:
+      - name: territories
+        sql: "{CUBE}.territoryid = {territories.territory_id}"
+        relationship: many_to_one
+
+    measures:
+      - name: customer_count
+        title: Total Customers
+        type: count_distinct
+        sql: "{CUBE}.customerid"
+        description: Total number of unique customers
+
+    dimensions:
+      - name: customer_id
+        title: Customer ID
+        sql: "{CUBE}.customerid"
+        type: number
+        primary_key: true
+
+      - name: account_number
+        title: Account Number
+        sql: "{CUBE}.accountnumber"
+        type: string
+
+      - name: customer_type
+        title: Customer Type
+        sql: "{CUBE}.customertype"
+        type: string
+
+      - name: territory_id
+        title: Territory ID
+        sql: "{CUBE}.territoryid"
+        type: number

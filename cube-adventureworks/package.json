@@ -1,0 +1,23 @@
+{
+  "name": "cube-adventureworks",
+  "version": "1.0.0",
+  "description": "Cube.js Semantic Layer for AdventureWorks Database",
+  "main": "cube.js",
+  "scripts": {
+    "dev": "cubejs-server"
+  },
+  "dependencies": {
+    "@cubejs-backend/server": "^0.35.0",
+    "@cubejs-backend/server-core": "^0.35.0",
+    "@cubejs-backend/postgres-driver": "^0.35.0",
+    "dotenv": "^16.3.1"
+  },
+  "keywords": [
+    "cube.js",
+    "semantic-layer",
+    "adventureworks",
+    "analytics"
+  ],
+  "author": "",
+  "license": "MIT"
+}

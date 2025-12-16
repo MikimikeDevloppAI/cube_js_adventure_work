@@ -1,0 +1,33 @@
+cubes:
+  - name: territories
+    title: Sales Territories
+    description: Geographic sales regions for territory-based analysis
+    sql_table: salesterritory
+
+    measures:
+      - name: territory_count
+        title: Territory Count
+        type: count
+        description: Number of territories
+
+    dimensions:
+      - name: territory_id
+        title: Territory ID
+        sql: "{CUBE}.territoryid"
+        type: number
+        primary_key: true
+
+      - name: name
+        title: Territory name
+        sql: "{CUBE}.name"
+        type: string
+
+      - name: country_region_code
+        title: Country/Region Code
+        sql: "{CUBE}.countryregioncode"
+        type: string
+
+      - name: region_group
+        title: Region Group
+        sql: '{CUBE}."group"'
+        type: string

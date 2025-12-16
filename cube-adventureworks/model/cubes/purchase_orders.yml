@@ -1,0 +1,142 @@
+cubes:
+  - name: purchase_orders
+    title: Purchase Orders
+    description: Procurement transactions with vendor performance metrics
+    sql: >
+      SELECT
+        poh.purchaseorderid,
+        poh.vendorid,
+        poh.orderdate,
+        poh.shipdate,
+        poh.status,
+        poh.subtotal,
+        poh.taxamt,
+        poh.freight,
+        poh.totaldue,
+        COALESCE(SUM(pod.orderqty), 0) as total_order_qty,
+        COALESCE(SUM(pod.receivedqty), 0) as total_received_qty,
+        COALESCE(SUM(pod.rejectedqty), 0) as total_rejected_qty,
+        COALESCE(SUM(pod.linetotal), 0) as total_line_amount
+      FROM purchaseorderheader poh
+      LEFT JOIN purchaseorderdetail pod ON poh.purchaseorderid = pod.purchaseorderid
+      GROUP BY poh.purchaseorderid, poh.vendorid, poh.orderdate, poh.shipdate,
+               poh.status, poh.subtotal, poh.taxamt, poh.freight, poh.totaldue
+
+    joins:
+      - name: vendors
+        sql: "{CUBE}.vendorid = {vendors.vendor_id}"
+        relationship: many_to_one
+
+    measures:
+      - name: total_spend
+        title: Total Purchase Spend
+        type: sum
+        sql: "{CUBE}.totaldue"
+        description: KPI PU001 - Total procurement spending
+
+      - name: po_count
+        title: Purchase Order Count
+        type: count
+        description: Total number of purchase orders
+
+      - name: avg_po_value
+        title: Average PO Value
+        type: avg
+        sql: "{CUBE}.totaldue"
+        description: Average value per purchase order
+
+      - name: total_received_qty
+        title: Total Received Qty
+        type: sum
+        sql: "{CUBE}.total_received_qty"
+        description: Total units received from vendors
+
+      - name: total_rejected_qty
+        title: Total Rejected Qty
+        type: sum
+        sql: "{CUBE}.total_rejected_qty"
+        description: Total units rejected due to quality issues
+
+      - name: subtotal
+        title: Subtotal
+        type: sum
+        sql: "{CUBE}.subtotal"
+
+      - name: tax_amount
+        title: Tax Amount
+        type: sum
+        sql: "{CUBE}.taxamt"
+
+      - name: freight_amount
+        title: Freight Amount
+        type: sum
+        sql: "{CUBE}.freight"
+
+    dimensions:
+      - name: po_id
+        title: Purchase Order ID
+        sql: "{CUBE}.purchaseorderid"
+        type: number
+        primary_key: true
+
+      - name: vendor_id
+        title: Vendor ID
+        sql: "{CUBE}.vendorid"
+        type: number
+
+      - name: order_date
+        title: Order Date
+        sql: "{CUBE}.orderdate"
+        type: time
+
+      - name: ship_date
+        title: Ship Date
+        sql: "{CUBE}.shipdate"
+        type: time
+
+      - name: status
+        title: PO Status
+        sql: "{CUBE}.status"
+        type: number
+
+      - name: status_label
+        title: PO Status Label
+        type: string
+        sql: >
+          CASE {CUBE}.status
+            WHEN 1 THEN 'Pending'
+            WHEN 2 THEN 'Approved'
+            WHEN 3 THEN 'Rejected'
+            WHEN 4 THEN 'Complete'
+            ELSE 'Unknown'
+          END
+
+    # Segments - filtres réutilisables pour analyse Achats
+    segments:
+      - name: completed_orders
+        sql: "{CUBE}.status = 4"
+        description: Fully completed purchase orders
+
+      - name: pending_orders
+        sql: "{CUBE}.status = 1"
+        description: Pending purchase orders awaiting approval
+
+      - name: approved_orders
+        sql: "{CUBE}.status = 2"
+        description: Approved purchase orders
+
+      - name: rejected_orders
+        sql: "{CUBE}.status = 3"
+        description: Rejected purchase orders
+
+      - name: high_value_purchases
+        sql: "{CUBE}.totaldue > 50000"
+        description: Large purchase orders over $50K
+
+      - name: with_rejections
+        sql: "{CUBE}.total_rejected_qty > 0"
+        description: Orders with quality rejections
+
+      - name: perfect_delivery
+        sql: "{CUBE}.total_rejected_qty = 0 AND {CUBE}.total_received_qty > 0"
+        description: Orders with no rejections

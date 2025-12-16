@@ -1,0 +1,69 @@
+cubes:
+  - name: inventory
+    title: Inventory
+    description: Product inventory levels by location with stock analysis
+    sql_table: productinventory
+
+    joins:
+      - name: products
+        sql: "{CUBE}.productid = {products.product_id}"
+        relationship: many_to_one
+
+    measures:
+      - name: total_quantity
+        title: Total quantity
+        type: sum
+        sql: "{CUBE}.quantity"
+        description: Total units in inventory
+
+      - name: avg_quantity
+        title: Average quantity
+        type: avg
+        sql: "{CUBE}.quantity"
+        description: Average units per location
+
+      - name: location_count
+        title: Stocked Locations
+        type: count_distinct
+        sql: "{CUBE}.locationid"
+        description: Number of locations with this product
+
+      - name: stockout_count
+        title: Stockout Count
+        type: count
+        filters:
+          - sql: "{CUBE}.quantity = 0"
+        description: KPI I012 - Products with zero stock
+
+    dimensions:
+      - name: inventory_id
+        title: Inventory ID
+        sql: "CAST({CUBE}.productid AS TEXT) || '-' || CAST({CUBE}.locationid AS TEXT)"
+        type: string
+        primary_key: true
+
+      - name: product_id
+        title: Product ID
+        sql: "{CUBE}.productid"
+        type: number
+        public: false
+
+      - name: location_id
+        title: Location ID
+        sql: "{CUBE}.locationid"
+        type: number
+
+      - name: shelf
+        title: shelf
+        sql: "{CUBE}.shelf"
+        type: string
+
+      - name: bin
+        title: bin
+        sql: "{CUBE}.bin"
+        type: number
+
+      - name: quantity
+        title: quantity
+        sql: "{CUBE}.quantity"
+        type: number

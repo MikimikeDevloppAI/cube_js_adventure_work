@@ -1,0 +1,30 @@
+{
+  "name": "analytics-agent",
+  "version": "1.0.0",
+  "description": "AI-powered analytics agent for AdventureWorks using Cube.js semantic layer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "generate-embeddings": "node scripts/generate-embeddings.js",
+    "seed": "node scripts/seed-supabase.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "@supabase/supabase-js": "^2.39.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "js-yaml": "^4.1.0",
+    "openai": "^4.20.0"
+  },
+  "keywords": [
+    "analytics",
+    "ai-agent",
+    "cube.js",
+    "semantic-layer",
+    "nlp"
+  ],
+  "author": "",
+  "license": "MIT"
+}

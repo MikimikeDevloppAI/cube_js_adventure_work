@@ -1,0 +1,98 @@
+cubes:
+  - name: vendors
+    title: Vendors
+    description: Supplier master data with credit ratings and risk assessment
+    sql_table: vendor
+
+    measures:
+      - name: vendor_count
+        title: Total Vendors
+        type: count
+        description: Total number of vendors
+
+      - name: active_vendor_count
+        title: Active Vendors
+        type: count
+        filters:
+          - sql: "{CUBE}.activeflag = 1"
+        description: Number of active vendors
+
+      - name: avg_credit_rating
+        title: Average Credit Rating
+        type: avg
+        sql: "{CUBE}.creditrating"
+        description: Average vendor credit rating (1=best, 5=worst)
+
+      - name: high_risk_vendor_count
+        title: High Risk Vendors
+        type: count
+        filters:
+          - sql: "{CUBE}.creditrating >= 4"
+        description: Vendors with credit rating 4 or 5
+
+    dimensions:
+      - name: vendor_id
+        title: Vendor ID
+        sql: "{CUBE}.businessentityid"
+        type: number
+        primary_key: true
+
+      - name: name
+        title: Vendor name
+        sql: "{CUBE}.name"
+        type: string
+
+      - name: account_number
+        title: Account Number
+        sql: "{CUBE}.accountnumber"
+        type: string
+
+      - name: credit_rating
+        title: Credit Rating
+        sql: "{CUBE}.creditrating"
+        type: number
+        description: 1=Superior, 2=Excellent, 3=Above Average, 4=Average, 5=Below Average
+
+      - name: credit_rating_label
+        title: Credit Rating Label
+        type: string
+        sql: >
+          CASE {CUBE}.creditrating
+            WHEN 1 THEN 'Superior'
+            WHEN 2 THEN 'Excellent'
+            WHEN 3 THEN 'Above Average'
+            WHEN 4 THEN 'Average'
+            WHEN 5 THEN 'Below Average'
+            ELSE 'Unknown'
+          END
+
+      - name: is_active
+        title: Is Active
+        sql: "{CUBE}.activeflag = 1"
+        type: boolean
+
+    # Segments - filtres réutilisables pour analyse Vendors
+    segments:
+      - name: active_vendors
+        sql: "{CUBE}.activeflag = 1"
+        description: Currently active vendors
+
+      - name: inactive_vendors
+        sql: "{CUBE}.activeflag = 0"
+        description: Inactive/suspended vendors
+
+      - name: premium_vendors
+        sql: "{CUBE}.creditrating IN (1, 2)"
+        description: Superior or Excellent credit rating
+
+      - name: reliable_vendors
+        sql: "{CUBE}.creditrating <= 3"
+        description: Above average or better credit rating
+
+      - name: risky_vendors
+        sql: "{CUBE}.creditrating >= 4"
+        description: Average or Below Average credit rating
+
+      - name: preferred_vendors
+        sql: "{CUBE}.preferredvendorstatus = 1"
+        description: Preferred vendor status

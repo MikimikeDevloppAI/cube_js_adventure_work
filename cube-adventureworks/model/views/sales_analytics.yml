@@ -1,0 +1,75 @@
+views:
+  - name: sales_analytics
+    title: Sales Analytics
+    description: Comprehensive sales KPIs and metrics
+
+    cubes:
+      - join_path: sales_order_details
+        includes:
+          - units_sold
+          - line_total
+          - avg_unit_price
+          - avg_discount
+          - total_discount_value
+
+      - join_path: sales_order_details.sales_orders
+        prefix: true
+        includes:
+          # Measures
+          - total_revenue
+          - order_count
+          - avg_order_value
+          - late_orders
+          - on_time_orders
+          - online_orders
+          - offline_orders
+          - subtotal
+          - tax_amount
+          - freight_amount
+          # Dimensions
+          - order_date
+          - due_date
+          - ship_date
+          - status_label
+          - is_online_order
+          # Segments (filters)
+          - shipped_orders
+          - active_orders
+          - problem_orders
+          - online_channel
+          - offline_channel
+          - high_value
+          - small_orders
+          - recent_orders
+          - delayed_shipping
+          - express_shipping
+
+      - join_path: sales_order_details.sales_orders.customers
+        prefix: true
+        includes:
+          - customer_count
+          - customer_id
+          - account_number
+          - customer_type
+
+      - join_path: sales_order_details.sales_orders.territories
+        prefix: true
+        includes:
+          - name
+          - country_region_code
+          - region_group
+
+      - join_path: sales_order_details.products
+        prefix: true
+        includes:
+          - product_count
+          - name
+          - product_number
+          - list_price
+          - standard_cost
+
+      - join_path: sales_order_details.products.product_categories
+        prefix: true
+        includes:
+          - category_name
+          - subcategory_name

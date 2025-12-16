@@ -1,0 +1,23 @@
+cubes:
+  - name: locations
+    title: Locations
+    description: Warehouse and storage locations
+    sql_table: location
+
+    measures:
+      - name: location_count
+        title: Location Count
+        type: count
+        description: Number of storage locations
+
+    dimensions:
+      - name: location_id
+        title: Location ID
+        sql: "{CUBE}.locationid"
+        type: number
+        primary_key: true
+
+      - name: name
+        title: Location name
+        sql: "{CUBE}.name"
+        type: string

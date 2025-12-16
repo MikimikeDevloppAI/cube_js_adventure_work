@@ -1,0 +1,28 @@
+cubes:
+  - name: departments
+    title: Departments
+    description: Organizational structure and department hierarchy
+    sql_table: department
+
+    measures:
+      - name: department_count
+        title: Department Count
+        type: count
+        description: Number of departments
+
+    dimensions:
+      - name: department_id
+        title: Department ID
+        sql: "{CUBE}.departmentid"
+        type: number
+        primary_key: true
+
+      - name: name
+        title: Department name
+        sql: "{CUBE}.name"
+        type: string
+
+      - name: group_name
+        title: Group name
+        sql: "{CUBE}.groupname"
+        type: string

@@ -10,6 +10,20 @@ venv/
 pip-log.txt
 pip-delete-this-directory.txt
 
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cube.js cache
+.cubestore/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
 # IDE
 .vscode/
 .idea/
@@ -21,6 +35,7 @@ pip-delete-this-directory.txt
 .DS_Store
 Thumbs.db
 ehthumbs.db
+nul
 
 # Data files (optional - uncomment if you don't want to track raw data)
 # data_exploration/raw_data/*.csv

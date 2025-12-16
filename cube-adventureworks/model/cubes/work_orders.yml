@@ -1,0 +1,185 @@
+cubes:
+  - name: work_orders
+    title: Work Orders
+    description: Manufacturing work orders with production volume and quality metrics
+    sql_table: workorder
+
+    joins:
+      - name: products
+        sql: "{CUBE}.productid = {products.product_id}"
+        relationship: many_to_one
+
+    measures:
+      - name: production_volume
+        title: Production Volume
+        type: sum
+        sql: "{CUBE}.orderqty"
+        description: KPI P002 - Total units ordered for production
+
+      - name: stocked_qty
+        title: Stocked Quantity
+        type: sum
+        sql: "{CUBE}.stockedqty"
+        description: Total units successfully produced and stocked
+
+      - name: scrapped_qty
+        title: Scrapped Quantity
+        type: sum
+        sql: "{CUBE}.scrappedqty"
+        description: Total units scrapped during production
+
+      - name: work_order_count
+        title: Work Order Count
+        type: count
+        description: Total number of work orders
+
+      - name: avg_cycle_time_days
+        title: Avg Cycle Time (Days)
+        type: avg
+        sql: "JULIANDAY({CUBE}.enddate) - JULIANDAY({CUBE}.startdate)"
+        description: KPI P004 - Average production cycle time in days
+
+      - name: on_time_work_orders
+        title: On-Time Work Orders
+        type: count
+        filters:
+          - sql: "{CUBE}.enddate <= {CUBE}.duedate"
+        description: Work orders completed on or before due date
+
+      - name: late_work_orders
+        title: Late Work Orders
+        type: count
+        filters:
+          - sql: "{CUBE}.enddate > {CUBE}.duedate"
+        description: Work orders completed after due date
+
+      # KPIs conditionnels complexes pour Production
+      - name: high_scrap_work_orders
+        title: High Scrap Work Orders (>5%)
+        type: count
+        filters:
+          - sql: "CAST({CUBE}.scrappedqty AS FLOAT) / NULLIF({CUBE}.orderqty, 0) > 0.05"
+        description: Work orders with scrap rate exceeding 5%
+
+      - name: zero_scrap_work_orders
+        title: Zero Scrap Work Orders
+        type: count
+        filters:
+          - sql: "{CUBE}.scrappedqty = 0"
+        description: Perfect quality work orders
+
+      - name: large_batch_orders
+        title: Large Batch Orders (>500 units)
+        type: count
+        filters:
+          - sql: "{CUBE}.orderqty > 500"
+
+      - name: large_batch_volume
+        title: Large Batch Volume
+        type: sum
+        sql: "{CUBE}.orderqty"
+        filters:
+          - sql: "{CUBE}.orderqty > 500"
+
+      - name: quick_turnaround_orders
+        title: Quick Turnaround (<7 days)
+        type: count
+        filters:
+          - sql: "JULIANDAY({CUBE}.enddate) - JULIANDAY({CUBE}.startdate) < 7"
+
+      - name: long_cycle_orders
+        title: Long Cycle Orders (>30 days)
+        type: count
+        filters:
+          - sql: "JULIANDAY({CUBE}.enddate) - JULIANDAY({CUBE}.startdate) > 30"
+
+      - name: severely_late_orders
+        title: Severely Late Orders (>7 days)
+        type: count
+        filters:
+          - sql: "JULIANDAY({CUBE}.enddate) - JULIANDAY({CUBE}.duedate) > 7"
+
+      - name: production_with_scrap_reason
+        title: Orders With Scrap Reason
+        type: count
+        filters:
+          - sql: "{CUBE}.scrapreasonid IS NOT NULL"
+
+    dimensions:
+      - name: work_order_id
+        title: Work Order ID
+        sql: "{CUBE}.workorderid"
+        type: number
+        primary_key: true
+
+      - name: product_id
+        title: Product ID
+        sql: "{CUBE}.productid"
+        type: number
+
+      - name: start_date
+        title: Start Date
+        sql: "{CUBE}.startdate"
+        type: time
+
+      - name: end_date
+        title: End Date
+        sql: "{CUBE}.enddate"
+        type: time
+
+      - name: due_date
+        title: Due Date
+        sql: "{CUBE}.duedate"
+        type: time
+
+      - name: order_qty
+        title: Order Quantity
+        sql: "{CUBE}.orderqty"
+        type: number
+
+      - name: scrap_reason_id
+        title: Scrap Reason ID
+        sql: "{CUBE}.scrapreasonid"
+        type: number
+
+    # Segments - filtres réutilisables pour analyse Production
+    segments:
+      - name: on_time_production
+        sql: "{CUBE}.enddate <= {CUBE}.duedate"
+        description: Work orders completed on or before due date
+
+      - name: late_production
+        sql: "{CUBE}.enddate > {CUBE}.duedate"
+        description: Work orders completed after due date
+
+      - name: perfect_quality
+        sql: "{CUBE}.scrappedqty = 0"
+        description: Work orders with zero scrap
+
+      - name: quality_issues
+        sql: "{CUBE}.scrappedqty > 0"
+        description: Work orders with some scrap
+
+      - name: high_scrap_rate
+        sql: "CAST({CUBE}.scrappedqty AS FLOAT) / NULLIF({CUBE}.orderqty, 0) > 0.05"
+        description: Work orders with >5% scrap rate
+
+      - name: large_batches
+        sql: "{CUBE}.orderqty > 500"
+        description: Large production batches over 500 units
+
+      - name: small_batches
+        sql: "{CUBE}.orderqty <= 100"
+        description: Small production batches under 100 units
+
+      - name: quick_production
+        sql: "JULIANDAY({CUBE}.enddate) - JULIANDAY({CUBE}.startdate) < 7"
+        description: Fast turnaround under 7 days
+
+      - name: long_production
+        sql: "JULIANDAY({CUBE}.enddate) - JULIANDAY({CUBE}.startdate) > 30"
+        description: Long production cycles over 30 days
+
+      - name: critical_delay
+        sql: "JULIANDAY({CUBE}.enddate) - JULIANDAY({CUBE}.duedate) > 7"
+        description: Severely delayed orders (>7 days late)

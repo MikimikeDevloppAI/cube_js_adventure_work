@@ -1,0 +1,91 @@
+cubes:
+  - name: products
+    title: Products
+    description: Product catalog with pricing and inventory thresholds
+    sql_table: product
+
+    joins:
+      - name: product_categories
+        sql: "{CUBE}.productsubcategoryid = {product_categories.subcategory_id}"
+        relationship: many_to_one
+
+    measures:
+      - name: product_count
+        title: Product Count
+        type: count
+        description: Total number of products
+
+      - name: avg_list_price
+        title: Average List Price
+        type: avg
+        sql: "{CUBE}.listprice"
+        description: Average product list price
+
+      - name: avg_standard_cost
+        title: Average Standard Cost
+        type: avg
+        sql: "{CUBE}.standardcost"
+        description: Average product standard cost
+
+      - name: total_list_value
+        title: Total Catalog Value
+        type: sum
+        sql: "{CUBE}.listprice"
+        description: Sum of all product list prices
+
+    dimensions:
+      - name: product_id
+        title: Product ID
+        sql: "{CUBE}.productid"
+        type: number
+        primary_key: true
+
+      - name: name
+        title: Product name
+        sql: "{CUBE}.name"
+        type: string
+
+      - name: product_number
+        title: Product Number
+        sql: "{CUBE}.productnumber"
+        type: string
+
+      - name: color
+        title: color
+        sql: "{CUBE}.color"
+        type: string
+
+      - name: size
+        title: size
+        sql: "{CUBE}.size"
+        type: string
+
+      - name: weight
+        title: weight
+        sql: "{CUBE}.weight"
+        type: number
+
+      - name: list_price
+        title: List Price
+        sql: "{CUBE}.listprice"
+        type: number
+
+      - name: standard_cost
+        title: Standard Cost
+        sql: "{CUBE}.standardcost"
+        type: number
+
+      - name: safety_stock_level
+        title: Safety Stock Level
+        sql: "{CUBE}.safetystocklevel"
+        type: number
+
+      - name: reorder_point
+        title: Reorder Point
+        sql: "{CUBE}.reorderpoint"
+        type: number
+
+      - name: subcategory_id
+        title: Subcategory ID
+        sql: "{CUBE}.productsubcategoryid"
+        type: number

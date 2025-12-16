@@ -1,0 +1,35 @@
+views:
+  - name: inventory_analytics
+    title: Inventory Analytics
+    description: Inventory management and stock level KPIs
+
+    cubes:
+      - join_path: inventory
+        includes:
+          - stockout_count
+          - total_quantity
+          - avg_quantity
+          - location_count
+          - location_id
+          - shelf
+          - bin
+          - quantity
+
+      - join_path: inventory.products
+        prefix: true
+        includes:
+          - product_count
+          - avg_list_price
+          - avg_standard_cost
+          - name
+          - product_number
+          - list_price
+          - standard_cost
+          - safety_stock_level
+          - reorder_point
+
+      - join_path: inventory.products.product_categories
+        prefix: true
+        includes:
+          - category_name
+          - subcategory_name

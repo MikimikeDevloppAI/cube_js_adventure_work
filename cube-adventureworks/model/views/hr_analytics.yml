@@ -1,0 +1,26 @@
+views:
+  - name: hr_analytics
+    title: HR Analytics
+    description: Human Resources KPIs and employee metrics
+
+    cubes:
+      - join_path: employees
+        includes:
+          - headcount
+          - avg_sick_leave_hours
+          - avg_vacation_hours
+          - total_vacation_hours
+          - total_sick_leave_hours
+          - job_title
+          - hire_date
+          - birth_date
+          - gender
+          - vacation_hours
+          - sick_leave_hours
+
+      - join_path: employees.departments
+        prefix: true
+        includes:
+          - department_count
+          - name
+          - group_name

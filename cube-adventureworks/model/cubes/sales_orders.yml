@@ -1,0 +1,253 @@
+cubes:
+  - name: sales_orders
+    title: Sales Orders
+    description: Sales order transactions - the main fact table for sales analytics
+    sql_table: salesorderheader
+
+    joins:
+      - name: customers
+        sql: "{CUBE}.customerid = {customers.customer_id}"
+        relationship: many_to_one
+
+      - name: territories
+        sql: "{CUBE}.territoryid = {territories.territory_id}"
+        relationship: many_to_one
+
+    measures:
+      - name: total_revenue
+        title: Total Revenue
+        type: sum
+        sql: "{CUBE}.totaldue"
+        description: KPI S001 - Total sales revenue
+
+      - name: order_count
+        title: Total Orders
+        type: count
+        description: KPI S011 - Total number of sales orders
+
+      - name: avg_order_value
+        title: Average Order Value
+        type: avg
+        sql: "{CUBE}.totaldue"
+        description: KPI S005 - Average value per order
+
+      - name: subtotal
+        title: Subtotal
+        type: sum
+        sql: "{CUBE}.subtotal"
+        description: Total before tax and freight
+
+      - name: tax_amount
+        title: Tax Amount
+        type: sum
+        sql: "{CUBE}.taxamt"
+        description: Total tax collected
+
+      - name: freight_amount
+        title: freight Amount
+        type: sum
+        sql: "{CUBE}.freight"
+        description: Total shipping/freight charges
+
+      - name: on_time_orders
+        title: On-Time Orders
+        type: count
+        filters:
+          - sql: "{CUBE}.shipdate <= {CUBE}.duedate"
+        description: Orders shipped on or before due date
+
+      - name: late_orders
+        title: Late Orders
+        type: count
+        filters:
+          - sql: "{CUBE}.shipdate > {CUBE}.duedate"
+        description: KPI S037 - Orders shipped after due date
+
+      - name: online_orders
+        title: Online Orders
+        type: count
+        filters:
+          - sql: "{CUBE}.onlineorderflag = 1"
+        description: Orders placed online
+
+      - name: offline_orders
+        title: Offline Orders
+        type: count
+        filters:
+          - sql: "{CUBE}.onlineorderflag = 0"
+        description: Orders placed through sales reps
+
+      # KPIs conditionnels complexes
+      - name: high_value_orders
+        title: High Value Orders (>$10K)
+        type: count
+        filters:
+          - sql: "{CUBE}.totaldue > 10000"
+        description: Orders with total value exceeding $10,000
+
+      - name: high_value_revenue
+        title: High Value Revenue
+        type: sum
+        sql: "{CUBE}.totaldue"
+        filters:
+          - sql: "{CUBE}.totaldue > 10000"
+        description: Revenue from high value orders only
+
+      - name: low_value_orders
+        title: Low Value Orders (<$1K)
+        type: count
+        filters:
+          - sql: "{CUBE}.totaldue < 1000"
+
+      - name: shipped_on_time_revenue
+        title: On-Time Shipped Revenue
+        type: sum
+        sql: "{CUBE}.totaldue"
+        filters:
+          - sql: "{CUBE}.shipdate <= {CUBE}.duedate"
+          - sql: "{CUBE}.status = 5"
+        description: Revenue from orders shipped on time
+
+      - name: late_shipped_revenue
+        title: Late Shipped Revenue
+        type: sum
+        sql: "{CUBE}.totaldue"
+        filters:
+          - sql: "{CUBE}.shipdate > {CUBE}.duedate"
+        description: Revenue from late orders
+
+      - name: cancelled_orders
+        title: Cancelled Orders
+        type: count
+        filters:
+          - sql: "{CUBE}.status = 6"
+
+      - name: cancelled_revenue_lost
+        title: Cancelled Revenue Lost
+        type: sum
+        sql: "{CUBE}.totaldue"
+        filters:
+          - sql: "{CUBE}.status = 6"
+        description: Potential revenue lost from cancellations
+
+      - name: urgent_orders
+        title: Urgent Orders (Ship < 3 days)
+        type: count
+        filters:
+          - sql: "JULIANDAY({CUBE}.duedate) - JULIANDAY({CUBE}.orderdate) < 3"
+
+      - name: express_freight_orders
+        title: Express freight Orders
+        type: count
+        filters:
+          - sql: "{CUBE}.freight > 100"
+        description: Orders with freight cost > $100
+
+      - name: high_tax_orders
+        title: High Tax Orders (>10%)
+        type: count
+        filters:
+          - sql: "{CUBE}.taxamt > ({CUBE}.subtotal * 0.10)"
+
+    dimensions:
+      - name: order_id
+        title: Sales Order ID
+        sql: "{CUBE}.salesorderid"
+        type: number
+        primary_key: true
+
+      - name: order_date
+        title: Order Date
+        sql: "{CUBE}.orderdate"
+        type: time
+
+      - name: due_date
+        title: Due Date
+        sql: "{CUBE}.duedate"
+        type: time
+
+      - name: ship_date
+        title: Ship Date
+        sql: "{CUBE}.shipdate"
+        type: time
+
+      - name: status
+        title: Order status
+        sql: "{CUBE}.status"
+        type: number
+
+      - name: status_label
+        title: Order status Label
+        type: string
+        sql: >
+          CASE {CUBE}.status
+            WHEN 1 THEN 'In Process'
+            WHEN 2 THEN 'Approved'
+            WHEN 3 THEN 'Backordered'
+            WHEN 4 THEN 'Rejected'
+            WHEN 5 THEN 'Shipped'
+            WHEN 6 THEN 'Cancelled'
+            ELSE 'Unknown'
+          END
+
+      - name: is_online_order
+        title: Is Online Order
+        sql: "{CUBE}.onlineorderflag = 1"
+        type: boolean
+
+      - name: customer_id
+        title: Customer ID
+        sql: "{CUBE}.customerid"
+        type: number
+
+      - name: territory_id
+        title: Territory ID
+        sql: "{CUBE}.territoryid"
+        type: number
+
+      - name: sales_person_id
+        title: Sales Person ID
+        sql: "{CUBE}.salespersonid"
+        type: number
+
+    # Segments - filtres réutilisables qui s'appliquent à TOUTES les mesures
+    segments:
+      - name: shipped_orders
+        sql: "{CUBE}.status = 5"
+        description: Only shipped/completed orders
+
+      - name: active_orders
+        sql: "{CUBE}.status IN (1, 2, 3)"
+        description: Orders in process, approved, or backordered
+
+      - name: problem_orders
+        sql: "{CUBE}.status IN (4, 6) OR {CUBE}.shipdate > {CUBE}.duedate"
+        description: Rejected, cancelled, or late orders
+
+      - name: online_channel
+        sql: "{CUBE}.onlineorderflag = 1"
+        description: E-commerce orders only
+
+      - name: offline_channel
+        sql: "{CUBE}.onlineorderflag = 0"
+        description: Sales rep orders only
+
+      - name: high_value
+        sql: "{CUBE}.totaldue > 10000"
+        description: Premium orders over $10K
+
+      - name: small_orders
+        sql: "{CUBE}.totaldue < 1000"
+        description: Small orders under $1K
+
+      - name: recent_orders
+        sql: "{CUBE}.orderdate >= DATE('now', '-90 days')"
+        description: Orders from last 90 days
+
+      - name: delayed_shipping
+        sql: "{CUBE}.shipdate > {CUBE}.duedate"
+        description: Orders shipped after due date
+
+      - name: express_shipping
+        sql: "{CUBE}.freight > 100 AND JULIANDAY({CUBE}.duedate) - JULIANDAY({CUBE}.orderdate) < 7"
+        description: Rush orders with express freight

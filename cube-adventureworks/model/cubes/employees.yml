@@ -1,0 +1,82 @@
+cubes:
+  - name: employees
+    title: Employees
+    description: Employee data for HR analytics
+    sql_table: employee
+
+    joins:
+      - name: departments
+        sql: "{CUBE}.departmentid = {departments.department_id}"
+        relationship: many_to_one
+
+    measures:
+      - name: headcount
+        title: Total Headcount
+        type: count
+        description: Total number of employees
+
+      - name: avg_vacation_hours
+        title: Avg Vacation Hours
+        type: avg
+        sql: "{CUBE}.vacationhours"
+        description: Average vacation hours per employee
+
+      - name: avg_sick_leave_hours
+        title: Avg Sick Leave Hours
+        type: avg
+        sql: "{CUBE}.sickleavehours"
+        description: Average sick leave hours per employee
+
+      - name: total_vacation_hours
+        title: Total Vacation Hours
+        type: sum
+        sql: "{CUBE}.vacationhours"
+        description: Total vacation hours across all employees
+
+      - name: total_sick_leave_hours
+        title: Total Sick Leave Hours
+        type: sum
+        sql: "{CUBE}.sickleavehours"
+        description: Total sick leave hours across all employees
+
+    dimensions:
+      - name: employee_id
+        title: Employee ID
+        sql: "{CUBE}.businessentityid"
+        type: number
+        primary_key: true
+
+      - name: job_title
+        title: Job Title
+        sql: "{CUBE}.jobtitle"
+        type: string
+
+      - name: hire_date
+        title: Hire Date
+        sql: "{CUBE}.hiredate"
+        type: time
+
+      - name: birth_date
+        title: Birth Date
+        sql: "{CUBE}.birthdate"
+        type: time
+
+      - name: gender
+        title: gender
+        sql: "{CUBE}.gender"
+        type: string
+
+      - name: vacation_hours
+        title: Vacation Hours
+        sql: "{CUBE}.vacationhours"
+        type: number
+
+      - name: sick_leave_hours
+        title: Sick Leave Hours
+        sql: "{CUBE}.sickleavehours"
+        type: number
+
+      - name: department_id
+        title: Department ID
+        sql: "{CUBE}.departmentid"
+        type: number

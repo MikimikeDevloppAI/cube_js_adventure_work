@@ -1,0 +1,47 @@
+cubes:
+  - name: product_categories
+    title: Product Categories
+    description: Product category and subcategory hierarchy
+    sql: >
+      SELECT
+        pc.productcategoryid as category_id,
+        pc.name as category_name,
+        ps.productsubcategoryid as subcategory_id,
+        ps.name as subcategory_name
+      FROM productcategory pc
+      LEFT JOIN productsubcategory ps ON pc.productcategoryid = ps.productcategoryid
+
+    measures:
+      - name: category_count
+        title: Category Count
+        type: count_distinct
+        sql: "{CUBE}.category_id"
+        description: Number of product categories
+
+      - name: subcategory_count
+        title: Subcategory Count
+        type: count_distinct
+        sql: "{CUBE}.subcategory_id"
+        description: Number of product subcategories
+
+    dimensions:
+      - name: category_id
+        title: Category ID
+        sql: "{CUBE}.category_id"
+        type: number
+
+      - name: category_name
+        title: Category Name
+        sql: "{CUBE}.category_name"
+        type: string
+
+      - name: subcategory_id
+        title: Subcategory ID
+        sql: "{CUBE}.subcategory_id"
+        type: number
+        primary_key: true
+
+      - name: subcategory_name
+        title: Subcategory Name
+        sql: "{CUBE}.subcategory_name"
+        type: string

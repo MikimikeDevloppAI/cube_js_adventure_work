@@ -1,0 +1,32 @@
+views:
+  - name: purchasing_analytics
+    title: Purchasing Analytics
+    description: Procurement and vendor management KPIs
+
+    cubes:
+      - join_path: purchase_orders
+        includes:
+          - total_spend
+          - po_count
+          - avg_po_value
+          - total_received_qty
+          - total_rejected_qty
+          - subtotal
+          - tax_amount
+          - freight_amount
+          - order_date
+          - ship_date
+          - status_label
+
+      - join_path: purchase_orders.vendors
+        prefix: true
+        includes:
+          - vendor_count
+          - active_vendor_count
+          - avg_credit_rating
+          - high_risk_vendor_count
+          - name
+          - account_number
+          - credit_rating
+          - credit_rating_label
+          - is_active

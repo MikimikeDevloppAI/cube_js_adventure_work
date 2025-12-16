@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdventureWorks Analytics Agent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .chat-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            min-height: 400px;
+            max-height: 60vh;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message-bubble {
+            display: inline-block;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            max-width: 80%;
+            text-align: left;
+        }
+
+        .user .message-bubble {
+            background: linear-gradient(135deg, #7b2cbf, #5a189a);
+            color: white;
+        }
+
+        .assistant .message-bubble {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .message-bubble pre {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #7b2cbf;
+        }
+
+        input[type="text"]::placeholder {
+            color: #666;
+        }
+
+        button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #7b2cbf, #5a189a);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(123, 44, 191, 0.4);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #888;
+            padding: 0.5rem;
+        }
+
+        .loading-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .loading-dots span {
+            width: 8px;
+            height: 8px;
+            background: #7b2cbf;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .examples {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+        }
+
+        .examples h3 {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .example-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .example-btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .example-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .debug-toggle {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .debug-toggle button {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        .debug-panel {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+        }
+
+        .debug-panel.visible {
+            display: block;
+        }
+
+        .debug-panel h4 {
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .debug-panel pre {
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .status {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .status.online {
+            color: #4ade80;
+        }
+
+        .status.offline {
+            color: #f87171;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AdventureWorks Analytics Agent</h1>
+            <p class="subtitle">Ask questions about sales, production, inventory, and more</p>
+        </header>
+
+        <div class="chat-container" id="chatContainer">
+            <div class="message assistant">
+                <div class="message-bubble">
+                    Hello! I'm your analytics assistant. Ask me questions about AdventureWorks data in any language.
+                    <br><br>
+                    For example: "What was the total revenue?" or "Quels sont les vendeurs à risque?"
+                </div>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <input type="text" id="questionInput" placeholder="Ask a question..." autocomplete="off">
+            <button id="sendBtn" onclick="askQuestion()">Send</button>
+        </div>
+
+        <div class="examples">
+            <h3>Try these examples:</h3>
+            <div class="example-buttons">
+                <button class="example-btn" onclick="setQuestion('What is the total revenue?')">Total Revenue</button>
+                <button class="example-btn" onclick="setQuestion('Show me sales by territory')">Sales by Territory</button>
+                <button class="example-btn" onclick="setQuestion('How many orders were shipped late?')">Late Orders</button>
+                <button class="example-btn" onclick="setQuestion('Quels sont les vendeurs à risque?')">Risky Vendors (FR)</button>
+                <button class="example-btn" onclick="setQuestion('What is the production volume?')">Production Volume</button>
+                <button class="example-btn" onclick="setQuestion('Show me high value orders')">High Value Orders</button>
+            </div>
+        </div>
+
+        <div class="debug-toggle">
+            <button onclick="toggleDebug()">Toggle Debug Info</button>
+        </div>
+
+        <div class="debug-panel" id="debugPanel">
+            <h4>Debug Information</h4>
+            <pre id="debugContent">No query yet</pre>
+        </div>
+    </div>
+
+    <div class="status" id="status">Checking...</div>
+
+    <script>
+        const chatContainer = document.getElementById('chatContainer');
+        const questionInput = document.getElementById('questionInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const debugPanel = document.getElementById('debugPanel');
+        const debugContent = document.getElementById('debugContent');
+        const statusEl = document.getElementById('status');
+
+        // Check API health
+        async function checkHealth() {
+            try {
+                const res = await fetch('/api/health');
+                const data = await res.json();
+                if (data.status === 'ok') {
+                    statusEl.textContent = 'Connected';
+                    statusEl.className = 'status online';
+                }
+            } catch (e) {
+                statusEl.textContent = 'Offline';
+                statusEl.className = 'status offline';
+            }
+        }
+
+        checkHealth();
+        setInterval(checkHealth, 30000);
+
+        // Handle Enter key
+        questionInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                askQuestion();
+            }
+        });
+
+        function setQuestion(text) {
+            questionInput.value = text;
+            questionInput.focus();
+        }
+
+        function addMessage(content, isUser = false) {
+            const div = document.createElement('div');
+            div.className = `message ${isUser ? 'user' : 'assistant'}`;
+            div.innerHTML = `<div class="message-bubble">${content}</div>`;
+            chatContainer.appendChild(div);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            return div;
+        }
+
+        function addLoading() {
+            const div = document.createElement('div');
+            div.className = 'loading';
+            div.id = 'loadingIndicator';
+            div.innerHTML = `
+                <div class="loading-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span>Thinking...</span>
+            `;
+            chatContainer.appendChild(div);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function removeLoading() {
+            const loading = document.getElementById('loadingIndicator');
+            if (loading) loading.remove();
+        }
+
+        async function askQuestion() {
+            const question = questionInput.value.trim();
+            if (!question) return;
+
+            // Disable input
+            sendBtn.disabled = true;
+            questionInput.disabled = true;
+
+            // Add user message
+            addMessage(question, true);
+            questionInput.value = '';
+
+            // Show loading
+            addLoading();
+
+            try {
+                const response = await fetch('/api/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question })
+                });
+
+                const data = await response.json();
+
+                removeLoading();
+
+                if (data.success) {
+                    // Format response with line breaks
+                    const formattedResponse = data.response
+                        .replace(/\n/g, '<br>')
+                        .replace(/•/g, '&bull;');
+                    addMessage(formattedResponse);
+
+                    // Update debug info
+                    debugContent.textContent = JSON.stringify(data.debug, null, 2);
+                } else {
+                    addMessage(`Error: ${data.error}`);
+                    debugContent.textContent = JSON.stringify(data.debug, null, 2);
+                }
+
+            } catch (error) {
+                removeLoading();
+                addMessage(`Connection error: ${error.message}`);
+            }
+
+            // Re-enable input
+            sendBtn.disabled = false;
+            questionInput.disabled = false;
+            questionInput.focus();
+        }
+
+        function toggleDebug() {
+            debugPanel.classList.toggle('visible');
+        }
+    </script>
+</body>
+</html>

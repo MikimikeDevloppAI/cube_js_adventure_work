@@ -1,0 +1,36 @@
+views:
+  - name: production_analytics
+    title: Production Analytics
+    description: Manufacturing and production KPIs
+
+    cubes:
+      - join_path: work_orders
+        includes:
+          - production_volume
+          - avg_cycle_time_days
+          - stocked_qty
+          - scrapped_qty
+          - work_order_count
+          - on_time_work_orders
+          - late_work_orders
+          - start_date
+          - end_date
+          - due_date
+          - order_qty
+
+      - join_path: work_orders.products
+        prefix: true
+        includes:
+          - product_count
+          - name
+          - product_number
+          - list_price
+          - standard_cost
+          - safety_stock_level
+          - reorder_point
+
+      - join_path: work_orders.products.product_categories
+        prefix: true
+        includes:
+          - category_name
+          - subcategory_name

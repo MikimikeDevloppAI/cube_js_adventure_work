@@ -1,0 +1,82 @@
+cubes:
+  - name: sales_order_details
+    title: Sales Order Details
+    description: Line item details for sales orders with product quantities and prices
+    sql_table: salesorderdetail
+
+    joins:
+      - name: sales_orders
+        sql: "{CUBE}.salesorderid = {sales_orders.order_id}"
+        relationship: many_to_one
+
+      - name: products
+        sql: "{CUBE}.productid = {products.product_id}"
+        relationship: many_to_one
+
+    measures:
+      - name: units_sold
+        title: Total Units Sold
+        type: sum
+        sql: "{CUBE}.orderqty"
+        description: KPI S013 - Total quantity of items sold
+
+      - name: line_total
+        title: Line Total Revenue
+        type: sum
+        sql: "{CUBE}.linetotal"
+        description: Total revenue from line items
+
+      - name: line_count
+        title: Line Item Count
+        type: count
+        description: Total number of order line items
+
+      - name: avg_unit_price
+        title: Average Unit Price
+        type: avg
+        sql: "{CUBE}.unitprice"
+        description: Average selling price per unit
+
+      - name: avg_discount
+        title: Average Discount
+        type: avg
+        sql: "{CUBE}.unitpriceDiscount"
+        description: Average discount percentage applied
+
+      - name: total_discount_value
+        title: Total Discount Value
+        type: sum
+        sql: "{CUBE}.unitprice * {CUBE}.orderqty * {CUBE}.unitpricediscountDiscount"
+        description: Total value of discounts given
+
+    dimensions:
+      - name: detail_id
+        title: Line Item ID
+        sql: "{CUBE}.salesorderdetailid"
+        type: number
+        primary_key: true
+
+      - name: order_id
+        title: Sales Order ID
+        sql: "{CUBE}.salesorderid"
+        type: number
+
+      - name: product_id
+        title: Product ID
+        sql: "{CUBE}.productid"
+        type: number
+
+      - name: order_qty
+        title: Order Quantity
+        sql: "{CUBE}.orderqty"
+        type: number
+
+      - name: unit_price
+        title: Unit Price
+        sql: "{CUBE}.unitprice"
+        type: number
+
+      - name: unit_price_discount
+        title: Unit Price Discount
+        sql: "{CUBE}.unitpriceDiscount"
+        type: number
